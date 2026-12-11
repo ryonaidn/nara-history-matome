@@ -904,7 +904,7 @@ body>.wrap,footer .wrap{zoom:var(--fontScale,1)}
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v6.4</div>
+    <div>奈良歴史まとめ バージョン v6.5</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -2250,7 +2250,7 @@ async function loadCourses(){
 // 家系図レンダラー（v3.3）: 伝統的な縦型家系図形式
 // データ形式: relations.json {groups:[{id,title,name,era,crest,note,people:[{id,name,gen,col,relation,years,note,parents:[],spouse}]}]}
 // 既存の loadRelations() を置き換える。百科事典ジャンプ（loadEncy/showEncy/encyItems）は既存関数を利用。
-let relData=null, relZoom=1.2;
+let relData=null, relZoom=0.83;
 async function loadRelations(){
   if(relData){renderRelations();return;}
   const body=document.getElementById("relBody");
@@ -2343,7 +2343,7 @@ function renderRelations(){
   tools.appendChild(sel);
   [["拡大",1.2],["縮小",1/1.2],["等倍",0]].forEach(([label,f])=>{
     const b=document.createElement("button");b.type="button";b.textContent=label;
-    b.onclick=()=>{relZoom=f===0?1.2:Math.min(2.5,Math.max(0.28,relZoom*f));draw();};
+    b.onclick=()=>{relZoom=f===0?0.83:Math.min(2.5,Math.max(0.28,relZoom*f));draw();};
     tools.appendChild(b);
   });
   body.appendChild(tools);
