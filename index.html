@@ -438,7 +438,7 @@ html,body{overflow-x:hidden;max-width:100%}*{box-sizing:border-box}img,svg,table
 header{background:linear-gradient(rgba(31,69,41,.82),rgba(31,69,41,.82)),url('og-image.png') center/cover no-repeat}
 .chrono-era-head{margin:22px 0 8px;padding:6px 12px;background:var(--green,#1f4529);color:#fff;border-radius:6px;font-size:17px}
 
-/* ===== v4.1 奈良の柿色 ===== */
+/* ===== v4.2 奈良の柿色 ===== */
 :root{--paper:#fff6e8;--surface:#fffaf0;--surface2:#ffedd6;--line:#f0d9b5;--green:#9a4a12;--green2:#c2611a;--accent:#c24e12;--gold:#e8a33d;--ink:#2b1c10;--muted:#6b4a2f}
 body{background:linear-gradient(180deg,#fff3df,#fffaf0 320px);color:var(--ink)}
 a{color:#9a3f0e}
@@ -2448,7 +2448,7 @@ document.getElementById("mikataBtn").addEventListener("click",()=>{
 </script>
 
 <script>
-/* ===== v4.1 表示切替（パネル排他表示）: 上位メニューと記事カテゴリの階層分離 ===== */
+/* ===== v4.2 表示切替（パネル排他表示）: 上位メニューと記事カテゴリの階層分離 ===== */
 (function(){
   var PANELS=[["aiBtn","aiPanel"],["discussBtn","discussionPanel"],["apiGuideBtn","apiGuidePanel"],
     ["textbookBtn","textbookPanel"],["encyBtn","encyPanel"],["favBtn","favPanel"],
@@ -2525,6 +2525,65 @@ document.getElementById("mikataBtn").addEventListener("click",()=>{
 <button id="backToTop" type="button" aria-label="トップに戻る">↑</button>
 <script>
 (function(){var b=document.getElementById("backToTop");if(!b)return;function t(){b.classList.toggle("show",window.scrollY>600);}window.addEventListener("scroll",t,{passive:true});t();b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});})();
+</script>
+
+<script>
+// 散策コース拡張 v4.2: Googleマップ連携＋自作コース
+(function(){
+function gUrl(stops){
+  if(!stops.length)return "#";
+  var enc=function(s){return encodeURIComponent(s+" 奈良");};
+  var origin=enc(stops[0]), dest=enc(stops[stops.length-1]);
+  var way=stops.slice(1,-1).map(enc).join("|");
+  return "https://www.google.com/maps/dir/?api=1&origin="+origin+"&destination="+dest+(way?"&waypoints="+way:"")+"&travelmode=walking";
+}
+function enhance(){
+  var body=document.getElementById("courseBody");if(!body||body.dataset.enhanced)return;
+  var cards=body.querySelectorAll(".course-card");if(!cards.length)return;
+  body.dataset.enhanced="1";
+  cards.forEach(function(card){
+    var stops=[].map.call(card.querySelectorAll("ol li strong"),function(e){return e.textContent;});
+    var a=document.createElement("a");a.href=gUrl(stops);a.target="_blank";a.rel="noopener";
+    a.textContent="Googleマップでコースを開く（徒歩ルート）";a.style.cssText="display:inline-block;margin:8px 0;padding:10px 16px;border-radius:999px;background:#c65a1e;color:#fff;font-weight:700;text-decoration:none";
+    card.appendChild(a);
+    card.querySelectorAll("ol li").forEach(function(li){
+      var name=li.querySelector("strong").textContent;
+      var l=document.createElement("a");l.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(name+" 奈良");
+      l.target="_blank";l.rel="noopener";l.textContent=" Googleマップ";li.appendChild(l);
+    });
+  });
+  // 自作コース
+  var box=document.createElement("div");box.className="course-card";
+  box.innerHTML="<h3>自分でコースを作る</h3><p>立ち寄り先を1行に1つずつ入力して保存できます（保存はこの端末内）。Googleマップの徒歩ルートで開けます。</p>";
+  var nameIn=document.createElement("input");nameIn.placeholder="コース名";nameIn.style.cssText="width:100%;padding:10px;margin:6px 0";
+  var ta=document.createElement("textarea");ta.placeholder="例：\n東大寺\n春日大社\n奈良公園";ta.rows=6;ta.style.cssText="width:100%;padding:10px;margin:6px 0";
+  var save=document.createElement("button");save.textContent="保存する";save.style.cssText="padding:10px 18px;border-radius:999px;border:none;background:#c65a1e;color:#fff;font-weight:700;cursor:pointer";
+  var list=document.createElement("div");
+  function render(){
+    list.innerHTML="";
+    var arr=[];try{arr=JSON.parse(localStorage.getItem("naraMyCoursesV1")||"[]");}catch(e){}
+    arr.forEach(function(c,i){
+      var d=document.createElement("div");d.style.cssText="margin:12px 0;padding:12px;border:1px solid #e0c9a6;border-radius:12px";
+      var t=document.createElement("strong");t.textContent=c.name;d.appendChild(t);
+      var p=document.createElement("p");p.textContent=c.stops.join(" → ");d.appendChild(p);
+      var a=document.createElement("a");a.href=gUrl(c.stops);a.target="_blank";a.rel="noopener";a.textContent="Googleマップで開く";d.appendChild(a);
+      var del=document.createElement("button");del.textContent="削除";del.style.cssText="margin-left:12px;padding:6px 14px;border-radius:999px;cursor:pointer";
+      del.onclick=function(){arr.splice(i,1);localStorage.setItem("naraMyCoursesV1",JSON.stringify(arr));render();};
+      d.appendChild(del);list.appendChild(d);
+    });
+  }
+  save.onclick=function(){
+    var stops=ta.value.split("\n").map(function(s){return s.trim();}).filter(Boolean);
+    if(!stops.length)return;
+    var arr=[];try{arr=JSON.parse(localStorage.getItem("naraMyCoursesV1")||"[]");}catch(e){}
+    arr.push({name:nameIn.value.trim()||"マイコース",stops:stops});
+    localStorage.setItem("naraMyCoursesV1",JSON.stringify(arr));render();
+  };
+  box.append(nameIn,ta,save,list);body.appendChild(box);render();
+}
+new MutationObserver(enhance).observe(document.body,{childList:true,subtree:true});
+enhance();
+})();
 </script>
 </body>
 </html>
