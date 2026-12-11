@@ -320,7 +320,7 @@ footer{padding:22px 0 32px;line-height:1.9}
 .ency-detail img{max-width:100%;border-radius:12px}
 .ency-meta{font-size:14px;background:rgba(0,0,0,.04);border-radius:12px;padding:12px;margin:12px 0}
 
-/* ===== v2.9 文字色コントラスト調整 ===== */
+/* ===== v3.0 文字色コントラスト調整 ===== */
 :root{--ink:#1f1d18;--muted:#57503f;--green:#1f4529;--accent:#8f3f1c}
 body{color:var(--ink)}
 a{color:#1f4529}
@@ -671,7 +671,7 @@ a{color:#1f4529}
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v2.9</div>
+    <div>奈良歴史まとめ バージョン v3.0</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -1998,7 +1998,7 @@ async function loadCourses(){
     });
   }catch(e){body.innerHTML="<p>散策コースの読み込みに失敗しました。</p>";}
 }
-// 家系図レンダラー（v2.9）: 伝統的な縦型家系図形式
+// 家系図レンダラー（v3.0）: 伝統的な縦型家系図形式
 // データ形式: relations.json {groups:[{id,title,name,era,crest,note,people:[{id,name,gen,col,relation,years,note,parents:[],spouse}]}]}
 // 既存の loadRelations() を置き換える。百科事典ジャンプ（loadEncy/showEncy/encyItems）は既存関数を利用。
 let relData=null, relZoom=1.2;
@@ -2099,7 +2099,7 @@ function renderRelations(){
     holder.innerHTML="";
     const g=(relData.groups||[])[+sel.value];if(!g)return;
     const note=document.createElement("p");note.className="ai-note";
-    note.textContent="凡例：緑＝男性、臙脂＝女性、灰茶＝不明、金枠＝天皇、結婚＝二重線。 "+(g.era?g.era+" ／ ":"")+g.people.length+"人"+(g.note?" ― "+g.note:"")+" 横にスクロールできます。人物名を押すと百科事典の項目へ飛びます（項目がある場合）。";
+    note.textContent="凡例：緑＝男性、臙脂＝女性、灰茶＝不明、金枠＝天皇、名前の下の丸数字＝天皇の代数（南＝南朝、北＝北朝）、結婚＝二重線。 "+(g.era?g.era+" ／ ":"")+g.people.length+"人"+(g.note?" ― "+g.note:"")+" 横にスクロールできます。人物名を押すと百科事典の項目へ飛びます（項目がある場合）。";
     holder.appendChild(note);
     const scroll=document.createElement("div");scroll.className="rel-scroll";
     const NS="http://www.w3.org/2000/svg";
@@ -2179,6 +2179,16 @@ function renderRelations(){
       if(hi>lo)line(lo,busY,hi,busY);
       f.children.forEach(c=>line(px(c),busY,px(c),py(c)-8));
     });
+    // 天皇の代数（丸数字バッジ用）: 全図から名前→代数を引く（再掲の天皇にも付ける）
+    const daiMap={};
+    const southEmperors=["後醍醐天皇","後村上天皇","長慶天皇","後亀山天皇"];
+    (relData.groups||[]).forEach(gr=>gr.people.forEach(q=>{
+      const r=q.relation||"";
+      let m=r.match(/^第(\d+)代/);
+      if(m)daiMap[q.name]=(southEmperors.includes(q.name)?"南":"")+m[1];
+      m=r.match(/^北朝(\d+)代/);
+      if(m)daiMap[q.name]="北"+m[1];
+    }));
     // 人物（縦書き名前・続柄・生没年・注記）
     g.people.forEach(p=>{
       const grp=document.createElementNS(NS,"g");grp.style.cursor="pointer";
@@ -2194,6 +2204,20 @@ function renderRelations(){
       box.setAttribute("stroke-width",isEmperor?"4.5":"2.5");
       grp.appendChild(box);
       grp.appendChild(relVerticalText(NS,p.name,px(p),py(p)+24,28,"700","#ffffff"));
+      const dai=daiMap[p.name];
+      if(dai){
+        const badge=document.createElementNS(NS,"circle");
+        badge.setAttribute("cx",px(p));badge.setAttribute("cy",py(p)+278);badge.setAttribute("r","22");
+        badge.setAttribute("fill",dai.startsWith("北")?(dark?"#22303a":"#e8eef4"):(dark?"#3a2c14":"#fff3cf"));
+        badge.setAttribute("stroke","#c9a227");badge.setAttribute("stroke-width","3");
+        grp.appendChild(badge);
+        const dt=document.createElementNS(NS,"text");
+        dt.setAttribute("x",px(p));dt.setAttribute("y",py(p)+278);
+        dt.setAttribute("text-anchor","middle");dt.setAttribute("dominant-baseline","central");
+        dt.setAttribute("font-size",dai.length>=4?"13":dai.length===3?"15":dai.length===2?"18":"21");
+        dt.setAttribute("font-weight","800");dt.setAttribute("fill",dark?"#ffe9a8":"#7a4a00");
+        dt.textContent=dai;grp.appendChild(dt);
+      }
       if(p.relation)grp.appendChild(relVerticalText(NS,p.relation,px(p)+54,py(p)+24,14,"",dark?"#c9c2ae":"#57503f"));
       if(p.years)grp.appendChild(relVerticalText(NS,p.years,px(p)-54,py(p)+24,13,"",dark?"#c9c2ae":"#57503f"));
       const title=document.createElementNS(NS,"title");
