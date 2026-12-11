@@ -300,6 +300,25 @@ footer{padding:22px 0 32px;line-height:1.9}
   .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#262c24;color:var(--ink)}
   img{filter:brightness(.94)}
 }
+
+#encyBtn{background:transparent;color:#fff;border:1.5px solid #fff;border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:46px}
+#encyBtn[aria-expanded=true]{background:#fff;color:var(--green)}
+.ency-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ency-tools input{flex:1 1 200px;padding:10px;border:1px solid var(--border,#ccc);border-radius:999px;font-size:15px}
+.ency-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ency-chip{border:1px solid var(--green);background:transparent;color:var(--green);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px}
+.ency-chip.on{background:var(--green);color:#fff}
+.ency-kana{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.ency-kana button{border:1px solid #ccc;background:transparent;border-radius:8px;padding:6px 10px;cursor:pointer}
+.ency-kana button.on{background:var(--green);color:#fff}
+.ency-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.ency-card{border:1px solid var(--border,#ddd);border-radius:12px;padding:12px;cursor:pointer;background:var(--card,#fff)}
+.ency-card h3{margin:0 0 4px;font-size:16px}
+.ency-card .rd{font-size:12px;color:var(--muted)}
+.ency-card p{font-size:13.5px;margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ency-detail{max-width:840px;margin:0 auto;line-height:1.9;font-size:16px}
+.ency-detail img{max-width:100%;border-radius:12px}
+.ency-meta{font-size:14px;background:rgba(0,0,0,.04);border-radius:12px;padding:12px;margin:12px 0}
 </style>
 </head>
 <body>
@@ -314,6 +333,7 @@ footer{padding:22px 0 32px;line-height:1.9}
       <button id="discussBtn" type="button" aria-expanded="false">議論場所</button>
       <button id="apiGuideBtn" type="button" aria-expanded="false">APIキーの入手方法</button>
       <button id="textbookBtn" type="button" aria-expanded="false">歴史教科書</button>
+      <button id="encyBtn" type="button" aria-expanded="false">百科事典</button>
       <span id="updateStatus"></span>
     </div>
   </div>
@@ -515,6 +535,16 @@ footer{padding:22px 0 32px;line-height:1.9}
       <div id="tbMarkersItems"></div>
     </div>
     <div id="textbookBody"><p>「歴史教科書」を開くと本文を読み込みます。</p></div>
+  </section>
+
+  <section class="aipanel" id="encyPanel" hidden>
+    <h2>奈良百科事典</h2>
+    <p class="ai-note">遺跡・史跡・出土品・古墳・神社・寺・墓・人物・用語を項目ごとに引ける百科事典です。五十音・分類・検索で引けます。本文は当サイトの言葉で書き、諸説ある事柄は明記しています。画像はライセンスを確認できたもののみを使い、クレジットを添えています。</p>
+    <div class="ency-tools"><input type="search" id="encySearch" placeholder="項目名・読み・キーワードで検索" aria-label="百科事典検索"></div>
+    <div class="ency-chips" id="encyCats"></div>
+    <div class="ency-kana" id="encyKana"></div>
+    <div id="encyCount" style="font-size:13px;color:var(--muted)"></div>
+    <div id="encyBody"><p>「百科事典」を開くと項目を読み込みます。</p></div>
   </section>
   <section class="mapbox" id="mapSection">
     <h2>どこに何があるかマップ</h2>
@@ -1644,6 +1674,72 @@ if(!panel.hidden){panel.scrollIntoView({behavior:"smooth",block:"start"});tbEnsu
 });
 document.getElementById("searchBox").addEventListener("input",e=>{query=e.target.value;render();});
 loadData(false);
+
+// ===== 百科事典 =====
+let encyItems=null, encyCat="すべて", encyKana="";
+const ENCY_KANA=["あ","か","さ","た","な","は","ま","や","ら","わ"];
+function encyKanaOf(r){ if(!r) return ""; const c=r[0]; const map={"あ":"あいうえお","か":"かきくけこがぎぐげご","さ":"さしすせそざじずぜぞ","た":"たちつてとだぢづでど","な":"なにぬねの","は":"はひふへほばびぶべぼぱぴぷぺぽ","ま":"まみむめも","や":"やゆよ","ら":"らりるれろ","わ":"わをん"}; for(const k in map){ if(map[k].includes(c)) return k; } return ""; }
+async function loadEncy(){
+  const body=document.getElementById("encyBody");
+  if(encyItems){ renderEncy(); return; }
+  body.innerHTML="<p>読み込み中…</p>";
+  try{
+    const res=await fetch("encyclopedia.json?t="+Date.now());
+    const data=await res.json();
+    encyItems=data.entries||[];
+    const cats=["すべて",...new Set(encyItems.map(e=>e.category))];
+    const cc=document.getElementById("encyCats"); cc.innerHTML="";
+    cats.forEach(c=>{ const b=document.createElement("button"); b.className="ency-chip"+(c===encyCat?" on":""); b.textContent=c; b.onclick=()=>{encyCat=c; cc.querySelectorAll(".ency-chip").forEach(x=>x.classList.toggle("on",x.textContent===c)); renderEncy();}; cc.appendChild(b); });
+    const kk=document.getElementById("encyKana"); kk.innerHTML="";
+    ["",...ENCY_KANA].forEach(k=>{ const b=document.createElement("button"); b.textContent=k?k+"行":"全て"; if(k===encyKana)b.classList.add("on"); b.onclick=()=>{encyKana=k; kk.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); renderEncy();}; kk.appendChild(b); });
+    renderEncy();
+  }catch(e){ body.innerHTML="<p>百科事典の読み込みに失敗しました。もう一度開き直してください。</p>"; }
+}
+function renderEncy(){
+  const q=(document.getElementById("encySearch").value||"").trim();
+  let list=encyItems.filter(e=>(encyCat==="すべて"||e.category===encyCat)&&(!encyKana||encyKanaOf(e.reading)===encyKana)&&(!q||(e.name+e.reading+e.summary+(e.location||"")).includes(q)));
+  list.sort((a,b)=>(a.reading||a.name).localeCompare(b.reading||b.name,"ja"));
+  document.getElementById("encyCount").textContent=list.length+"項目（全"+encyItems.length+"項目）";
+  const body=document.getElementById("encyBody"); body.innerHTML="";
+  const grid=document.createElement("div"); grid.className="ency-list";
+  list.slice(0,300).forEach(e=>{
+    const card=document.createElement("div"); card.className="ency-card";
+    const h=document.createElement("h3"); h.textContent=e.name; card.appendChild(h);
+    const rd=document.createElement("div"); rd.className="rd"; rd.textContent=(e.reading?e.reading+" ／ ":"")+e.category+(e.location?" ／ "+e.location:""); card.appendChild(rd);
+    const p=document.createElement("p"); p.textContent=e.summary; card.appendChild(p);
+    card.onclick=()=>showEncy(e);
+    grid.appendChild(card);
+  });
+  body.appendChild(grid);
+}
+function showEncy(e){
+  const body=document.getElementById("encyBody"); body.innerHTML="";
+  const d=document.createElement("div"); d.className="ency-detail";
+  const back=document.createElement("button"); back.className="ency-chip"; back.textContent="← 索引に戻る"; back.onclick=renderEncy; d.appendChild(back);
+  const h=document.createElement("h3"); h.textContent=e.name+(e.reading?"（"+e.reading+"）":""); d.appendChild(h);
+  if(e.image_url){ const img=document.createElement("img"); img.src=e.image_url; img.alt=e.name; img.loading="lazy"; d.appendChild(img);
+    if(e.image_credit){ const cap=document.createElement("div"); cap.style.fontSize="12px"; cap.textContent=e.image_credit; d.appendChild(cap);} }
+  const meta=document.createElement("div"); meta.className="ency-meta";
+  meta.textContent=["分類："+e.category, e.location?"所在地："+e.location:"", e.era?"時代："+e.era:"", e.designation?"指定区分："+e.designation:""].filter(Boolean).join("　／　");
+  d.appendChild(meta);
+  e.summary.split(/\n+/).forEach(par=>{ const p=document.createElement("p"); p.textContent=par; d.appendChild(p); });
+  if(e.highlights){ const p=document.createElement("p"); p.innerHTML=""; const b=document.createElement("strong"); b.textContent="見どころ・出土品："; p.appendChild(b); p.appendChild(document.createTextNode(e.highlights)); d.appendChild(p); }
+  if(e.related&&e.related.length){ const p=document.createElement("p"); p.appendChild(document.createTextNode("関連項目："));
+    e.related.forEach((r,i)=>{ const t=encyItems.find(x=>x.name===r); if(t){ const a=document.createElement("a"); a.href="#"; a.textContent=r; a.onclick=ev=>{ev.preventDefault(); showEncy(t);}; p.appendChild(a);} else p.appendChild(document.createTextNode(r)); if(i<e.related.length-1)p.appendChild(document.createTextNode("、")); });
+    d.appendChild(p); }
+  if(e.article_id){ const p=document.createElement("p"); p.textContent="サイト内記事：トップの一覧で「"+e.name+"」と検索すると関連記事が見つかります。"; d.appendChild(p); }
+  if(e.lat&&e.lng){ const p=document.createElement("p"); const a=document.createElement("a"); a.href="https://www.openstreetmap.org/?mlat="+e.lat+"&mlon="+e.lng+"#map=15/"+e.lat+"/"+e.lng; a.target="_blank"; a.rel="noopener"; a.textContent="マップで場所を見る"; p.appendChild(a); d.appendChild(p); }
+  if(e.source_url){ const p=document.createElement("p"); const a=document.createElement("a"); a.href=e.source_url; a.target="_blank"; a.rel="noopener"; a.textContent="出典："+(e.source_name||e.source_url); p.appendChild(a); d.appendChild(p); }
+  body.appendChild(d);
+  d.scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("encySearch").addEventListener("input",()=>{ if(encyItems) renderEncy(); });
+document.getElementById("encyBtn").addEventListener("click",()=>{
+  const panel=document.getElementById("encyPanel");
+  panel.hidden=!panel.hidden;
+  document.getElementById("encyBtn").setAttribute("aria-expanded",String(!panel.hidden));
+  if(!panel.hidden) loadEncy();
+});
 </script>
 </body>
 </html>
