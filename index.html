@@ -473,6 +473,25 @@ nav.main-menu button.active{background:#fff6e8;color:#8a3608;border-bottom-color
  .cat-btn.active,.ency-chip.on,.ency-kana button.on{background:#c2611a;color:#fff}
  .badge{background:#c2611a;color:#fff}
 }
+
+/* v5.3 badges/tags/literature/oldmaps */
+.badge-mayutsuba,.badge-paper,.badge-source{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px;color:#fff}
+.badge-mayutsuba{background:#7b2d8b}.badge-paper{background:#1d5fa8}.badge-source{background:#8a5a12}
+.tag-chip{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.tag-chip.on{background:#7b2d8b;color:#fff;border-color:#7b2d8b}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.selected-tags{font-size:14px;margin:8px 0;line-height:1.8}
+.kind-btn{border:1px solid var(--green);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;min-height:44px}
+.kind-btn.on{background:#c24e12;color:#fff}
+.lit-quote{background:rgba(194,78,18,.07);border-radius:10px;padding:10px 12px;margin:10px 0;line-height:1.9}
+.lit-quote .orig{font-family:var(--serif);font-size:17px}
+.lit-quote .modern{font-size:16px}
+.lit-quote .qnote{font-size:12.5px;color:var(--muted)}
+.oldmap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:12px}
+.oldmap-card{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface)}
+.oldmap-card img{width:100%;height:200px;object-fit:cover;border-radius:8px}
+.oldmap-card h4{margin:8px 0 4px;font-size:16px}
+.oldmap-meta{font-size:12.5px;color:var(--muted);line-height:1.7}
 </style>
 <meta property="og:title" content="奈良歴史まとめ | 遺跡・史跡・発掘ニュース・マップ">
 <meta property="og:description" content="奈良の歴史的ニュース、遺跡・史跡・古墳・木簡・学術研究の情報を集めるまとめサイト">
@@ -496,7 +515,7 @@ nav.main-menu button.active{background:#fff6e8;color:#8a3608;border-bottom-color
     </div>
   </div>
 </header>
-<nav class="main-menu" aria-label="メインメニュー"><div class="wrap menu-scroll" id="mainMenu"><button id="homeBtn" type="button" class="active">まとめ</button><button id="mapBtn" type="button">マップ</button><button id="textbookBtn" type="button" aria-expanded="false">歴史教科書</button><button id="encyBtn" type="button" aria-expanded="false">百科事典</button><button id="chronoBtn" type="button" aria-expanded="false">年表</button><button id="courseBtn" type="button" aria-expanded="false">散策コース</button><button id="relBtn" type="button" aria-expanded="false">家系図</button><button id="mikataBtn" type="button" aria-expanded="false">見方・曼荼羅</button><button id="theoryBtn" type="button" aria-expanded="false">諸説</button><button id="favBtn" type="button" aria-expanded="false">お気に入り</button><button id="memoBtn" type="button" aria-expanded="false">メモ欄</button><button id="aiBtn" type="button" aria-expanded="false">AIに聞く</button><button id="discussBtn" type="button" aria-expanded="false">議論場所</button><button class="menu-sub" id="apiGuideBtn" type="button" aria-expanded="false">APIキー入手方法</button></div></nav>
+<nav class="main-menu" aria-label="メインメニュー"><div class="wrap menu-scroll" id="mainMenu"><button id="homeBtn" type="button" class="active">まとめ</button><button id="mapBtn" type="button">マップ</button><button id="textbookBtn" type="button" aria-expanded="false">歴史教科書</button><button id="encyBtn" type="button" aria-expanded="false">百科事典</button><button id="chronoBtn" type="button" aria-expanded="false">年表</button><button id="courseBtn" type="button" aria-expanded="false">散策コース</button><button id="relBtn" type="button" aria-expanded="false">家系図</button><button id="mikataBtn" type="button" aria-expanded="false">見方・曼荼羅</button><button id="theoryBtn" type="button" aria-expanded="false">諸説</button><button id="litBtn" type="button" aria-expanded="false">文学</button><button id="favBtn" type="button" aria-expanded="false">お気に入り</button><button id="memoBtn" type="button" aria-expanded="false">メモ欄</button><button id="aiBtn" type="button" aria-expanded="false">AIに聞く</button><button id="discussBtn" type="button" aria-expanded="false">議論場所</button><button class="menu-sub" id="apiGuideBtn" type="button" aria-expanded="false">APIキー入手方法</button></div></nav>
 <nav class="cats" id="catBar" aria-label="記事カテゴリ"><div class="wrap cats-head"><span class="cats-label">記事カテゴリで絞り込む</span></div><div class="wrap" id="catNav"></div></nav>
 <div class="wrap">
   <div id="todayBox" hidden></div>
@@ -504,7 +523,7 @@ nav.main-menu button.active{background:#fff6e8;color:#8a3608;border-bottom-color
     <h2>どこに何があるかマップ</h2>
     <p class="map-note">奈良県内の遺跡・史跡・古墳・寺院神社などの場所をマーカーで表示します。「まとめ」のカテゴリ・検索で絞り込んだ状態がマーカーにも反映されます。マーカーをタップすると説明と記事へのリンクが出ます。範囲の広い遺跡・古墳群は代表点に置いています。地図タイルはOpenStreetMapを利用しています。</p>
     <div id="map" role="application" aria-label="奈良の遺跡・史跡マップ"></div>
-    <div class="map-legend" id="mapLegend"></div>
+    <div class="map-legend" id="mapLegend"></div><h3>古地図ギャラリー</h3><p class="map-note">パブリックドメイン等、ライセンスを確認できた古地図です。画像をタップすると拡大表示（原寸）へ進みます。現在の地図への重ね合わせは、位置合わせの正確さが保証できないため行っていません。</p><div id="oldmapBody"><p>古地図を読み込みます。</p></div>
   </section>
   <section class="aipanel" id="aiPanel" hidden>
     <h2>AIに聞く・議論する（自分のAIを持ち込む）</h2>
@@ -755,9 +774,24 @@ nav.main-menu button.active{background:#fff6e8;color:#8a3608;border-bottom-color
   <section class="aipanel" id="theoryPanel" hidden>
     <h2>奈良の歴史 諸説・学説</h2>
     <p class="ai-note">奈良の歴史で意見が分かれるテーマについて、主な説・根拠・反論・現在の学界の見方をまとめています。いずれも「〜とする説」「〜とされる」形で記し、断定はしていません。研究の進展で見方が変わることがあります。</p>
+    <p class="ai-note"><span class="badge-mayutsuba">眉唾</span> は都市伝説・オカルト寄りの説で、学術的な説とは区別して楽しむ範囲のものです。<span class="badge-paper">論文あり</span> は論文・研究報告が確認できるもの、<span class="badge-source">資料あり</span> は史料・発掘報告書・公式資料・書籍等の資料があるものです。タグは複数選択でき、選んだタグをすべて含むテーマだけを表示します（AND）。</p>
     <div class="ency-tools"><input type="search" id="theorySearch" placeholder="テーマ・説・キーワードで検索" aria-label="諸説検索"></div>
+    <div class="tag-row" id="theoryKinds"></div>
     <div class="ency-chips" id="theoryCats"></div>
+    <div class="ency-tools"><input type="search" id="theoryTagSearch" placeholder="タグを検索（例：古墳、眉唾、論文あり）" aria-label="諸説タグ検索"></div>
+    <div class="selected-tags" id="theorySelectedTags"></div>
+    <div class="tag-row" id="theoryTags"></div>
     <div id="theoryBody"><p>「諸説」を開くと読み込みます。</p></div>
+  </section>
+  <section class="aipanel" id="litPanel" hidden>
+    <h2>奈良ゆかりの文学</h2>
+    <p class="ai-note">万葉集から現代文学まで、奈良に関わる文学をまとめています。古典原文を載せる場合は原文（歴史的仮名遣い）と現代仮名遣い版を併記しています（現代仮名遣いは表記の変換で、現代語訳ではありません）。著作権保護期間内の作品は要約のみで、本文の長文転載はしていません。タグは複数選択でき、選んだタグをすべて含む項目だけを表示します（AND）。</p>
+    <div class="ency-tools"><input type="search" id="litSearch" placeholder="作品・作者・地名で検索" aria-label="文学検索"></div>
+    <div class="ency-chips" id="litCats"></div>
+    <div class="ency-tools"><input type="search" id="litTagSearch" placeholder="タグを検索（例：万葉集、春日野）" aria-label="文学タグ検索"></div>
+    <div class="selected-tags" id="litSelectedTags"></div>
+    <div class="tag-row" id="litTags"></div>
+    <div id="litBody"><p>「文学」を開くと読み込みます。</p></div>
   </section>
   <section class="aipanel" id="memoPanel" hidden>
     <h2>メモ欄</h2>
@@ -789,7 +823,7 @@ nav.main-menu button.active{background:#fff6e8;color:#8a3608;border-bottom-color
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v5.2</div>
+    <div>奈良歴史まとめ バージョン v5.3</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -2481,7 +2515,9 @@ document.getElementById("mikataBtn").addEventListener("click",()=>{
   if(!panel.hidden){loadMikata();}
 });
 
-let theoryData=null, theoryCat="すべて";
+let theoryData=null, theoryCat="すべて", theoryKind="すべて", theorySelTags=new Set();
+function badgeSpan(b){const s=document.createElement("span");s.className=b==="眉唾"?"badge-mayutsuba":b==="論文あり"?"badge-paper":"badge-source";s.textContent=b;return s;}
+function renderTagUI(containerId,selectedId,allTags,sel,rerender,searchId){const q=(document.getElementById(searchId).value||"").trim();const box=document.getElementById(containerId);box.innerHTML="";allTags.filter(t=>!q||t.includes(q)).slice(0,120).forEach(t=>{const b=document.createElement("button");b.type="button";b.className="tag-chip"+(sel.has(t)?" on":"");b.textContent=t;b.setAttribute("aria-pressed",String(sel.has(t)));b.onclick=()=>{sel.has(t)?sel.delete(t):sel.add(t);rerender();};box.appendChild(b);});const selBox=document.getElementById(selectedId);selBox.innerHTML="";if(sel.size){selBox.appendChild(document.createTextNode("選択中のタグ（すべて含むものだけ表示）："+[...sel].join("、")+"　"));const c=document.createElement("button");c.type="button";c.className="kind-btn";c.textContent="タグ選択を解除";c.onclick=()=>{sel.clear();rerender();};selBox.appendChild(c);}}
 async function loadTheories(){
   const body=document.getElementById("theoryBody");
   if(!theoryData){
@@ -2502,20 +2538,32 @@ function renderTheories(){
   const cats=["すべて",...new Set(theoryData.map(t=>t.era))];
   const chips=document.getElementById("theoryCats");chips.innerHTML="";
   cats.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="ency-chip"+(theoryCat===c?" on":"");b.textContent=c;b.onclick=()=>{theoryCat=c;renderTheories();};chips.appendChild(b);});
+  const kinds=["すべて","眉唾系だけ","眉唾を除く","論文ありだけ","資料ありだけ"];
+  const kbox=document.getElementById("theoryKinds");kbox.innerHTML="";
+  kinds.forEach(k=>{const b=document.createElement("button");b.type="button";b.className="kind-btn"+(theoryKind===k?" on":"");b.textContent=k;b.onclick=()=>{theoryKind=k;renderTheories();};kbox.appendChild(b);});
+  const allTags=[...new Set(theoryData.flatMap(t=>t.tags||[]))].sort();
+  renderTagUI("theoryTags","theorySelectedTags",allTags,theorySelTags,renderTheories,"theoryTagSearch");
   let shown=0;
   theoryData.forEach(t=>{
     if(theoryCat!=="すべて"&&t.era!==theoryCat)return;
+    const badges=t.badges||[];
+    if(theoryKind==="眉唾系だけ"&&!badges.includes("眉唾"))return;
+    if(theoryKind==="眉唾を除く"&&badges.includes("眉唾"))return;
+    if(theoryKind==="論文ありだけ"&&!badges.includes("論文あり"))return;
+    if(theoryKind==="資料ありだけ"&&!badges.includes("資料あり"))return;
+    if(theorySelTags.size&&![...theorySelTags].every(tag=>(t.tags||[]).includes(tag)))return;
     const hay=JSON.stringify(t);
     if(q&&!hay.includes(q))return;
     shown++;
     const div=document.createElement("article");div.className="theory-theme";
     const era=document.createElement("div");era.className="theory-era";era.textContent=t.era;div.appendChild(era);
-    const h3=document.createElement("h3");h3.textContent=t.theme;div.appendChild(h3);
+    const h3=document.createElement("h3");h3.textContent=t.theme;(t.badges||[]).forEach(b=>h3.appendChild(badgeSpan(b)));div.appendChild(h3);
+    if(t.tags&&t.tags.length){const tr=document.createElement("div");tr.className="tag-row";t.tags.forEach(tag=>{const b=document.createElement("button");b.type="button";b.className="tag-chip"+(theorySelTags.has(tag)?" on":"");b.textContent="#"+tag;b.onclick=()=>{theorySelTags.has(tag)?theorySelTags.delete(tag):theorySelTags.add(tag);renderTheories();};tr.appendChild(b);});div.appendChild(tr);}
     const qq=document.createElement("p");qq.className="theory-q";qq.textContent="論点："+t.question;div.appendChild(qq);
     (t.theories||[]).forEach(th=>{
       const item=document.createElement("div");item.className="theory-item";
       const h4=document.createElement("h4");h4.textContent=th.name;
-      if(th.status){const s=document.createElement("span");s.className="theory-status";s.textContent=th.status;h4.appendChild(s);}
+      if(th.status){const s=document.createElement("span");s.className="theory-status";s.textContent=th.status;h4.appendChild(s);if(th.status.includes("眉唾"))h4.appendChild(badgeSpan("眉唾"));}
       item.appendChild(h4);
       [["主張",th.claim],["根拠",th.evidence],["反論・弱点",th.weakness]].forEach(([label,text])=>{
         if(!text)return;const p=document.createElement("p");
@@ -2540,6 +2588,7 @@ function renderTheories(){
   if(!shown){const p=document.createElement("p");p.textContent="該当するテーマがありません。";body.appendChild(p);}
 }
 document.getElementById("theorySearch").addEventListener("input",renderTheories);
+document.getElementById("theoryTagSearch").addEventListener("input",renderTheories);
 document.getElementById("theoryBtn").addEventListener("click",()=>{
   const panel=document.getElementById("theoryPanel");panel.hidden=!panel.hidden;
   document.getElementById("theoryBtn").setAttribute("aria-expanded",String(!panel.hidden));
@@ -2554,7 +2603,7 @@ document.getElementById("theoryBtn").addEventListener("click",()=>{
 (function(){
   var PANELS=[["aiBtn","aiPanel"],["discussBtn","discussionPanel"],["apiGuideBtn","apiGuidePanel"],
     ["textbookBtn","textbookPanel"],["encyBtn","encyPanel"],["favBtn","favPanel"],
-    ["chronoBtn","chronoPanel"],["courseBtn","coursePanel"],["relBtn","relPanel"],["mikataBtn","mikataPanel"],["theoryBtn","theoryPanel"],["memoBtn","memoPanel"]];
+    ["chronoBtn","chronoPanel"],["courseBtn","coursePanel"],["relBtn","relPanel"],["mikataBtn","mikataPanel"],["theoryBtn","theoryPanel"],["litBtn","litPanel"],["memoBtn","memoPanel"]];
   var view="matome"; // matome | map | panel
   function el(id){return document.getElementById(id);}
   function openPanelBtn(){
@@ -2814,6 +2863,77 @@ enhance();
  document.getElementById("memoDl").onclick=function(){
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([md()],{type:"text/markdown"}));a.download="nara-memos.md";a.click();URL.revokeObjectURL(a.href);
  };
+})();
+</script>
+
+<script>
+/* v5.3 文学・古地図 */
+(function(){
+let litData=null, litCat="すべて", litSelTags=new Set();
+async function loadLit(){
+  const body=document.getElementById("litBody");
+  if(!litData){try{const r=await fetch("literature.json?t="+Date.now());litData=await r.json();}catch(e){body.textContent="文学データの読み込みに失敗しました。";return;}}
+  renderLit();
+}
+function renderLit(){
+  if(!litData)return;
+  const body=document.getElementById("litBody");body.innerHTML="";
+  const q=(document.getElementById("litSearch").value||"").trim();
+  const cats=["すべて",...new Set(litData.map(x=>x.category))];
+  const chips=document.getElementById("litCats");chips.innerHTML="";
+  cats.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="ency-chip"+(litCat===c?" on":"");b.textContent=c;b.onclick=()=>{litCat=c;renderLit();};chips.appendChild(b);});
+  const allTags=[...new Set(litData.flatMap(x=>x.tags||[]))].sort();
+  if(typeof renderTagUI==="function")renderTagUI("litTags","litSelectedTags",allTags,litSelTags,renderLit,"litTagSearch");
+  let shown=0;
+  litData.forEach(x=>{
+    if(litCat!=="すべて"&&x.category!==litCat)return;
+    if(q&&!JSON.stringify(x).includes(q))return;
+    if(litSelTags.size&&![...litSelTags].every(t=>(x.tags||[]).includes(t)))return;
+    shown++;
+    const div=document.createElement("article");div.className="theory-theme";
+    const era=document.createElement("div");era.className="theory-era";era.textContent=x.category+"／"+x.era;div.appendChild(era);
+    const h3=document.createElement("h3");h3.textContent=x.title;div.appendChild(h3);
+    if(x.author){const a=document.createElement("p");a.className="theory-q";a.textContent="作者："+x.author;div.appendChild(a);}
+    if(x.tags&&x.tags.length){const tr=document.createElement("div");tr.className="tag-row";x.tags.forEach(tag=>{const b=document.createElement("button");b.type="button";b.className="tag-chip"+(litSelTags.has(tag)?" on":"");b.textContent="#"+tag;b.onclick=()=>{litSelTags.has(tag)?litSelTags.delete(tag):litSelTags.add(tag);renderLit();};tr.appendChild(b);});div.appendChild(tr);}
+    const sum=document.createElement("p");sum.textContent=x.summary;div.appendChild(sum);
+    if(x.nara_places&&x.nara_places.length){const p=document.createElement("p");p.textContent="関係地："+x.nara_places.join("、");div.appendChild(p);}
+    (x.quotes||[]).forEach(qt=>{
+      const box=document.createElement("div");box.className="lit-quote";
+      const o=document.createElement("div");o.className="orig";o.textContent="原文："+qt.original;box.appendChild(o);
+      const m=document.createElement("div");m.className="modern";m.textContent="現代仮名遣い："+qt.modern;box.appendChild(m);
+      if(qt.note){const n=document.createElement("div");n.className="qnote";n.textContent=qt.note;box.appendChild(n);}
+      div.appendChild(box);
+    });
+    if(x.sources&&x.sources.length){const s=document.createElement("div");s.className="theory-sources";s.appendChild(document.createTextNode("出典："));x.sources.forEach(src=>{if(src.url){const a=document.createElement("a");a.href=src.url;a.target="_blank";a.rel="noopener";a.textContent=src.name;s.appendChild(a);}else{const sp=document.createElement("span");sp.textContent=src.name+"　";s.appendChild(sp);}});div.appendChild(s);}
+    body.appendChild(div);
+  });
+  if(!shown){const p=document.createElement("p");p.textContent="該当する項目がありません。";body.appendChild(p);}
+}
+document.getElementById("litBtn").addEventListener("click",function(){
+  const panel=document.getElementById("litPanel");panel.hidden=!panel.hidden;
+  this.setAttribute("aria-expanded",String(!panel.hidden));if(!panel.hidden)loadLit();
+});
+document.getElementById("litSearch").addEventListener("input",renderLit);
+document.getElementById("litTagSearch").addEventListener("input",renderLit);
+/* 古地図ギャラリー */
+async function loadOldmaps(){
+  const body=document.getElementById("oldmapBody");if(!body)return;
+  let data;try{const r=await fetch("oldmaps.json?t="+Date.now());data=await r.json();}catch(e){body.textContent="古地図データの読み込みに失敗しました。";return;}
+  body.innerHTML="";const grid=document.createElement("div");grid.className="oldmap-grid";
+  data.forEach(m=>{
+    const card=document.createElement("article");card.className="oldmap-card";
+    const a=document.createElement("a");a.href=m.image_url;a.target="_blank";a.rel="noopener";a.title="拡大表示";
+    const img=document.createElement("img");img.src=m.image_url;img.alt=m.title;img.loading="lazy";a.appendChild(img);card.appendChild(a);
+    const h=document.createElement("h4");h.textContent=m.title;card.appendChild(h);
+    const meta=document.createElement("div");meta.className="oldmap-meta";
+    meta.textContent=[m.era,m.holder,"ライセンス："+m.license].filter(Boolean).join("／");card.appendChild(meta);
+    const d=document.createElement("p");d.textContent=m.description;card.appendChild(d);
+    if(m.source_url){const s=document.createElement("a");s.href=m.source_url;s.target="_blank";s.rel="noopener";s.textContent="出典ページ";card.appendChild(s);}
+    grid.appendChild(card);
+  });
+  body.appendChild(grid);
+}
+loadOldmaps();
 })();
 </script>
 </body>

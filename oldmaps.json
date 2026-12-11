@@ -1,0 +1,102 @@
+[
+  {
+    "title": "奈良町絵図（天理図書館保井文庫蔵）",
+    "era": "江戸時代・享保20年〜元文3年（1735〜1738）頃作成推定、景観年代は宝永6年〜享保2年（1709〜1717）",
+    "holder": "天理図書館保井文庫",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Naramachi_Map_Yasui_Collection.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Naramachi_Map_Yasui_Collection.jpg",
+    "license": "Public domain",
+    "description": "江戸時代の奈良町を手書きで描いた大型の都市図で、町屋・道路・山・水系・寺社を色分けして示す。東を上にする向きで、興福寺・東大寺・春日大社などの主要堂宇や奈良奉行所など公儀施設、町名が細かく記される。現在のならまち一帯の町割や寺社の位置関係を、近世の観光都市としての奈良の姿と重ねて読める点が見どころである。",
+    "overlay_bounds": null
+  },
+  {
+    "title": "紀伊大和河内伊賀山城伊勢六ヶ国絵図",
+    "era": "江戸前期",
+    "holder": "国立国会図書館",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/NDL1286169_%E7%B4%80%E4%BC%8A%E5%A4%A7%E5%92%8C%E6%B2%B3%E5%86%85%E4%BC%8A%E8%B3%80%E5%B1%B1%E5%9F%8E%E4%BC%8A%E5%8B%A2%E5%85%AD%E3%83%B6%E5%9B%BD%E7%B5%B5%E5%9B%B3.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:NDL1286169_%E7%B4%80%E4%BC%8A%E5%A4%A7%E5%92%8C%E6%B2%B3%E5%86%85%E4%BC%8A%E8%B3%80%E5%B1%B1%E5%9F%8E%E4%BC%8A%E5%8B%A2%E5%85%AD%E3%83%B6%E5%9B%BD%E7%B5%B5%E5%9B%B3.jpg",
+    "license": "Public domain",
+    "description": "書名は六ヶ国だが、実際には摂津・和泉・志摩も含む九ヶ国、すなわち紀伊半島全体を収める国絵図系の写図である。大和国は郡名と村形で示され、国ごとに一色で塗り分けられる。海路と距離、湊の舟掛り情報など正保国絵図の記載方法を受け継ぎつつ、紀伊国の村の記載が際立って詳しいなど、紀州藩での使用目的に合わせた編集の跡も読み取れる。",
+    "overlay_bounds": null
+  },
+  {
+    "title": "春日大宮若宮御祭礼図のうち南都地理之図",
+    "era": "江戸時代・寛保2年（1742）",
+    "holder": "早稲田大学図書館",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Nara_map_of_1742.png",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nara_map_of_1742.png",
+    "license": "Public domain",
+    "description": "藤原仲倫撰『春日大宮若宮御祭礼図』に収められた南都の地理図で、春日大社の祭礼を主題とする書物の中で奈良の地形と寺社・町の配置を示す。祭礼の舞台である春日大社・興福寺周辺と奈良町の関係を同時代の視点で確認できる。江戸中期の人々が奈良をどのような信仰と行事の空間として捉えていたかを知る手がかりになる一図である。",
+    "overlay_bounds": null
+  },
+  {
+    "title": "和州南都之図",
+    "era": "江戸時代・安永7年（1778）木版",
+    "holder": "西尾市岩瀬文庫",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Wash%C5%AB_Nanto_no_zu_%E5%92%8C%E5%B7%9E%E5%8D%97%E9%83%BD%E4%B9%8B%E5%9B%B3_%281778%29.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Wash%C5%AB_Nanto_no_zu_%E5%92%8C%E5%B7%9E%E5%8D%97%E9%83%BD%E4%B9%8B%E5%9B%B3_(1778).jpg",
+    "license": "Public domain",
+    "description": "1778年の木版による奈良の案内図で、65.4×43.8センチの紙面に寺社・名所・町並みを描く。宝永6年（1709）の同名図から続く南都絵図の系譜に位置し、時代ごとに書き継がれた地名や注記を比べることで、江戸時代の奈良の変化を追える。名所案内としての性格が強く、参詣者や旅人が奈良をどう巡ったかを想像させる点が見どころである。",
+    "overlay_bounds": null
+  },
+  {
+    "title": "和州奈良之図",
+    "era": "江戸時代・天保15年（1844）木版",
+    "holder": "国土地理院古地図コレクション",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Wash%C5%AB_Nara_no_zu_%E5%92%8C%E5%B7%9E%E5%A5%88%E8%89%AF%E4%B9%8B%E5%9B%B3.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Wash%C5%AB_Nara_no_zu_%E5%92%8C%E5%B7%9E%E5%A5%88%E8%89%AF%E4%B9%8B%E5%9B%B3.jpg",
+    "license": "Public domain",
+    "description": "奈良の絵図屋庄八が天保15年（1844）に作った色刷りの版図で、57.0×43.5センチ。奈良奉行所を中心に東を上にして描き、吉野・高野・京都・大坂・河内などへの里程、奈良八景、社寺の年中行事や祭礼まで紹介する名所案内図である。幕末の奈良が観光地としてどう案内されていたか、周囲の情報量の多さも含めて楽しめる一枚である。",
+    "overlay_bounds": null
+  },
+  {
+    "title": "平城京の復原図（河田羆等編）",
+    "era": "明治30年（1897）刊行・奈良時代（710〜784）の都城を復原",
+    "holder": "国立国会図書館デジタルコレクション",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Heijo_City_%28Year_710%29_map.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Heijo_City_(Year_710)_map.jpg",
+    "license": "Public domain",
+    "description": "明治時代に編まれた平城京の復原図で、710年の遷都当時の都城の姿を条坊の区画とともに示す。長安を参考にした都の設計や、平城宮を北端に置く都市の骨格を一望できる。奈良時代に作られた地図ではなく、近代の研究による復原である点に注意しつつ、現在の奈良市街の西側に広がっていた古代都城の規模を実感する入口として有効な図である。",
+    "overlay_bounds": null
+  },
+  {
+    "title": "藤原京の条坊図",
+    "era": "現代作成の復元図・対象は藤原京（694〜710）",
+    "holder": "Wikimedia Commons（作者：パパイヤ）",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Fujiwarakyo2.gif",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fujiwarakyo2.gif",
+    "license": "Public domain",
+    "description": "藤原京の条坊区画を示す現代作成の図で、作者によりパブリックドメインで公開されている。694年に遷都し710年に平城京へ移るまでの短い期間の都でありながら、条坊制による計画都市の先駆けとして重要な位置を占める。大和三山に囲まれた橿原市・明日香村一帯の地形と都城の範囲を重ね、平城京の復原図と見比べると古代都城の発展が分かりやすい。",
+    "overlay_bounds": null
+  },
+  {
+    "title": "奈良市街名区古蹟図 附順路案内記",
+    "era": "明治27年（1894）",
+    "holder": "奈良県立図書情報館",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Nara_shigai_meiku_kosekizu.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nara_shigai_meiku_kosekizu.jpg",
+    "license": "Public domain",
+    "description": "筒井梅吉による明治27年（1894）の奈良市街図で、名区や古蹟と順路案内を併せ持つ。江戸時代の名所案内図の伝統を受け継ぎながら、近代の市街地としての奈良を描く点が特徴である。鉄道開通前後の奈良で、東大寺・春日大社・興福寺などの古蹟をどのような順路で巡ることが勧められていたかを知ることができ、観光案内の近代化をうかがえる。",
+    "overlay_bounds": null
+  },
+  {
+    "title": "奈良町実測全図",
+    "era": "明治29年（1896）",
+    "holder": "国立国会図書館",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Nara_Survey_Map_1896.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nara_Survey_Map_1896.jpg",
+    "license": "Public domain",
+    "description": "阪田一郎・塚本松治郎による明治29年（1896）の実測図で、絵図的な名所案内から測量に基づく近代地図へ移る時期の奈良町を記録する。町並みや道路、水系の位置が実測で示されるため、江戸時代の奈良町絵図や和州奈良之図と重ねると、近世から近代にかけての市街地の変化を具体的に比べられる。明治の奈良の地形と都市構造を知る基礎資料である。",
+    "overlay_bounds": null
+  },
+  {
+    "title": "奈良明細全図",
+    "era": "明治41年（1908）",
+    "holder": "国立国会図書館",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Nara_Detail_Map_1908.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nara_Detail_Map_1908.jpg",
+    "license": "Public domain",
+    "description": "橋本信吉による明治41年（1908）の奈良明細全図で、平城遷都1200年祭を控えた時期の奈良市街を詳しく描く。1896年の実測全図から約十年後の姿であり、鉄道や近代施設の整備が進む奈良の変化を追う比較材料になる。寺社や名所だけでなく市街地の細部まで記されるため、現在の奈良公園・ならまち周辺の原形を探る手がかりとしても見どころが多い。",
+    "overlay_bounds": null
+  }
+]
