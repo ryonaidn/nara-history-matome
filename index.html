@@ -144,6 +144,38 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
 .tb-refs{font-size:13px;color:var(--muted)}
 #textbookBtn{background:transparent;color:#fff;border:2px solid #fff;border-radius:6px;padding:7px 16px;font-size:15px;font-weight:700;cursor:pointer}
 #textbookBtn:hover{background:rgba(255,255,255,.15)}
+
+.tb-column{background:#fdf6e3;border:1px solid #e3d5a8;border-left:5px solid #c9a227;border-radius:8px;padding:14px 18px;margin:18px 0}
+.tb-column h5{margin:0 0 8px;font-size:15.5px;color:#7a5c00}
+.textbook h3,.textbook h4{scroll-margin-top:16px}
+.tb-table{display:block;overflow-x:auto}
+.tb-note-btn{margin-left:10px;background:#fff8d6;color:#7a5c00;border:1px solid #d9c26a;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700;cursor:pointer;vertical-align:middle;white-space:nowrap}
+.tb-note-btn:hover{background:#ffef9e}
+.tb-note-box{border:1px dashed #d9c26a;background:#fffdf2;border-radius:8px;padding:12px 14px;margin:8px 0 16px}
+.tb-note-box textarea{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--line);border-radius:6px;font-size:14.5px;font-family:inherit;resize:vertical;background:#fff}
+.tb-note-form-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.tb-note-form-actions>button{background:var(--green);color:#fff;border:none;border-radius:6px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer}
+.tb-swatch{width:30px;height:30px;border-radius:50%;border:2px solid #bbb;cursor:pointer;padding:0}
+.tb-swatch.sel{border-color:#333;box-shadow:0 0 0 2px #fff,0 0 0 4px #333}
+.tb-note-card{border-radius:4px;padding:10px 12px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.15);font-size:14.5px}
+.tb-note-card .tb-note-text{white-space:pre-wrap;word-break:break-word}
+.tb-note-meta{font-size:12px;color:#666;margin-top:6px}
+.tb-note-actions{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.tb-note-actions button{background:rgba(255,255,255,.75);border:1px solid #bbb;border-radius:6px;padding:4px 12px;font-size:12.5px;cursor:pointer}
+.tb-notes-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.tb-notes-toolbar button{background:#fff;color:var(--green);border:1px solid var(--green);border-radius:6px;padding:7px 14px;font-size:13.5px;font-weight:700;cursor:pointer}
+#tbNotesList{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0;background:#fffdf7}
+#tbNotesList input[type=search],#tbNotesList select{padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:14px;font-family:inherit}
+mark.tb-marker{padding:0 1px;border-radius:2px;cursor:pointer;color:inherit}
+mark.tb-marker[data-color=yellow]{background:#fff176}
+mark.tb-marker[data-color=pink]{background:#f8bbd0}
+mark.tb-marker[data-color=blue]{background:#bbdefb}
+mark.tb-marker[data-color=green]{background:#c8e6c9}
+#tbMarkerBar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:1200;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.25);padding:8px 14px;display:flex;gap:8px;align-items:center;font-size:13.5px;max-width:94vw;flex-wrap:wrap;justify-content:center}
+#tbMarkerBar[hidden]{display:none}
+#tbMarkerBar button{border:1px solid #bbb;background:#fff;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700;cursor:pointer}
+#tbMarkerBar .mk-yellow{background:#fff176}#tbMarkerBar .mk-pink{background:#f8bbd0}#tbMarkerBar .mk-blue{background:#bbdefb}#tbMarkerBar .mk-green{background:#c8e6c9}
+@media(max-width:640px){.textbook p{font-size:15px}.tb-table{font-size:13px}.tb-table th{white-space:normal}}
 #aiAddManual{background:#fff;color:var(--green);border:1px solid var(--green);border-radius:6px;padding:7px 14px;font-size:13.5px;font-weight:700;cursor:pointer}
 </style>
 </head>
@@ -341,209 +373,25 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
   <section class="aipanel textbook" id="textbookPanel" hidden>
     <h2>奈良の歴史教科書</h2>
     <p class="ai-note">奈良の歴史を、弥生・古墳時代から近代まで章立てで順に読める教科書形式のまとめです。本文は当サイトの言葉で書き、諸説ある事柄は明記しています。画像はライセンスを確認できたもののみを使い、出典・作者・ライセンスを添えています。</p>
-    <div id="textbookBody"><!-- 奈良歴史まとめ「歴史教科書」タブ用コンテンツ断片。本文は本サイト向けに書き下ろし、画像はWikimedia Commonsでライセンスを確認したもののみ使用。 -->
-<div class="textbook">
-<p>奈良の歴史は、稲作のムラから始まり、大きな古墳、飛鳥の宮、藤原京・平城京という都づくり、そして寺社を中心に栄えた中世、文化財を守る近代へと続いています。この教科書では、その流れを6章に分けてたどります。はっきり分かっていないことは「〜説」と書き、断定しません。</p>
-<nav class="tb-toc" aria-label="歴史教科書の目次">
-<strong>目次</strong>
-<ol>
-<li><a href="#textbook-ch1">第1章　弥生・古墳時代の大和（纒向・箸墓・大王墓）</a></li>
-<li><a href="#textbook-ch2">第2章　飛鳥時代（蘇我氏・大化の改新・壬申の乱）</a></li>
-<li><a href="#textbook-ch3">第3章　藤原京と律令国家</a></li>
-<li><a href="#textbook-ch4">第4章　平城京と奈良時代（聖武天皇・東大寺・正倉院）</a></li>
-<li><a href="#textbook-ch5">第5章　平安〜中世の奈良（南都六宗・興福寺・南都焼討ち）</a></li>
-<li><a href="#textbook-ch6">第6章　近世・近代の奈良（文化財保護・世界遺産）</a></li>
-</ol>
-</nav>
-
-<h3 id="textbook-ch1">第1章　弥生・古墳時代の大和（纒向・箸墓・大王墓）</h3>
-<p>弥生時代の大和（今の奈良盆地）では、川や湧き水の近くに環濠集落が営まれ、稲作を中心に人々が暮らしました。田原本町の唐古・鍵遺跡は、長く続いた大きなムラとして知られます。やがて地域の有力者が力を伸ばし、3世紀ごろ、桜井市の纒向遺跡に、各地から土器が集まる大きな集落が現れます。農具が少なく、祭祀に関わる遺物が多いことなどから、普通のムラとは性格が違うと考えられ、初期ヤマト政権の中心地だったという説や、邪馬台国の所在地をここに求める畿内説があります。ただし邪馬台国の場所は九州説もあり、決着していません。</p>
-<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Makimuku_Site%2C_tatemonogun.jpg/500px-Makimuku_Site%2C_tatemonogun.jpg" alt="纒向遺跡辻地区の建物群跡" loading="lazy"><figcaption>纒向遺跡辻地区の建物群跡（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）</figcaption></figure>
-<p>纒向の近くには、全長約280メートルとされる箸墓古墳があります。3世紀中頃から後半の築造と考えられ、初期の巨大な前方後円墳として、古墳時代の始まりを示す大王墓とみられています。被葬者を卑弥呼とする説もありますが、内部は調査できておらず、確定していません。その後、大和では佐紀・馬見などの古墳群に大王墓級の前方後円墳が築かれ、5世紀には巨大古墳の中心は大阪平野へ移ります。古墳の大きさや副葬品は、王の力と各地の豪族との結びつきを映す鏡といえます。</p>
-<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Hashihaka-kofun_entrance.JPG/500px-Hashihaka-kofun_entrance.JPG" alt="箸墓古墳の入り口" loading="lazy"><figcaption>箸墓古墳の入り口（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）</figcaption></figure>
-<p>古墳時代の大和を学ぶときは、墳丘の形だけでなく、埴輪や鏡、鉄器などの副葬品、周濠や葺石の様子にも目を向けることが大切です。大きな古墳を造るには、土を運ぶ人々、石や木を加工する技術者、工事を進める組織が必要でした。つまり古墳は、亡くなった王の墓であると同時に、その時代の社会がどれだけの人を動かせたかを示す証拠でもあります。大和の古墳群は、後の都づくりへつながる力の土台を物語っています。</p>
-<h4>重要語句</h4>
-<ul class="tb-terms">
-<li><strong>環濠集落</strong>：周囲に溝をめぐらせた弥生時代の集落。</li>
-<li><strong>纒向遺跡</strong>：桜井市にある3世紀ごろの大きな集落跡。初期ヤマト政権の中心地という説がある。</li>
-<li><strong>前方後円墳</strong>：円い後円部と台形の前方部からなる古墳の形。</li>
-<li><strong>大王墓</strong>：ヤマト政権の王（大王）の墓と考えられる大きな古墳。</li>
-</ul>
-<h4>年表</h4>
-<table class="tb-table">
-<tr><th>時期</th><th>できごと</th></tr>
-<tr><td>弥生時代</td><td>唐古・鍵遺跡など、奈良盆地に環濠集落が営まれる</td></tr>
-<tr><td>3世紀ごろ</td><td>纒向遺跡に大きな集落が形成される</td></tr>
-<tr><td>3世紀中頃〜後半（推定）</td><td>箸墓古墳が築かれる</td></tr>
-<tr><td>4〜5世紀</td><td>佐紀・馬見などに大王墓級の前方後円墳が築かれる</td></tr>
-</table>
-<h4>関連記事</h4>
-<ul>
-<li><a href="#article-era-yayoi-yamato" onclick="return jumpToArticle('era-yayoi-yamato')">弥生時代の大和</a></li>
-<li><a href="#article-site-makimuku-iseki" onclick="return jumpToArticle('site-makimuku-iseki')">纒向遺跡｜邪馬台国論争でも注目される初期ヤマト政権の中心地</a></li>
-<li><a href="#article-site-hashihaka-kofun" onclick="return jumpToArticle('site-hashihaka-kofun')">箸墓古墳 全長約278m、最古級の前方後円墳 卑弥呼の墓説も</a></li>
-<li><a href="#article-study-makimuku-yamataikoku" onclick="return jumpToArticle('study-makimuku-yamataikoku')">纒向遺跡と邪馬台国論争、畿内説の有力候補地</a></li>
-</ul>
-<p class="tb-refs">出典：奈良県立橿原考古学研究所附属博物館「纒向遺跡」<a href="https://www.kashikoken.jp/museum/yamatonoiseki/kofun/makimuku.html" target="_blank" rel="noopener">https://www.kashikoken.jp/museum/yamatonoiseki/kofun/makimuku.html</a>／同「ホケノ山古墳と箸墓古墳」<a href="https://www.kashikoken.jp/museum/yamatonoiseki/kofun/hokenoyama-hashika.html" target="_blank" rel="noopener">https://www.kashikoken.jp/museum/yamatonoiseki/kofun/hokenoyama-hashika.html</a>／奈良県「箸墓古墳」<a href="https://www.pref.nara.lg.jp/ikasu-nara/bunkashigen/main10577.html" target="_blank" rel="noopener">https://www.pref.nara.lg.jp/ikasu-nara/bunkashigen/main10577.html</a></p>
-<nav class="tb-nav"><span></span><a href="#textbook-ch2">次の章：第2章　飛鳥時代 →</a></nav>
-
-<h3 id="textbook-ch2">第2章　飛鳥時代（蘇我氏・大化の改新・壬申の乱）</h3>
-<p>6世紀末から7世紀にかけて、天皇の宮は飛鳥（明日香村周辺）に置かれることが多くなりました。渡来系の人々の技術や仏教が伝わり、蘇我馬子は飛鳥寺の造営を進めます。石舞台古墳は巨石の石室で知られ、馬子の墓という説が有力とされますが、断定はできません。推古天皇の時代には厩戸王（聖徳太子）が政治に関わったと伝えられ、斑鳩に法隆寺が営まれました。飛鳥では宮殿・寺院・古墳が近接し、東アジアとの交流の中で国の仕組みが整えられていきました。</p>
-<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Ishibutai-kofun_Asuka_Nara_pref05n4592.jpg/500px-Ishibutai-kofun_Asuka_Nara_pref05n4592.jpg" alt="石舞台古墳の巨石の石室" loading="lazy"><figcaption>石舞台古墳（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）</figcaption></figure>
-<p>645年、中大兄皇子と中臣鎌足らが蘇我入鹿を倒す乙巳の変が起こり、続く改革は大化の改新と呼ばれます。土地と人民を天皇のもとに置く公地公民の方針が示されましたが、改革の実態や詔の内容については、後世の編さんをどう読むかで議論があります。663年の白村江の戦いの敗北後は防衛と国づくりが急がれ、672年には天智天皇の後継をめぐって壬申の乱が起こり、大海人皇子（天武天皇）が勝利しました。天武・持統の時代に、天皇を中心とする国家の形がさらに固まっていきます。</p>
-<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Asukadera%2C_koudou-ato.jpg/500px-Asukadera%2C_koudou-ato.jpg" alt="飛鳥寺講堂跡" loading="lazy"><figcaption>飛鳥寺講堂跡（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）</figcaption></figure>
-<p>飛鳥時代の遺跡は、明日香村の田園の中に宮殿跡、寺院跡、石造物、古墳が点在しているのが特徴です。発掘調査では、水時計の跡や庭園の石組み、工房の跡なども見つかり、記録だけでは分からない暮らしと技術の姿が見えてきました。『日本書紀』などの史料は後世に編さんされたものなので、考古学の成果と照らし合わせながら読むことが大切です。飛鳥は、古代国家が形づくられていく過程を現場で確かめられる場所です。</p>
-<h4>重要語句</h4>
-<ul class="tb-terms">
-<li><strong>蘇我氏</strong>：飛鳥時代に大きな力を持った豪族。馬子・蝦夷・入鹿らが知られる。</li>
-<li><strong>乙巳の変</strong>：645年に蘇我入鹿が倒された政変。</li>
-<li><strong>大化の改新</strong>：乙巳の変の後に進められたとされる政治改革。</li>
-<li><strong>壬申の乱</strong>：672年に皇位継承をめぐって起こった内乱。</li>
-</ul>
-<h4>年表</h4>
-<table class="tb-table">
-<tr><th>年</th><th>できごと</th></tr>
-<tr><td>588年ごろ〜</td><td>飛鳥寺の造営が始まる</td></tr>
-<tr><td>645年</td><td>乙巳の変。大化の改新が始まる</td></tr>
-<tr><td>663年</td><td>白村江の戦いで倭軍が敗れる</td></tr>
-<tr><td>672年</td><td>壬申の乱。大海人皇子が勝利する</td></tr>
-</table>
-<h4>関連記事</h4>
-<ul>
-<li><a href="#article-person-suiko-umako" onclick="return jumpToArticle('person-suiko-umako')">推古天皇と蘇我馬子</a></li>
-<li><a href="#article-person-isshi-coup" onclick="return jumpToArticle('person-isshi-coup')">乙巳の変と大化の改新、蘇我氏本宗家が倒れた645年</a></li>
-<li><a href="#article-person-jinshin-war" onclick="return jumpToArticle('person-jinshin-war')">壬申の乱672年、吉野から挙兵した大海人皇子</a></li>
-<li><a href="#article-site-ishibutai-kofun" onclick="return jumpToArticle('site-ishibutai-kofun')">石舞台古墳 巨石30個の石室は日本最大級 蘇我馬子の墓説も</a></li>
-</ul>
-<p class="tb-refs">出典：奈良文化財研究所 飛鳥資料館「飛鳥資料館について」<a href="https://www.nabunken.go.jp/asuka/about/index.html" target="_blank" rel="noopener">https://www.nabunken.go.jp/asuka/about/index.html</a>／奈良県「なら記紀・万葉 名所図会 ―日本書紀・旅編―」<a href="http://www.pref.nara.jp/miryoku/zue-shoki-tabi/HTML/index14.html" target="_blank" rel="noopener">http://www.pref.nara.jp/miryoku/zue-shoki-tabi/HTML/index14.html</a></p>
-<nav class="tb-nav"><a href="#textbook-ch1">← 前の章：第1章</a><a href="#textbook-ch3">次の章：第3章　藤原京と律令国家 →</a></nav>
-
-<h3 id="textbook-ch3">第3章　藤原京と律令国家</h3>
-<p>694年、持統天皇は都を藤原京（橿原市・明日香村・桜井市にまたがる地域）へ移しました。藤原京は、宮を中央に置き、条坊と呼ばれる碁盤目状の道路で区画した、日本で初めて計画的に造られた本格的な都城とされます。宮殿は瓦葺きで礎石の上に柱を立てる建物となり、大極殿や朝堂院で儀式と政治が行われました。都の範囲については、近年の発掘で従来の想定より広かった可能性が示されており、研究が続いています。人口の推定にも幅があり、数字は目安として読む必要があります。</p>
-<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Fujiwara-kyo_Kashihara_Nara_pref_Japan08s3.jpg/500px-Fujiwara-kyo_Kashihara_Nara_pref_Japan08s3.jpg" alt="藤原京跡" loading="lazy"><figcaption>藤原京跡（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）</figcaption></figure>
-<p>701年には大宝律令が完成し、刑罰の律と行政の令からなる法典のもと、役所の組織や税・戸籍の仕組みが整えられました。こうした法と官僚制で国を治める体制を律令国家といいます。藤原不比等らが編さんや政治に大きな役割を果たしたと伝えられます。京内には大官大寺や薬師寺などの大寺院が置かれ、薬師寺はのちに平城京へ移りました。藤原京の時代は約16年と短いものの、飛鳥の宮から平城京へつながる、国家の骨格が固まった時期でした。</p>
-<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Yakushi-ji%2C_kondou-3.jpg/500px-Yakushi-ji%2C_kondou-3.jpg" alt="薬師寺金堂" loading="lazy"><figcaption>薬師寺金堂。薬師寺は藤原京から平城京へ移ったとされる（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）</figcaption></figure>
-<p>律令国家の仕組みは、戸籍に人々を登録し、税を集め、役人を任命して地方へ派遣することで成り立っていました。そのため、文書や木簡が大量に作られ、情報の管理が政治の要になりました。藤原京の発掘では道路や宅地、井戸、木簡などが見つかり、都の暮らしの実像が少しずつ明らかになっています。都の大きさや人口のように、調査の進展で見方が変わる点も多く、藤原京研究は今も発展途上です。</p>
-<h4>重要語句</h4>
-<ul class="tb-terms">
-<li><strong>藤原京</strong>：694年に遷都した、計画的に造られた本格的な都城。</li>
-<li><strong>条坊</strong>：都を碁盤目状に区切る道路と区画の仕組み。</li>
-<li><strong>大宝律令</strong>：701年に完成した律と令からなる法典。</li>
-<li><strong>律令国家</strong>：律令という法と官僚制によって治められる国家。</li>
-</ul>
-<h4>年表</h4>
-<table class="tb-table">
-<tr><th>年</th><th>できごと</th></tr>
-<tr><td>694年</td><td>藤原京へ遷都する</td></tr>
-<tr><td>701年</td><td>大宝律令が完成する</td></tr>
-<tr><td>708年</td><td>和同開珎が発行される</td></tr>
-<tr><td>710年</td><td>平城京へ遷都する</td></tr>
-</table>
-<h4>関連記事</h4>
-<ul>
-<li><a href="#article-site-fujiwara-kyuseki" onclick="return jumpToArticle('site-fujiwara-kyuseki')">藤原宮跡 日本初の本格的都城「藤原京」の中枢</a></li>
-<li><a href="#article-person-jito-fujiwarakyo" onclick="return jumpToArticle('person-jito-fujiwarakyo')">持統天皇と藤原京</a></li>
-<li><a href="#article-person-fujiwara-fuhito" onclick="return jumpToArticle('person-fujiwara-fuhito')">藤原不比等</a></li>
-<li><a href="#article-site-motoyakushiji-ato" onclick="return jumpToArticle('site-motoyakushiji-ato')">本薬師寺跡｜天武天皇発願、薬師寺の前身となった双塔の官寺</a></li>
-</ul>
-<p class="tb-refs">出典：奈良文化財研究所「藤原宮跡資料室」<a href="https://www.nabunken.go.jp/fujiwara/" target="_blank" rel="noopener">https://www.nabunken.go.jp/fujiwara/</a>／橿原市「藤原京と大宝律令」<a href="https://www.city.kashihara.nara.jp/shiseijoho/koho/4/10309.html" target="_blank" rel="noopener">https://www.city.kashihara.nara.jp/shiseijoho/koho/4/10309.html</a></p>
-<nav class="tb-nav"><a href="#textbook-ch2">← 前の章：第2章</a><a href="#textbook-ch4">次の章：第4章　平城京と奈良時代 →</a></nav>
-
-<h3 id="textbook-ch4">第4章　平城京と奈良時代（聖武天皇・東大寺・正倉院）</h3>
-<p>710年、都は平城京（奈良市）へ移りました。朱雀大路を軸に条坊が広がり、北側の平城宮で政治が行われました。貴族や役人、寺院、市場が集まる国際色豊かな都で、遣唐使を通じて唐の制度や文化が取り入れられました。一方で、税や労役の負担、疫病や飢饉など、民衆の暮らしは厳しい面もありました。長屋王の変や藤原仲麻呂の乱など、政権をめぐる争いも起こります。木簡や正倉院文書からは、都の役所や人々の日常が具体的に読み取れます。</p>
-<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Heijokyo_Suzakumon_05.JPG/500px-Heijokyo_Suzakumon_05.JPG" alt="復原された平城宮朱雀門" loading="lazy"><figcaption>平城宮朱雀門（復原）（出典: Wikimedia Commons、KENPEI、CC BY-SA 3.0）</figcaption></figure>
-<p>聖武天皇は仏教の力で国を守ろうとし、国分寺・国分尼寺の建立を命じ、東大寺の大仏（盧舎那仏）の造立を進めました。752年には大仏の開眼供養が行われました。聖武天皇の死後、光明皇后が天皇の遺愛品などを大仏に献じ、それらが正倉院に伝わったことが、正倉院宝物の始まりとされます。宝物には大陸や西アジアとの交流を示す品も含まれ、奈良時代の工芸と国際交流を知る貴重な資料です。784年に長岡京へ移るまで、平城京は日本の中心でした。</p>
-<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Todaiji07s3200.jpg/500px-Todaiji07s3200.jpg" alt="東大寺大仏殿" loading="lazy"><figcaption>東大寺（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）</figcaption></figure>
-<p>奈良時代の文化は、唐だけでなく朝鮮半島や西アジアなどとの交流の中で育ちました。正倉院宝物や寺院の仏像、万葉集の歌は、その豊かさを示しています。一方で、地方では重い税に耐えかねて逃げる人々もいたと記録され、都の繁栄と地方の負担は表裏一体でした。平城宮跡では朱雀門や大極殿が復原され、発掘で分かった都の姿を体感できます。華やかさと負担の両面を見ることが、奈良時代を理解する鍵です。</p>
-<h4>重要語句</h4>
-<ul class="tb-terms">
-<li><strong>平城京</strong>：710年から784年ごろまで都が置かれた地。現在の奈良市。</li>
-<li><strong>聖武天皇</strong>：国分寺建立や東大寺大仏造立を進めた天皇。</li>
-<li><strong>東大寺</strong>：大仏を本尊とする、鎮護国家の大寺。</li>
-<li><strong>正倉院</strong>：東大寺に付属した宝庫。宝物は現在、宮内庁が管理する。</li>
-</ul>
-<h4>年表</h4>
-<table class="tb-table">
-<tr><th>年</th><th>できごと</th></tr>
-<tr><td>710年</td><td>平城京へ遷都する</td></tr>
-<tr><td>741年</td><td>国分寺・国分尼寺建立の詔が出される</td></tr>
-<tr><td>752年</td><td>東大寺大仏の開眼供養が行われる</td></tr>
-<tr><td>756年</td><td>光明皇后が聖武天皇の遺愛品などを献納する</td></tr>
-<tr><td>784年</td><td>長岡京へ遷都する</td></tr>
-</table>
-<h4>関連記事</h4>
-<ul>
-<li><a href="#article-site-heijo-kyuseki" onclick="return jumpToArticle('site-heijo-kyuseki')">平城宮跡 奈良時代の都の中枢 朱雀門と第一次大極殿が復原</a></li>
-<li><a href="#article-person-shomu-daibutsu" onclick="return jumpToArticle('person-shomu-daibutsu')">聖武天皇と大仏建立、東大寺盧舎那仏の発願</a></li>
-<li><a href="#article-study-shosoin-treasures" onclick="return jumpToArticle('study-shosoin-treasures')">正倉院宝物の研究、蘭奢待の香りと年代を科学分析</a></li>
-<li><a href="#article-person-daibutsu-kaigen-752" onclick="return jumpToArticle('person-daibutsu-kaigen-752')">東大寺大仏開眼供養（752年）</a></li>
-</ul>
-<p class="tb-refs">出典：宮内庁「正倉院」<a href="https://www.kunaicho.go.jp/kids/shisetsu/shosoin.html" target="_blank" rel="noopener">https://www.kunaicho.go.jp/kids/shisetsu/shosoin.html</a>／文化庁「日本の世界遺産一覧」<a href="https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/" target="_blank" rel="noopener">https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/</a></p>
-<nav class="tb-nav"><a href="#textbook-ch3">← 前の章：第3章</a><a href="#textbook-ch5">次の章：第5章　平安〜中世の奈良 →</a></nav>
-
-<h3 id="textbook-ch5">第5章　平安〜中世の奈良（南都六宗・興福寺・南都焼討ち）</h3>
-<p>都が京都へ移った後も、奈良（南都）の大寺院は仏教の学問の中心であり続けました。奈良時代に栄えた三論・成実・法相・倶舎・華厳・律の六つの宗派は南都六宗と呼ばれます。興福寺は藤原氏の氏寺として栄え、春日大社は藤原氏の氏神を祀る社として結びつきました。寺院は荘園を持ち、僧兵と呼ばれる武装した人々も現れて、朝廷や武士政権と対立することがありました。奈良は政治の都ではなくなっても、宗教と文化の重みを持ち続けたのです。</p>
-<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Kofuku-ji%2C_gaikan-2.jpg/500px-Kofuku-ji%2C_gaikan-2.jpg" alt="興福寺東金堂と五重塔" loading="lazy"><figcaption>興福寺東金堂・五重塔（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）</figcaption></figure>
-<p>1180年、平重衡の軍が奈良を攻め、東大寺と興福寺の多くが焼失しました。これを南都焼討ちといいます。火がどのように広がったかについては記録や物語で見方が分かれる部分もあります。その後、僧の重源らの勧進や武士政権の支援で大仏殿などが再建され、興福寺も復興しました。中世の奈良では、寺社の祭礼や市が人々を集め、吉野では南朝が開かれるなど、政治と宗教が絡み合う歴史が続きました。</p>
-<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Kasuga-taisha%2C_chumon-3.jpg/500px-Kasuga-taisha%2C_chumon-3.jpg" alt="春日大社中門" loading="lazy"><figcaption>春日大社中門（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）</figcaption></figure>
-<p>中世の奈良では、興福寺や東大寺、春日大社が祭礼や法会を通じて人々を集め、門前には市や職人の町が広がりました。僧侶は学問だけでなく、勧進による募金や土木工事、地域の仲裁などにも関わりました。南都焼討ちからの復興は、焼けた寺を建て直すだけでなく、奈良の宗教的な権威を取り戻す営みでもありました。平安から中世の奈良は、都が移ってもなお、日本の信仰と文化の中心の一つであり続けました。鹿が神使として大切にされる春日野の風景も、こうした寺社の歴史と深く結びついています。</p>
-<h4>重要語句</h4>
-<ul class="tb-terms">
-<li><strong>南都六宗</strong>：奈良の大寺院で学ばれた六つの仏教宗派の総称。</li>
-<li><strong>興福寺</strong>：藤原氏の氏寺。法相宗の大本山。</li>
-<li><strong>僧兵</strong>：武装した寺院の人々。強訴や合戦に関わった。</li>
-<li><strong>南都焼討ち</strong>：1180年に平重衡の軍の攻撃で東大寺・興福寺などが焼けた事件。</li>
-</ul>
-<h4>年表</h4>
-<table class="tb-table">
-<tr><th>年</th><th>できごと</th></tr>
-<tr><td>768年</td><td>春日大社の社殿が整えられたと伝えられる</td></tr>
-<tr><td>794年</td><td>平安京へ遷都。奈良は南都として寺社が栄える</td></tr>
-<tr><td>1180年</td><td>南都焼討ちで東大寺・興福寺などが焼失する</td></tr>
-<tr><td>1336年</td><td>後醍醐天皇が吉野へ入り、南朝が開かれる</td></tr>
-</table>
-<h4>関連記事</h4>
-<ul>
-<li><a href="#article-site-kofukuji" onclick="return jumpToArticle('site-kofukuji')">興福寺｜藤原氏の氏寺と五重塔の寺</a></li>
-<li><a href="#article-site-kasuga-taisha" onclick="return jumpToArticle('site-kasuga-taisha')">春日大社｜藤原氏の氏神と鹿の神使の社</a></li>
-<li><a href="#article-person-nanto-yakiuchi-1180" onclick="return jumpToArticle('person-nanto-yakiuchi-1180')">南都焼討ち（1180年）</a></li>
-<li><a href="#article-era-medieval-nara" onclick="return jumpToArticle('era-medieval-nara')">中世の奈良と僧兵</a></li>
-</ul>
-<p class="tb-refs">出典：文化庁「日本の世界遺産一覧」（古都奈良の文化財）<a href="https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/" target="_blank" rel="noopener">https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/</a>／奈良県「飛鳥・藤原の宮都 世界文化遺産登録決定！」<a href="https://www.pref.nara.lg.jp/n002/p151340.html" target="_blank" rel="noopener">https://www.pref.nara.lg.jp/n002/p151340.html</a></p>
-<nav class="tb-nav"><a href="#textbook-ch4">← 前の章：第4章</a><a href="#textbook-ch6">次の章：第6章　近世・近代の奈良 →</a></nav>
-
-<h3 id="textbook-ch6">第6章　近世・近代の奈良（文化財保護・世界遺産）</h3>
-<p>近世の奈良では、寺社参詣や奈良晒などの産業、町人文化が育ちました。明治時代に入ると、神仏分離や廃仏毀釈の影響で寺院や仏像が失われる危機もありましたが、古い建物や宝物を守ろうとする動きも強まります。1897年には古社寺保存法が制定され、1950年には文化財保護法ができて、国宝や重要文化財、史跡などの保護の仕組みが整いました。奈良の寺社は、信仰の場であると同時に、歴史を伝える文化財として守られるようになっていきます。</p>
-<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Horyu-ji10s3200.jpg/500px-Horyu-ji10s3200.jpg" alt="法隆寺中門と五重塔" loading="lazy"><figcaption>法隆寺中門と五重塔（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）</figcaption></figure>
-<p>1993年に「法隆寺地域の仏教建造物」、1998年に「古都奈良の文化財」が世界文化遺産に登録され、2004年には奈良県南部を含む「紀伊山地の霊場と参詣道」も登録されました。さらに2026年には、宮殿・寺院・墳墓など19の構成資産からなる「飛鳥・藤原の宮都」が世界文化遺産に登録されました。世界遺産は、守るべき価値を世界で共有する仕組みです。発掘調査や修理、まちづくりとどう両立させるかが、今の奈良の課題であり続けています。</p>
-<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Yakushiji_Nara19n4470.jpg/500px-Yakushiji_Nara19n4470.jpg" alt="薬師寺" loading="lazy"><figcaption>薬師寺（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）</figcaption></figure>
-<p>文化財を守ることは、古いものをそのまま残すだけではありません。修理の技術者を育て、発掘調査で記録を残し、地域の人々が価値を共有することも含まれます。世界遺産に登録されると注目は集まりますが、観光と保存のバランス、災害への備えなど課題も増えます。奈良の歴史を学ぶことは、過去を知るだけでなく、これから何をどう受け継ぐかを考えることでもあります。その意味で、奈良は今も歴史が続いている場所です。</p>
-<h4>重要語句</h4>
-<ul class="tb-terms">
-<li><strong>古社寺保存法</strong>：1897年に制定された、古社寺の建造物や宝物を守る法律。</li>
-<li><strong>文化財保護法</strong>：1950年に制定された、文化財全般を守る基本の法律。</li>
-<li><strong>世界文化遺産</strong>：ユネスコの世界遺産一覧に登録された文化遺産。</li>
-<li><strong>構成資産</strong>：世界遺産を形づくる個々の遺跡や建造物。</li>
-</ul>
-<h4>年表</h4>
-<table class="tb-table">
-<tr><th>年</th><th>できごと</th></tr>
-<tr><td>1897年</td><td>古社寺保存法が制定される</td></tr>
-<tr><td>1950年</td><td>文化財保護法が制定される</td></tr>
-<tr><td>1993年／1998年</td><td>法隆寺地域の仏教建造物／古都奈良の文化財が世界遺産に登録される</td></tr>
-<tr><td>2026年</td><td>飛鳥・藤原の宮都が世界文化遺産に登録される</td></tr>
-</table>
-<h4>関連記事</h4>
-<ul>
-<li><a href="#article-era-kindai-tanada" onclick="return jumpToArticle('era-kindai-tanada')">近代の文化財保護と棚田嘉十郎</a></li>
-<li><a href="#article-2026-07-26-asuka-fujiwara-world-heritage" onclick="return jumpToArticle('2026-07-26-asuka-fujiwara-world-heritage')">「飛鳥・藤原の宮都」が世界文化遺産に登録決定 構成資産は19件</a></li>
-<li><a href="#article-site-horyuji" onclick="return jumpToArticle('site-horyuji')">法隆寺｜世界最古の木造建築群が残る斑鳩の寺</a></li>
-<li><a href="#article-study-asuka-fujiwara-wh" onclick="return jumpToArticle('study-asuka-fujiwara-wh')">飛鳥・藤原の世界遺産登録、古代国家成立を示す19資産</a></li>
-</ul>
-<p class="tb-refs">出典：文化庁「日本の世界遺産一覧」<a href="https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/" target="_blank" rel="noopener">https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/</a>／奈良県「飛鳥・藤原の宮都 世界文化遺産登録決定！」<a href="https://www.pref.nara.lg.jp/n002/p151340.html" target="_blank" rel="noopener">https://www.pref.nara.lg.jp/n002/p151340.html</a>／福井県「文化財保護の歴史」<a href="http://bunkazai.pref.fukui.lg.jp/protect-history/" target="_blank" rel="noopener">http://bunkazai.pref.fukui.lg.jp/protect-history/</a></p>
-<nav class="tb-nav"><a href="#textbook-ch5">← 前の章：第5章</a><a href="#textbook-ch1">目次（第1章）へ戻る ↑</a></nav>
-</div>
-</div>
+    <div class="tb-notes-toolbar">
+      <button id="tbNotesToggle" type="button" aria-expanded="false">メモ・付箋・マーカー一覧</button>
+      <span style="font-size:13px;color:var(--muted)">章・節の「付箋」ボタンでメモを付けられます。本文を選択するとマーカー（蛍光ペン）を引けます。保存先はこの端末のブラウザ内（localStorage）で、公開掲示板ではありません。端末やブラウザを変えると引き継がれません。</span>
+    </div>
+    <div id="tbNotesList" hidden>
+      <div class="tb-notes-toolbar" style="margin-top:0">
+        <input type="search" id="tbNotesSearch" placeholder="メモ・付箋・マーカーを検索" aria-label="メモ・付箋・マーカーを検索">
+        <select id="tbNotesColor" aria-label="色で絞り込み">
+          <option value="">すべての色</option><option value="yellow">黄</option><option value="pink">桃</option><option value="blue">青</option><option value="green">緑</option>
+        </select>
+        <button id="tbNotesCopy" type="button">Markdownコピー</button>
+        <button id="tbNotesDownload" type="button">Markdownダウンロード</button>
+      </div>
+      <h3 style="margin:8px 0 4px;font-size:16px">メモ・付箋</h3>
+      <div id="tbNotesItems"></div>
+      <h3 style="margin:16px 0 4px;font-size:16px">マーカー</h3>
+      <div id="tbMarkersItems"></div>
+    </div>
+    <div id="textbookBody"><p>「歴史教科書」を開くと本文を読み込みます。</p></div>
   </section>
   <section class="mapbox" id="mapSection">
     <h2>どこに何があるかマップ</h2>
@@ -565,9 +413,10 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v1.5</div>
+    <div>奈良歴史まとめ バージョン v1.6</div>
   </div>
 </footer>
+<div id="tbMarkerBar" hidden></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const CATEGORIES = ["すべて","最新ニュース","発掘・木簡","宮跡・都城","古墳","遺跡・集落","寺院・神社","世界遺産","学術・研究","人物・事件","年表・時代解説"];
@@ -1316,11 +1165,359 @@ document.getElementById("aiQuestion").addEventListener("keydown",e=>{
   if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();aiAsk();}
 });
 
+// ===== 歴史教科書: 遅延読み込み + メモ・付箋 + マーカー =====
+const TB_NOTES_KEY="naraTextbookNotesV1", TB_MARKERS_KEY="naraTextbookMarkersV1";
+const TB_COLORS={yellow:"#fff9c4",pink:"#fce4ec",blue:"#e3f2fd",green:"#e8f5e9"};
+const TB_COLOR_NAMES={yellow:"黄",pink:"桃",blue:"青",green:"緑"};
+let tbLoaded=false, tbLoading=false;
+function tbLoad(key){try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[];}catch(e){return [];}}
+function tbSave(key,list){try{localStorage.setItem(key,JSON.stringify(list));}catch(e){alert("保存できませんでした（ブラウザの保存容量を確認してください）。");}}
+function tbId(){return "tb"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function tbFmtTime(s){const d=new Date(s);return isNaN(d)?"":d.toLocaleString("ja-JP",{year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});}
+function tbEl(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+
+async function tbEnsureLoaded(){
+  if(tbLoaded||tbLoading)return;
+  tbLoading=true;
+  const body=document.getElementById("textbookBody");
+  body.textContent="教科書を読み込んでいます…";
+  try{
+    const res=await fetch("textbook.html?v=1.6");
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    body.innerHTML=await res.text(); // 自サイトの静的コンテンツのみ
+    tbLoaded=true;
+    tbInitNotes();
+    tbRestoreMarkers();
+  }catch(e){
+    body.textContent="教科書の読み込みに失敗しました。通信環境を確認して、もう一度「歴史教科書」を開き直してください。";
+  }finally{tbLoading=false;}
+}
+
+// ---- メモ・付箋 ----
+function tbNotesFor(targetId){return tbLoad(TB_NOTES_KEY).filter(n=>n.targetId===targetId);}
+function tbUpdateCounts(){
+  document.querySelectorAll(".tb-note-btn").forEach(btn=>{
+    const n=tbNotesFor(btn.dataset.target).length;
+    btn.textContent="付箋"+(n?" ("+n+")":"");
+  });
+}
+function tbNoteCard(note,onChange,showTarget){
+  const card=tbEl("div","tb-note-card");
+  card.style.background=TB_COLORS[note.color]||TB_COLORS.yellow;
+  if(showTarget){
+    const t=tbEl("div",null,note.targetTitle||note.targetId);
+    t.style.cssText="font-weight:700;font-size:13px;margin-bottom:4px";
+    card.appendChild(t);
+  }
+  const text=tbEl("div","tb-note-text",note.text);
+  card.appendChild(text);
+  card.appendChild(tbEl("div","tb-note-meta",tbFmtTime(note.updatedAt||note.createdAt)+"・"+(TB_COLOR_NAMES[note.color]||"")));
+  const actions=tbEl("div","tb-note-actions");
+  if(showTarget){
+    const jump=tbEl("button",null,"該当箇所へ");jump.type="button";
+    jump.addEventListener("click",()=>tbJumpTo(note.targetId));
+    actions.appendChild(jump);
+  }
+  const edit=tbEl("button",null,"編集");edit.type="button";
+  edit.addEventListener("click",()=>{
+    const ta=document.createElement("textarea");
+    ta.value=note.text;ta.rows=3;ta.style.cssText="width:100%;box-sizing:border-box;font-family:inherit;font-size:14.5px;padding:8px;border:1px solid #bbb;border-radius:6px";
+    text.replaceWith(ta);ta.focus();
+    actions.textContent="";
+    const save=tbEl("button",null,"保存");save.type="button";
+    save.addEventListener("click",()=>{
+      const v=ta.value.trim();if(!v)return;
+      const list=tbLoad(TB_NOTES_KEY);
+      const it=list.find(n=>n.id===note.id);
+      if(it){it.text=v;it.updatedAt=new Date().toISOString();tbSave(TB_NOTES_KEY,list);}
+      onChange();
+    });
+    const cancel=tbEl("button",null,"やめる");cancel.type="button";
+    cancel.addEventListener("click",onChange);
+    actions.append(save,cancel);
+  });
+  const del=tbEl("button",null,"削除");del.type="button";
+  del.addEventListener("click",()=>{
+    if(!confirm("この付箋を削除しますか？"))return;
+    tbSave(TB_NOTES_KEY,tbLoad(TB_NOTES_KEY).filter(n=>n.id!==note.id));
+    onChange();
+  });
+  actions.append(edit,del);
+  card.appendChild(actions);
+  return card;
+}
+function tbRenderNoteBox(box,targetId,targetTitle,prefill){
+  box.textContent="";
+  const refresh=()=>{tbRenderNoteBox(box,targetId,targetTitle);tbUpdateCounts();tbRenderList();};
+  const notes=tbNotesFor(targetId);
+  if(!notes.length)box.appendChild(tbEl("p",null,"まだ付箋はありません。"));
+  notes.forEach(n=>box.appendChild(tbNoteCard(n,refresh,false)));
+  const ta=document.createElement("textarea");
+  ta.rows=3;ta.placeholder="メモ・付箋を書く";ta.setAttribute("aria-label","メモ・付箋を書く");
+  if(prefill)ta.value=prefill;
+  box.appendChild(ta);
+  const row=tbEl("div","tb-note-form-actions");
+  let color="yellow";
+  Object.keys(TB_COLORS).forEach(c=>{
+    const sw=tbEl("button","tb-swatch"+(c===color?" sel":""));sw.type="button";
+    sw.style.background=TB_COLORS[c];sw.title=TB_COLOR_NAMES[c];sw.setAttribute("aria-label","色:"+TB_COLOR_NAMES[c]);
+    sw.addEventListener("click",()=>{color=c;row.querySelectorAll(".tb-swatch").forEach(s=>s.classList.remove("sel"));sw.classList.add("sel");});
+    row.appendChild(sw);
+  });
+  const add=tbEl("button",null,"付箋を追加");add.type="button";
+  add.addEventListener("click",()=>{
+    const v=ta.value.trim();if(!v){ta.focus();return;}
+    const list=tbLoad(TB_NOTES_KEY);
+    list.push({id:tbId(),targetId,targetTitle,text:v,color,createdAt:new Date().toISOString()});
+    tbSave(TB_NOTES_KEY,list);
+    refresh();
+  });
+  row.appendChild(add);
+  box.appendChild(row);
+}
+function tbInitNotes(){
+  const body=document.getElementById("textbookBody");
+  body.querySelectorAll("h3[id^='textbook-ch'],h4[id^='textbook-ch']").forEach(h=>{
+    const title=h.textContent.trim();
+    const btn=tbEl("button","tb-note-btn","付箋");btn.type="button";
+    btn.dataset.target=h.id;btn.setAttribute("aria-expanded","false");
+    h.appendChild(btn);
+    const box=tbEl("div","tb-note-box");box.hidden=true;box.dataset.target=h.id;
+    h.after(box);
+    btn.addEventListener("click",()=>{
+      box.hidden=!box.hidden;
+      btn.setAttribute("aria-expanded",String(!box.hidden));
+      if(!box.hidden)tbRenderNoteBox(box,h.id,title);
+    });
+  });
+  tbUpdateCounts();
+  tbRenderList();
+}
+async function tbJumpTo(id){
+  const panel=document.getElementById("textbookPanel");
+  panel.hidden=false;
+  document.getElementById("textbookBtn").setAttribute("aria-expanded","true");
+  await tbEnsureLoaded();
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function tbOpenNoteBox(targetId,prefill){
+  const box=document.querySelector('.tb-note-box[data-target="'+CSS.escape(targetId)+'"]');
+  const heading=document.getElementById(targetId);
+  if(!box||!heading)return;
+  box.hidden=false;
+  tbRenderNoteBox(box,targetId,heading.textContent.replace(/付箋( \(\d+\))?$/,"").trim(),prefill);
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+// ---- 一覧・書き出し ----
+function tbRenderList(){
+  const q=(document.getElementById("tbNotesSearch").value||"").trim();
+  const color=document.getElementById("tbNotesColor").value;
+  const notesBox=document.getElementById("tbNotesItems");
+  const markersBox=document.getElementById("tbMarkersItems");
+  notesBox.textContent="";markersBox.textContent="";
+  const notes=tbLoad(TB_NOTES_KEY).filter(n=>(!color||n.color===color)&&(!q||(n.text+" "+(n.targetTitle||"")).includes(q)));
+  if(!notes.length)notesBox.appendChild(tbEl("p",null,"メモ・付箋はまだありません。"));
+  notes.forEach(n=>notesBox.appendChild(tbNoteCard(n,()=>{tbRenderList();tbUpdateCounts();document.querySelectorAll(".tb-note-box:not([hidden])").forEach(b=>{const h=document.getElementById(b.dataset.target);tbRenderNoteBox(b,b.dataset.target,h?h.textContent.replace(/付箋( \(\d+\))?$/,"").trim():"");});},true)));
+  const markers=tbLoad(TB_MARKERS_KEY).filter(m=>(!color||m.color===color)&&(!q||(m.quote+" "+(m.headingTitle||"")).includes(q)));
+  if(!markers.length)markersBox.appendChild(tbEl("p",null,"マーカーはまだありません。本文を選択すると引けます。"));
+  markers.forEach(m=>{
+    const card=tbEl("div","tb-note-card");
+    card.style.background=TB_COLORS[m.color]||TB_COLORS.yellow;
+    const t=tbEl("div",null,m.headingTitle||"");t.style.cssText="font-weight:700;font-size:13px;margin-bottom:4px";
+    card.appendChild(t);
+    card.appendChild(tbEl("div","tb-note-text","「"+m.quote+"」"));
+    card.appendChild(tbEl("div","tb-note-meta",tbFmtTime(m.createdAt)+"・"+(TB_COLOR_NAMES[m.color]||"")));
+    const actions=tbEl("div","tb-note-actions");
+    const jump=tbEl("button",null,"該当箇所へ");jump.type="button";
+    jump.addEventListener("click",async()=>{
+      await tbJumpTo(m.headingId);
+      const mark=document.querySelector('mark.tb-marker[data-id="'+CSS.escape(m.id)+'"]');
+      if(mark)mark.scrollIntoView({behavior:"smooth",block:"center"});
+    });
+    const noteBtn=tbEl("button",null,"付箋を付ける");noteBtn.type="button";
+    noteBtn.addEventListener("click",async()=>{await tbJumpTo(m.headingId);tbOpenNoteBox(m.headingId,"「"+m.quote+"」\n");});
+    const del=tbEl("button",null,"削除");del.type="button";
+    del.addEventListener("click",()=>{tbDeleteMarker(m.id);});
+    actions.append(jump,noteBtn,del);
+    card.appendChild(actions);
+    markersBox.appendChild(card);
+  });
+}
+function tbMarkdown(){
+  const lines=["# 奈良の歴史教科書 メモ・付箋・マーカー",""];
+  lines.push("## メモ・付箋","");
+  const notes=tbLoad(TB_NOTES_KEY);
+  if(!notes.length)lines.push("（なし）","");
+  notes.forEach(n=>{lines.push("### "+(n.targetTitle||n.targetId),"",n.text,"","- 色: "+(TB_COLOR_NAMES[n.color]||"")+" / "+tbFmtTime(n.updatedAt||n.createdAt),"");});
+  lines.push("## マーカー","");
+  const markers=tbLoad(TB_MARKERS_KEY);
+  if(!markers.length)lines.push("（なし）","");
+  markers.forEach(m=>{lines.push("- 「"+m.quote+"」（"+(m.headingTitle||"")+"、"+(TB_COLOR_NAMES[m.color]||"")+"、"+tbFmtTime(m.createdAt)+"）");});
+  lines.push("");
+  return lines.join("\n");
+}
+
+// ---- マーカー（蛍光ペン） ----
+function tbCleanTextNodes(){
+  const body=document.getElementById("textbookBody");
+  const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT,{acceptNode(node){
+    if(node.parentElement.closest(".tb-note-btn,.tb-note-box"))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  const nodes=[];let text="",n;
+  while((n=walker.nextNode())){nodes.push({node:n,start:text.length});text+=n.nodeValue;}
+  return {nodes,text};
+}
+function tbOffsetOf(nodes,container,offset){
+  const hit=nodes.find(x=>x.node===container);
+  return hit?hit.start+offset:null;
+}
+function tbHeadingFor(node){
+  const body=document.getElementById("textbookBody");
+  let best=null;
+  body.querySelectorAll("h3[id^='textbook-ch'],h4[id^='textbook-ch']").forEach(h=>{
+    if(h.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING)best=h;
+  });
+  return best;
+}
+function tbWrapRange(start,end,marker){
+  const {nodes}=tbCleanTextNodes();
+  // 後ろから包むと前方のオフセットがずれない
+  const segs=nodes.filter(x=>x.start<end&&x.start+x.node.nodeValue.length>start).reverse();
+  segs.forEach(({node,start:ns})=>{
+    const s=Math.max(start-ns,0), e=Math.min(end-ns,node.nodeValue.length);
+    if(s>=e)return;
+    let target=node;
+    if(e<node.nodeValue.length)target.splitText(e);
+    if(s>0)target=target.splitText(s);
+    const mark=document.createElement("mark");
+    mark.className="tb-marker";mark.dataset.color=marker.color;mark.dataset.id=marker.id;
+    target.parentNode.insertBefore(mark,target);
+    mark.appendChild(target);
+  });
+}
+function tbFindMarkerPos(marker){
+  const {text}=tbCleanTextNodes();
+  const positions=[];let i=text.indexOf(marker.quote);
+  while(i!==-1){positions.push(i);i=text.indexOf(marker.quote,i+1);}
+  if(!positions.length)return null;
+  let best=positions[0],bestScore=-1;
+  positions.forEach((pos,idx)=>{
+    let score=0;
+    const pre=text.slice(Math.max(0,pos-(marker.prefix||"").length),pos);
+    const suf=text.slice(pos+marker.quote.length,pos+marker.quote.length+(marker.suffix||"").length);
+    if(marker.prefix&&pre===marker.prefix)score+=2;
+    if(marker.suffix&&suf===marker.suffix)score+=2;
+    if(idx===marker.occurrence)score+=1;
+    if(score>bestScore){bestScore=score;best=pos;}
+  });
+  return best;
+}
+function tbRestoreMarkers(){
+  tbLoad(TB_MARKERS_KEY).forEach(m=>{
+    if(document.querySelector('mark.tb-marker[data-id="'+CSS.escape(m.id)+'"]'))return;
+    const pos=tbFindMarkerPos(m);
+    if(pos!=null)tbWrapRange(pos,pos+m.quote.length,m);
+  });
+}
+function tbDeleteMarker(id){
+  tbSave(TB_MARKERS_KEY,tbLoad(TB_MARKERS_KEY).filter(m=>m.id!==id));
+  document.querySelectorAll('mark.tb-marker[data-id="'+CSS.escape(id)+'"]').forEach(mark=>{
+    mark.replaceWith(...mark.childNodes);
+  });
+  tbHideMarkerBar();
+  tbRenderList();
+}
+const tbBar=document.getElementById("tbMarkerBar");
+function tbHideMarkerBar(){tbBar.hidden=true;tbBar.textContent="";}
+function tbShowSelectionBar(range){
+  tbBar.textContent="";
+  tbBar.appendChild(tbEl("span",null,"マーカーを引く:"));
+  Object.keys(TB_COLORS).forEach(c=>{
+    const b=tbEl("button","mk-"+c,TB_COLOR_NAMES[c]);b.type="button";
+    b.addEventListener("mousedown",e=>e.preventDefault());
+    b.addEventListener("click",()=>tbAddMarker(range,c));
+    tbBar.appendChild(b);
+  });
+  const cancel=tbEl("button",null,"やめる");cancel.type="button";
+  cancel.addEventListener("click",()=>{window.getSelection().removeAllRanges();tbHideMarkerBar();});
+  tbBar.appendChild(cancel);
+  tbBar.hidden=false;
+}
+function tbAddMarker(range,color){
+  const {nodes,text}=tbCleanTextNodes();
+  const start=tbOffsetOf(nodes,range.startContainer,range.startOffset);
+  const end=tbOffsetOf(nodes,range.endContainer,range.endOffset);
+  if(start==null||end==null||end<=start){tbHideMarkerBar();return;}
+  const quote=text.slice(start,end);
+  if(!quote.trim()||quote.length>500){alert("マーカーは500字以内の範囲で引いてください。");tbHideMarkerBar();return;}
+  let occurrence=0,idx=text.indexOf(quote);
+  while(idx!==-1&&idx<start){occurrence++;idx=text.indexOf(quote,idx+1);}
+  const heading=tbHeadingFor(range.startContainer);
+  const marker={id:tbId(),quote,prefix:text.slice(Math.max(0,start-30),start),suffix:text.slice(end,end+30),
+    occurrence,color,headingId:heading?heading.id:"",headingTitle:heading?heading.textContent.replace(/付箋( \(\d+\))?$/,"").trim():"",
+    createdAt:new Date().toISOString()};
+  const list=tbLoad(TB_MARKERS_KEY);list.push(marker);tbSave(TB_MARKERS_KEY,list);
+  tbWrapRange(start,end,marker);
+  window.getSelection().removeAllRanges();
+  tbHideMarkerBar();
+  tbRenderList();
+}
+document.addEventListener("selectionchange",()=>{
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed||!sel.rangeCount)return;
+  const range=sel.getRangeAt(0);
+  const body=document.getElementById("textbookBody");
+  if(!body.contains(range.commonAncestorContainer))return;
+  if(range.commonAncestorContainer.nodeType===1&&range.commonAncestorContainer.closest(".tb-note-box"))return;
+  if(range.startContainer.parentElement&&range.startContainer.parentElement.closest(".tb-note-box,.tb-note-btn"))return;
+  if(!range.toString().trim())return;
+  tbShowSelectionBar(range.cloneRange());
+});
+document.getElementById("textbookBody").addEventListener("click",e=>{
+  const mark=e.target.closest("mark.tb-marker");
+  if(!mark)return;
+  const marker=tbLoad(TB_MARKERS_KEY).find(m=>m.id===mark.dataset.id);
+  tbBar.textContent="";
+  tbBar.appendChild(tbEl("span",null,"マーカー:"));
+  const del=tbEl("button",null,"消す");del.type="button";
+  del.addEventListener("click",()=>tbDeleteMarker(mark.dataset.id));
+  tbBar.appendChild(del);
+  if(marker&&marker.headingId){
+    const nb=tbEl("button",null,"付箋を付ける");nb.type="button";
+    nb.addEventListener("click",()=>{tbHideMarkerBar();tbOpenNoteBox(marker.headingId,"「"+marker.quote+"」\n");});
+    tbBar.appendChild(nb);
+  }
+  const close=tbEl("button",null,"閉じる");close.type="button";
+  close.addEventListener("click",tbHideMarkerBar);
+  tbBar.appendChild(close);
+  tbBar.hidden=false;
+});
+document.getElementById("tbNotesToggle").addEventListener("click",async()=>{
+  const list=document.getElementById("tbNotesList");
+  list.hidden=!list.hidden;
+  document.getElementById("tbNotesToggle").setAttribute("aria-expanded",String(!list.hidden));
+  if(!list.hidden){await tbEnsureLoaded();tbRenderList();}
+});
+document.getElementById("tbNotesSearch").addEventListener("input",tbRenderList);
+document.getElementById("tbNotesColor").addEventListener("change",tbRenderList);
+document.getElementById("tbNotesCopy").addEventListener("click",async e=>{
+  try{await navigator.clipboard.writeText(tbMarkdown());e.target.textContent="コピーしました";setTimeout(()=>e.target.textContent="Markdownコピー",2000);}
+  catch(err){alert("コピーできませんでした。ダウンロードをお使いください。");}
+});
+document.getElementById("tbNotesDownload").addEventListener("click",()=>{
+  const blob=new Blob([tbMarkdown()],{type:"text/markdown"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="nara-textbook-notes.md";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+});
 document.getElementById("textbookBtn").addEventListener("click",()=>{
 const panel=document.getElementById("textbookPanel");
 panel.hidden=!panel.hidden;
 document.getElementById("textbookBtn").setAttribute("aria-expanded",String(!panel.hidden));
-if(!panel.hidden)panel.scrollIntoView({behavior:"smooth",block:"start"});
+if(!panel.hidden){panel.scrollIntoView({behavior:"smooth",block:"start"});tbEnsureLoaded();}
 });
 document.getElementById("searchBox").addEventListener("input",e=>{query=e.target.value;render();});
 loadData(false);
