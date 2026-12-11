@@ -320,7 +320,7 @@ footer{padding:22px 0 32px;line-height:1.9}
 .ency-detail img{max-width:100%;border-radius:12px}
 .ency-meta{font-size:14px;background:rgba(0,0,0,.04);border-radius:12px;padding:12px;margin:12px 0}
 
-/* ===== v2.8 文字色コントラスト調整 ===== */
+/* ===== v2.9 文字色コントラスト調整 ===== */
 :root{--ink:#1f1d18;--muted:#57503f;--green:#1f4529;--accent:#8f3f1c}
 body{color:var(--ink)}
 a{color:#1f4529}
@@ -365,8 +365,8 @@ a{color:#1f4529}
 .chrono-item{display:flex;gap:14px;border-bottom:1px dashed var(--line);padding:10px 4px}
 .chrono-date{flex:0 0 150px;font-weight:700;color:var(--green)}
 .course-card,.rel-wrap{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:16px 18px;margin-bottom:14px}
-.rel-scroll{overflow:auto;-webkit-overflow-scrolling:touch}
-.rel-scroll svg{min-width:760px;width:100%;height:auto}
+.rel-scroll{overflow:auto;max-height:78vh;-webkit-overflow-scrolling:touch}
+.rel-scroll svg{display:block;max-width:none;width:auto;height:auto}
 .tb-progress{margin:10px 0;font-size:14px}
 .tb-progress-bar{height:12px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .tb-progress-fill{height:100%;background:#2c5a3a;width:0%}
@@ -671,7 +671,7 @@ a{color:#1f4529}
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v2.8</div>
+    <div>奈良歴史まとめ バージョン v2.9</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -1998,7 +1998,7 @@ async function loadCourses(){
     });
   }catch(e){body.innerHTML="<p>散策コースの読み込みに失敗しました。</p>";}
 }
-// 家系図レンダラー（v2.8）: 伝統的な縦型家系図形式
+// 家系図レンダラー（v2.9）: 伝統的な縦型家系図形式
 // データ形式: relations.json {groups:[{id,title,name,era,crest,note,people:[{id,name,gen,col,relation,years,note,parents:[],spouse}]}]}
 // 既存の loadRelations() を置き換える。百科事典ジャンプ（loadEncy/showEncy/encyItems）は既存関数を利用。
 let relData=null, relZoom=1.2;
