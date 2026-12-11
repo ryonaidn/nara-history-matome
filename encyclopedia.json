@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T14:40:00+09:00",
+ "updated_at": "2026-12-12T01:40:00+09:00",
  "entries": [
   {
    "name": "「春日大歳神」の木簡が出土",
@@ -82,7 +82,9 @@
     "中大兄皇子（天智天皇）"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.473333,
+   "lng": 135.820833
   },
   {
    "name": "飛鳥寺",
@@ -175,7 +177,9 @@
     "箸墓古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.557458,
+   "lng": 135.849094
   },
   {
    "name": "石神遺跡",
@@ -211,7 +215,9 @@
    "source_name": "奈良県（歴史文化資源）",
    "source_url": "https://www.pref.nara.lg.jp/ikasu-nara/bunkashigen/main10646.html",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Ishibutai-kofun_Asuka_Nara_pref05n4592.jpg/500px-Ishibutai-kofun_Asuka_Nara_pref05n4592.jpg",
-   "image_credit": "石舞台古墳の石室。蘇我馬子の墓とする説がありますが、断定はできません（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）"
+   "image_credit": "石舞台古墳の石室。蘇我馬子の墓とする説がありますが、断定はできません（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）",
+   "lat": 34.466789,
+   "lng": 135.82615
   },
   {
    "name": "石舞台古墳（蘇我馬子墓とされる）",
@@ -228,7 +234,9 @@
     "蘇我氏"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.466789,
+   "lng": 135.82615
   },
   {
    "name": "石上神宮",
@@ -298,7 +306,9 @@
     "ヒシアゲ古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.697625,
+   "lng": 135.809019
   },
   {
    "name": "栄山寺",
@@ -316,7 +326,9 @@
     "吉野川"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.355944,
+   "lng": 135.720667
   },
   {
    "name": "円成寺",
@@ -477,7 +489,9 @@
     "空海"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.692897,
+   "lng": 135.805553
   },
   {
    "name": "柿本人麻呂",
@@ -607,7 +621,9 @@
    "source_name": "",
    "source_url": "",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Karako_and_Kagi_201805a.jpg/500px-Karako_and_Kagi_201805a.jpg",
-   "image_credit": "唐古・鍵遺跡史跡公園（出典: Wikimedia Commons、8-hachiro、CC BY-SA 4.0）"
+   "image_credit": "唐古・鍵遺跡史跡公園（出典: Wikimedia Commons、8-hachiro、CC BY-SA 4.0）",
+   "lat": 34.570008,
+   "lng": 135.799972
   },
   {
    "name": "唐古・鍵遺跡の鉄製品",
@@ -729,7 +745,9 @@
     "ネコ塚古墳"
    ],
    "source_name": "文化庁",
-   "source_url": "https://www.bunka.go.jp/english/policy/cultural_properties/takamatsu_kitora/"
+   "source_url": "https://www.bunka.go.jp/english/policy/cultural_properties/takamatsu_kitora/",
+   "lat": 34.4512,
+   "lng": 135.805
   },
   {
    "name": "キトラ古墳壁画",
@@ -781,7 +799,9 @@
     "大峰奥駈道"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.342603,
+   "lng": 135.881801
   },
   {
    "name": "金峯山寺",
@@ -925,7 +945,9 @@
    "source_name": "",
    "source_url": "",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Kurozuka_Kofun%2C_zenkei.jpg/500px-Kurozuka_Kofun%2C_zenkei.jpg",
-   "image_credit": "黒塚古墳 墳丘全景（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）"
+   "image_credit": "黒塚古墳 墳丘全景（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）",
+   "lat": 34.559925,
+   "lng": 135.843114
   },
   {
    "name": "黒塚古墳の三角縁神獣鏡",
@@ -1068,7 +1090,9 @@
     "佐紀池ノ尻古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.697692,
+   "lng": 135.804717
   },
   {
    "name": "五社神古墳",
@@ -1085,7 +1109,9 @@
     "佐紀石塚山古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.706225,
+   "lng": 135.785339
   },
   {
    "name": "後醍醐天皇塔尾陵",
@@ -1138,7 +1164,9 @@
     "秋篠寺"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.693616,
+   "lng": 135.779498
   },
   {
    "name": "佐紀池ノ尻古墳",
@@ -1172,7 +1200,9 @@
     "ヒシアゲ古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.700136,
+   "lng": 135.787403
   },
   {
    "name": "桜井茶臼山古墳",
@@ -1189,7 +1219,9 @@
     "大和古墳群"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.511667,
+   "lng": 135.856944
   },
   {
    "name": "三角縁神獣鏡",
@@ -1255,7 +1287,9 @@
     "西殿塚古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.550714,
+   "lng": 135.849033
   },
   {
    "name": "島の山古墳",
@@ -1272,7 +1306,9 @@
     "馬見古墳群"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.583889,
+   "lng": 135.765722
   },
   {
    "name": "聖徳太子",
@@ -1362,7 +1398,9 @@
     "光明皇后"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.67588,
+   "lng": 135.84617
   },
   {
    "name": "持統天皇",
@@ -1466,7 +1504,9 @@
     "乙女山古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.556389,
+   "lng": 135.740833
   },
   {
    "name": "世界遺産「飛鳥・藤原の宮都」",
@@ -1610,7 +1650,9 @@
    "source_name": "文化庁",
    "source_url": "https://www.bunka.go.jp/english/policy/cultural_properties/takamatsu_kitora/",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Takamatsuzuka_Kofun%2C_funkyu.jpg/500px-Takamatsuzuka_Kofun%2C_funkyu.jpg",
-   "image_credit": "高松塚古墳の墳丘。壁画は保存のため石室ごと取り出され、修理が続けられてきました（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）"
+   "image_credit": "高松塚古墳の墳丘。壁画は保存のため石室ごと取り出され、修理が続けられてきました（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）",
+   "lat": 34.462222,
+   "lng": 135.806472
   },
   {
    "name": "高松塚古墳壁画",
@@ -1665,7 +1707,9 @@
     "龍田越え"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.593126,
+   "lng": 135.68727
   },
   {
    "name": "盾形銅鏡",
@@ -1735,7 +1779,9 @@
     "聖武天皇"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.488333,
+   "lng": 135.818056
   },
   {
    "name": "蛇行剣",
@@ -1828,7 +1874,9 @@
     "飛鳥"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.468756,
+   "lng": 135.807825
   },
   {
    "name": "唐招提寺",
@@ -1942,7 +1990,9 @@
     "五社神古墳"
    ],
    "source_name": "奈良市",
-   "source_url": "https://www.city.nara.lg.jp/soshiki/3/200017.html"
+   "source_url": "https://www.city.nara.lg.jp/soshiki/3/200017.html",
+   "lat": 34.666486,
+   "lng": 135.752133
   },
   {
    "name": "銅鐸",
@@ -2043,7 +2093,9 @@
     "藤ノ木古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.477861,
+   "lng": 135.773944
   },
   {
    "name": "西殿塚古墳",
@@ -2060,7 +2112,9 @@
     "柳本古墳群"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.568817,
+   "lng": 135.851161
   },
   {
    "name": "二条大路木簡",
@@ -2131,7 +2185,9 @@
    "source_name": "",
    "source_url": "",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Hashihaka-kofun_entrance.JPG/500px-Hashihaka-kofun_entrance.JPG",
-   "image_credit": "箸墓古墳の入り口（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）"
+   "image_credit": "箸墓古墳の入り口（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）",
+   "lat": 34.539261,
+   "lng": 135.841228
   },
   {
    "name": "長谷寺",
@@ -2202,7 +2258,9 @@
     "五社神古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.701314,
+   "lng": 135.802689
   },
   {
    "name": "ヒヅメ金塚古墳",
@@ -2290,7 +2348,9 @@
     "牧野古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.611806,
+   "lng": 135.729444
   },
   {
    "name": "藤ノ木古墳出土品",
@@ -2399,7 +2459,9 @@
    "source_name": "",
    "source_url": "",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Heijokyo_Suzakumon_05.JPG/500px-Heijokyo_Suzakumon_05.JPG",
-   "image_credit": "平城宮朱雀門（復原）。朱雀大路の北端に位置し、平城宮の正門だった（出典: Wikimedia Commons、KENPEI、CC BY-SA 3.0）"
+   "image_credit": "平城宮朱雀門（復原）。朱雀大路の北端に位置し、平城宮の正門だった（出典: Wikimedia Commons、KENPEI、CC BY-SA 3.0）",
+   "lat": 34.691111,
+   "lng": 135.795556
   },
   {
    "name": "平城京の奴婢木簡",
@@ -2470,7 +2532,9 @@
     "島の山古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.680078,
+   "lng": 135.781161
   },
   {
    "name": "法隆寺",
@@ -2546,7 +2610,9 @@
     "纒向古墳群"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.539861,
+   "lng": 135.844889
   },
   {
    "name": "星塚古墳",
@@ -2617,7 +2683,9 @@
     "藤ノ木古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.554306,
+   "lng": 135.724167
   },
   {
    "name": "纒向石塚古墳",
@@ -2634,7 +2702,9 @@
     "纒向古墳群"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.54625,
+   "lng": 135.836083
   },
   {
    "name": "纒向遺跡",
@@ -2653,7 +2723,9 @@
    "source_name": "",
    "source_url": "",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Makimuku_Site%2C_tatemonogun.jpg/500px-Makimuku_Site%2C_tatemonogun.jpg",
-   "image_credit": "纒向遺跡辻地区の建物群跡（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）"
+   "image_credit": "纒向遺跡辻地区の建物群跡（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）",
+   "lat": 34.546058,
+   "lng": 135.840197
   },
   {
    "name": "纒向遺跡の桃の種・漆塗円板",
@@ -2687,7 +2759,9 @@
     "纒向石塚古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.546694,
+   "lng": 135.836056
   },
   {
    "name": "松尾芭蕉（奈良関係）",
@@ -2772,7 +2846,9 @@
     "牧野古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.442839,
+   "lng": 135.733333
   },
   {
    "name": "室生寺",
@@ -2809,7 +2885,9 @@
     "桜井茶臼山古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.498889,
+   "lng": 135.847778
   },
   {
    "name": "木簡",
@@ -2845,7 +2923,9 @@
    "source_name": "",
    "source_url": "",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Moto-yakushiji-ato%2C_zenkei.jpg/500px-Moto-yakushiji-ato%2C_zenkei.jpg",
-   "image_credit": "本薬師寺跡の全景。金堂と双塔の土壇が残る（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）"
+   "image_credit": "本薬師寺跡の全景。金堂と双塔の土壇が残る（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）",
+   "lat": 34.492778,
+   "lng": 135.800278
   },
   {
    "name": "文武天皇陵（檜隈安古岡上陵）",
@@ -2937,7 +3017,9 @@
     "本薬師寺跡"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.484444,
+   "lng": 135.83
   },
   {
    "name": "大和古墳群",
@@ -2972,7 +3054,9 @@
     "修験道"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.353906,
+   "lng": 135.873073
   },
   {
    "name": "吉野・宮滝遺跡",
@@ -5267,7 +5351,9 @@
     "宝来山古墳（垂仁天皇陵）"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.703028,
+   "lng": 135.792833
   },
   {
    "name": "佐紀瓢箪山古墳",
@@ -5283,7 +5369,9 @@
     "コナベ古墳"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.700083,
+   "lng": 135.791333
   },
   {
    "name": "石のカラト古墳",
@@ -5299,7 +5387,9 @@
     "中尾山古墳"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.72375,
+   "lng": 135.7785
   },
   {
    "name": "鶯塚古墳",
@@ -5315,7 +5405,9 @@
     "春日大社"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.691111,
+   "lng": 135.854444
   },
   {
    "name": "御陵山古墳",
@@ -5347,7 +5439,9 @@
     "布留遺跡"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5925,
+   "lng": 135.843333
   },
   {
    "name": "東大寺山古墳",
@@ -5363,7 +5457,9 @@
     "石上神宮"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6214,
+   "lng": 135.837
   },
   {
    "name": "赤土山古墳",
@@ -5379,7 +5475,9 @@
     "山の辺の道"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.619472,
+   "lng": 135.839583
   },
   {
    "name": "西山塚古墳",
@@ -5395,7 +5493,9 @@
     "西殿塚古墳"
    ],
    "source_name": "宮内庁",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.570278,
+   "lng": 135.848672
   },
   {
    "name": "大和天神山古墳",
@@ -5411,7 +5511,9 @@
     "櫛山古墳"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.557222,
+   "lng": 135.845917
   },
   {
    "name": "文殊院西古墳",
@@ -5427,7 +5529,9 @@
     "文殊院東古墳"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.503547,
+   "lng": 135.842144
   },
   {
    "name": "文殊院東古墳",
@@ -5459,7 +5563,9 @@
     "桜井茶臼山古墳"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.500417,
+   "lng": 135.874583
   },
   {
    "name": "珠城山古墳",
@@ -5475,7 +5581,9 @@
     "大神神社"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.546389,
+   "lng": 135.848333
   },
   {
    "name": "纒向勝山古墳",
@@ -5491,7 +5599,9 @@
     "纒向遺跡"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.547417,
+   "lng": 135.834778
   },
   {
    "name": "東田大塚古墳",
@@ -5507,7 +5617,9 @@
     "ホケノ山古墳"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.543528,
+   "lng": 135.833389
   },
   {
    "name": "見瀬丸山古墳",
@@ -5523,7 +5635,9 @@
     "植山古墳"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.475867,
+   "lng": 135.798328
   },
   {
    "name": "植山古墳",
@@ -5539,7 +5653,9 @@
     "推古天皇陵（磯長山田陵）"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.476222,
+   "lng": 135.8035
   },
   {
    "name": "マルコ山古墳",
@@ -5555,7 +5671,9 @@
     "牽牛子塚古墳"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.460889,
+   "lng": 135.790611
   },
   {
    "name": "真弓鑵子塚古墳",
@@ -5603,7 +5721,9 @@
     "法隆寺"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.610194,
+   "lng": 135.735389
   },
   {
    "name": "烏土塚古墳",
@@ -5619,7 +5739,9 @@
     "長屋王墓"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.617797,
+   "lng": 135.702408
   },
   {
    "name": "西宮古墳",
@@ -5635,7 +5757,9 @@
     "長屋王墓"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.622686,
+   "lng": 135.702139
   },
   {
    "name": "椿井宮山古墳",
@@ -5715,7 +5839,9 @@
     "牧野古墳"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.550417,
+   "lng": 135.735319
   },
   {
    "name": "狐井塚古墳",
@@ -5731,7 +5857,9 @@
     "馬見古墳群"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.521125,
+   "lng": 135.733089
   },
   {
    "name": "狐井城山古墳",
@@ -5747,7 +5875,9 @@
     "馬見古墳群"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.534,
+   "lng": 135.708333
   },
   {
    "name": "平野塚穴山古墳",
@@ -5763,7 +5893,9 @@
     "尼寺廃寺跡"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.566944,
+   "lng": 135.694722
   },
   {
    "name": "新庄二塚古墳",
@@ -5779,7 +5911,9 @@
     "室宮山古墳"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.487222,
+   "lng": 135.700556
   },
   {
    "name": "平林古墳",
@@ -5795,7 +5929,9 @@
     "当麻寺"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.498464,
+   "lng": 135.697917
   },
   {
    "name": "巨勢山古墳群",
@@ -5811,7 +5947,9 @@
     "鴨都波遺跡"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.443194,
+   "lng": 135.744306
   },
   {
    "name": "水泥古墳",
@@ -5843,7 +5981,9 @@
     "高取城跡"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.442778,
+   "lng": 135.7725
   },
   {
    "name": "市尾宮塚古墳",
@@ -5859,7 +5999,9 @@
     "与楽カンジョ古墳"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.442583,
+   "lng": 135.772167
   },
   {
    "name": "与楽カンジョ古墳",
@@ -5875,7 +6017,9 @@
     "牽牛子塚古墳"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4649,
+   "lng": 135.78
   },
   {
    "name": "黒田大塚古墳",
@@ -5891,7 +6035,9 @@
     "島の山古墳"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.568056,
+   "lng": 135.776153
   },
   {
    "name": "額田部狐塚古墳",
@@ -5923,7 +6069,9 @@
     "島の山古墳"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.629639,
+   "lng": 135.753861
   },
   {
    "name": "見田・大沢古墳群",
@@ -5939,7 +6087,9 @@
     "室生寺"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.480972,
+   "lng": 135.974278
   },
   {
    "name": "近内鑵子塚古墳",
@@ -5971,7 +6121,9 @@
     "片岡城跡"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.551694,
+   "lng": 135.709361
   },
   {
    "name": "平城京朱雀大路跡",
@@ -6051,7 +6203,9 @@
     "聖武天皇"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.69184,
+   "lng": 135.8386
   },
   {
    "name": "柳生城跡",
@@ -6115,7 +6269,9 @@
     "平城宮跡"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.602778,
+   "lng": 135.7725
   },
   {
    "name": "内山永久寺跡",
@@ -6163,7 +6319,9 @@
     "纒向遺跡"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.535,
+   "lng": 135.866667
   },
   {
    "name": "安倍寺跡",
@@ -6179,7 +6337,9 @@
     "文殊院西古墳"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.501389,
+   "lng": 135.839722
   },
   {
    "name": "粟原寺跡",
@@ -6195,7 +6355,9 @@
     "大神神社"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.497333,
+   "lng": 135.892528
   },
   {
    "name": "今井町",
@@ -6211,7 +6373,9 @@
     "橿原神宮"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.507097,
+   "lng": 135.786508
   },
   {
    "name": "橿原遺跡",
@@ -6227,7 +6391,9 @@
     "神武天皇陵（畝傍山東北陵）"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.489639,
+   "lng": 135.793278
   },
   {
    "name": "四条遺跡",
@@ -6275,7 +6441,9 @@
     "橘寺跡"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.462887,
+   "lng": 135.825543
   },
   {
    "name": "定林寺跡",
@@ -6307,7 +6475,9 @@
     "斉明天皇陵（越智岡上陵）"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.462889,
+   "lng": 135.822889
   },
   {
    "name": "三井瓦窯跡",
@@ -6403,7 +6573,9 @@
     "鴨都波遺跡"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.425361,
+   "lng": 135.752722
   },
   {
    "name": "高宮廃寺跡",
@@ -6483,7 +6655,9 @@
     "狐井城山古墳"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5419,
+   "lng": 135.6628
   },
   {
    "name": "五條新町",
@@ -6499,7 +6673,9 @@
     "近内鑵子塚古墳"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.349065,
+   "lng": 135.69348
   },
   {
    "name": "宇智川磨崖碑",
@@ -6515,7 +6691,9 @@
     "五條新町"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.357222,
+   "lng": 135.711389
   },
   {
    "name": "賀名生皇居跡",
@@ -6579,7 +6757,9 @@
     "森野旧薬園"
    ],
    "source_name": "奈良県教育委員会・各市町村教育委員会",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.480003,
+   "lng": 135.932292
   },
   {
    "name": "森野旧薬園",
@@ -6595,7 +6775,9 @@
     "宇陀松山城跡"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.478056,
+   "lng": 135.932778
   },
   {
    "name": "大野寺石仏",
@@ -6659,7 +6841,9 @@
     "龍田大社"
    ],
    "source_name": "文化遺産オンライン",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.665833,
+   "lng": 135.671389
   },
   {
    "name": "高田城跡",
@@ -6707,7 +6891,9 @@
     "橿原遺跡"
    ],
    "source_name": "宮内庁",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.497459,
+   "lng": 135.78787
   },
   {
    "name": "綏靖天皇陵（桃花鳥田丘上陵）",
@@ -6723,7 +6909,9 @@
     "四条遺跡"
    ],
    "source_name": "宮内庁",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.500687,
+   "lng": 135.789352
   },
   {
    "name": "安寧天皇陵（畝傍山西南陵）",
@@ -6835,7 +7023,9 @@
     "春日大社"
    ],
    "source_name": "宮内庁",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.683469,
+   "lng": 135.824011
   },
   {
    "name": "成務天皇陵（狭城盾列池後陵）",
@@ -6851,7 +7041,9 @@
     "宝来山古墳（垂仁天皇陵）"
    ],
    "source_name": "宮内庁",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.700136,
+   "lng": 135.787403
   },
   {
    "name": "安康天皇陵（菅原伏見東陵）",
@@ -6899,7 +7091,9 @@
     "談山神社"
    ],
    "source_name": "宮内庁",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.507697,
+   "lng": 135.875672
   },
   {
    "name": "斉明天皇陵（越智岡上陵）",
@@ -7243,7 +7437,9 @@
     "山の辺の道"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.545051,
+   "lng": 135.858031
   },
   {
    "name": "笠山荒神社",
@@ -7299,7 +7495,9 @@
    "highlights": "御歳神、葛城氏の本拠地の社",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.422505,
+   "lng": 135.723954
   },
   {
    "name": "高天彦神社",
@@ -7359,7 +7557,9 @@
    "highlights": "火雷神、笛吹神社の別名",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.47164,
+   "lng": 135.710049
   },
   {
    "name": "倭文神社",
@@ -7419,7 +7619,9 @@
     "藤原宮跡"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.514859,
+   "lng": 135.806234
   },
   {
    "name": "飛鳥川上坐宇須多岐比売命神社",
@@ -7515,7 +7717,9 @@
    "highlights": "池のほとりの水の神、法貴寺の地",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.566049,
+   "lng": 135.808527
   },
   {
    "name": "比売久波神社",
@@ -7852,7 +8056,9 @@
     "聖徳太子"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.600806,
+   "lng": 135.772167
   },
   {
    "name": "永慶寺",
@@ -7919,7 +8125,9 @@
     "室生寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.515278,
+   "lng": 136.009722
   },
   {
    "name": "戒長寺",
@@ -8175,7 +8383,9 @@
    "highlights": "秦氏の氏寺、十一面観音",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.543533,
+   "lng": 135.792528
   },
   {
    "name": "法貴寺",
@@ -8274,7 +8484,9 @@
    "highlights": "阿弥陀如来、吉野への参詣道の寺",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4048,
+   "lng": 135.8311
   },
   {
    "name": "子島寺",
@@ -10635,7 +10847,9 @@
     "十津川郷士"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.101291,
+   "lng": 135.763121
   },
   {
    "name": "果無集落",
@@ -10803,7 +11017,9 @@
     "水泥古墳"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.450944,
+   "lng": 135.755722
   },
   {
    "name": "柄杓山古墳",
@@ -10833,7 +11049,9 @@
     "纒向遺跡"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.501264,
+   "lng": 135.843764
   },
   {
    "name": "珠城山古墳群",
@@ -10848,7 +11066,9 @@
     "大神神社"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.546389,
+   "lng": 135.848333
   },
   {
    "name": "大塚山古墳",
@@ -10928,7 +11148,9 @@
     "小辺路・伯母子峠"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.157361,
+   "lng": 135.656389
   },
   {
    "name": "念仏寺（五條）",
@@ -11494,7 +11716,9 @@
     "春日大社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.677758,
+   "lng": 135.871678
   },
   {
    "name": "狹岡神社",
@@ -11510,7 +11734,9 @@
     "春日大社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.694725,
+   "lng": 135.816052
   },
   {
    "name": "率川阿波神社",
@@ -11526,7 +11752,9 @@
     "大神神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.681418,
+   "lng": 135.825898
   },
   {
    "name": "宇奈多理坐高御魂神社",
@@ -11559,7 +11787,9 @@
     "奈良県護国神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.65557,
+   "lng": 135.834115
   },
   {
    "name": "奈良県護国神社",
@@ -11713,7 +11943,9 @@
     "平城京"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.661059,
+   "lng": 135.765889
   },
   {
    "name": "都祁水分神社",
@@ -11728,7 +11960,9 @@
     "都祁山口神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.597358,
+   "lng": 135.947285
   },
   {
    "name": "都祁山口神社",
@@ -11743,7 +11977,9 @@
     "都祁水分神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.579898,
+   "lng": 135.946066
   },
   {
    "name": "御霊神社（奈良市薬師堂町）",
@@ -11810,7 +12046,9 @@
     "菅田比売神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.605966,
+   "lng": 135.789701
   },
   {
    "name": "柳澤神社",
@@ -11876,7 +12114,9 @@
     "櫟本"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.627545,
+   "lng": 135.839029
   },
   {
    "name": "森神社（天理市森本町）",
@@ -11891,7 +12131,9 @@
     "石上神宮"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.632327,
+   "lng": 135.833528
   },
   {
    "name": "楢神社",
@@ -11923,7 +12165,9 @@
     "大和神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.552302,
+   "lng": 135.847018
   },
   {
    "name": "玉列神社",
@@ -11954,7 +12198,9 @@
     "柳本古墳群"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.557455,
+   "lng": 135.845594
   },
   {
    "name": "倭恩智神社",
@@ -12003,7 +12249,9 @@
     "石上神宮"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.614226,
+   "lng": 135.830685
   },
   {
    "name": "神坐日向神社",
@@ -12019,7 +12267,9 @@
     "三輪山"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.527017,
+   "lng": 135.852844
   },
   {
    "name": "檜原神社",
@@ -12052,7 +12302,9 @@
     "大神神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.546064,
+   "lng": 135.839118
   },
   {
    "name": "志貴御縣坐神社",
@@ -12068,7 +12320,9 @@
     "磯城"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.525405,
+   "lng": 135.852864
   },
   {
    "name": "狭井神社",
@@ -12102,7 +12356,9 @@
     "神武天皇"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.508522,
+   "lng": 135.872687
   },
   {
    "name": "長谷山口坐神社",
@@ -12153,7 +12409,9 @@
     "大神神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.527985,
+   "lng": 135.843284
   },
   {
    "name": "高屋安倍神社",
@@ -12169,7 +12427,9 @@
     "安倍氏"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.508129,
+   "lng": 135.84655
   },
   {
    "name": "宗像神社（桜井市外山）",
@@ -12184,7 +12444,9 @@
     "宗像三女神"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.510835,
+   "lng": 135.859792
   },
   {
    "name": "若桜神社",
@@ -12214,7 +12476,9 @@
     "橿原神宮"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.501998,
+   "lng": 135.77442
   },
   {
    "name": "宗我坐宗我都比古神社",
@@ -12230,7 +12494,9 @@
     "曽我入鹿"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.519334,
+   "lng": 135.771167
   },
   {
    "name": "稲代坐神社",
@@ -12245,7 +12511,9 @@
     "橿原神宮"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.470399,
+   "lng": 135.763385
   },
   {
    "name": "牟佐坐神社",
@@ -12260,7 +12528,9 @@
     "見瀬丸山古墳"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.4745,
+   "lng": 135.794769
   },
   {
    "name": "高市御県神社",
@@ -12275,7 +12545,9 @@
     "高市郡"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.504698,
+   "lng": 135.78911
   },
   {
    "name": "軽樹村坐神社",
@@ -12291,7 +12563,9 @@
     "橿原市"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.485701,
+   "lng": 135.778325
   },
   {
    "name": "天高市神社",
@@ -12306,7 +12580,9 @@
     "宗我坐宗我都比古神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.513008,
+   "lng": 135.775164
   },
   {
    "name": "天太玉命神社",
@@ -12321,7 +12597,9 @@
     "忌部氏"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.507375,
+   "lng": 135.773272
   },
   {
    "name": "東大谷日女命神社",
@@ -12352,7 +12630,9 @@
     "橿原市"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.483527,
+   "lng": 135.801205
   },
   {
    "name": "久米御縣神社",
@@ -12368,7 +12648,9 @@
     "久米"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.483343,
+   "lng": 135.790103
   },
   {
    "name": "十市御縣坐神社",
@@ -12383,7 +12665,9 @@
     "十市"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.531051,
+   "lng": 135.807822
   },
   {
    "name": "畝尾坐健土安神社",
@@ -12399,7 +12683,9 @@
     "天香山神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.499181,
+   "lng": 135.815448
   },
   {
    "name": "子部神社",
@@ -12430,7 +12716,9 @@
     "飛鳥"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.479722,
+   "lng": 135.823079
   },
   {
    "name": "甘樫坐神社",
@@ -12446,7 +12734,9 @@
     "豊浦寺跡"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.481901,
+   "lng": 135.812359
   },
   {
    "name": "治田神社",
@@ -12461,7 +12751,9 @@
     "明日香村"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.471764,
+   "lng": 135.826061
   },
   {
    "name": "櫛玉命神社",
@@ -12476,7 +12768,9 @@
     "明日香村"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.460311,
+   "lng": 135.794747
   },
   {
    "name": "加夜奈留美命神社",
@@ -12492,7 +12786,9 @@
     "飛鳥川"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.441788,
+   "lng": 135.83416
   },
   {
    "name": "呉津彦神社",
@@ -12507,7 +12803,9 @@
     "明日香村"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.453836,
+   "lng": 135.808526
   },
   {
    "name": "氣都倭既神社",
@@ -12522,7 +12820,9 @@
     "明日香村"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.46295,
+   "lng": 135.847698
   },
   {
    "name": "波多神社（明日香村冬野）",
@@ -12537,7 +12837,9 @@
     "明日香村"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.457082,
+   "lng": 135.858773
   },
   {
    "name": "天津石門別神社",
@@ -12552,7 +12854,9 @@
     "高取町"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.464545,
+   "lng": 135.767169
   },
   {
    "name": "波多甕井神社",
@@ -12567,7 +12871,9 @@
     "高取町"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.436551,
+   "lng": 135.784649
   },
   {
    "name": "小嶋神社",
@@ -12599,7 +12905,9 @@
     "唐古・鍵遺跡"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.561563,
+   "lng": 135.794027
   },
   {
    "name": "岐多志太神社",
@@ -12614,7 +12922,9 @@
     "田原本町"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.550759,
+   "lng": 135.815575
   },
   {
    "name": "冨都神社",
@@ -12646,7 +12956,9 @@
     "鏡作坐天照御魂神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.558549,
+   "lng": 135.783013
   },
   {
    "name": "鏡作麻気神社",
@@ -12679,7 +12991,9 @@
     "太安万侶"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.535758,
+   "lng": 135.786714
   },
   {
    "name": "皇子神命神社",
@@ -12694,7 +13008,9 @@
     "多坐弥志理都比古神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.533122,
+   "lng": 135.786871
   },
   {
    "name": "姫皇子神社",
@@ -12725,7 +13041,9 @@
     "面塚"
    ],
    "source_name": "川西町「川西町の文化財」",
-   "source_url": "https://www.town.nara-kawanishi.lg.jp/0000000114.html"
+   "source_url": "https://www.town.nara-kawanishi.lg.jp/0000000114.html",
+   "lat": 34.583181,
+   "lng": 135.772708
   },
   {
    "name": "杵築神社（川西町吐田）",
@@ -12803,7 +13121,9 @@
     "馬見丘陵"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.562902,
+   "lng": 135.753517
   },
   {
    "name": "穂雷神社",
@@ -12818,7 +13138,9 @@
     "広陵町"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.537181,
+   "lng": 135.734396
   },
   {
    "name": "於神社",
@@ -12834,7 +13156,9 @@
     "巣山古墳"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.534676,
+   "lng": 135.734636
   },
   {
    "name": "八王子神社（河合町大輪田）",
@@ -12879,7 +13203,9 @@
     "片岡坐神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.564754,
+   "lng": 135.708727
   },
   {
    "name": "伊邪那岐神社（上牧町下牧）",
@@ -12894,7 +13220,9 @@
     "上牧町"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.574951,
+   "lng": 135.707052
   },
   {
    "name": "久度神社",
@@ -12910,7 +13238,9 @@
     "王寺町"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.599298,
+   "lng": 135.69798
   },
   {
    "name": "火幡神社",
@@ -12960,7 +13290,9 @@
     "法隆寺"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.608038,
+   "lng": 135.724951
   },
   {
    "name": "神岳神社",
@@ -12976,7 +13308,9 @@
     "斑鳩神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.600028,
+   "lng": 135.715072
   },
   {
    "name": "伊弉冊命神社",
@@ -13040,7 +13374,9 @@
     "信貴山"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.621892,
+   "lng": 135.694543
   },
   {
    "name": "生駒山口神社",
@@ -13056,7 +13392,9 @@
     "生駒山"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.645831,
+   "lng": 135.695673
   },
   {
    "name": "平群神社",
@@ -13071,7 +13409,9 @@
     "平群坐紀氏神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.622471,
+   "lng": 135.703951
   },
   {
    "name": "猪上神社",
@@ -13086,7 +13426,9 @@
     "信貴山"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.60762,
+   "lng": 135.671432
   },
   {
    "name": "船山神社",
@@ -13101,7 +13443,9 @@
     "平群町"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.628445,
+   "lng": 135.712015
   },
   {
    "name": "御櫛神社",
@@ -13116,7 +13460,9 @@
     "平群町"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.617769,
+   "lng": 135.690387
   },
   {
    "name": "八幡神社（三郷町勢野西）",
@@ -13162,7 +13508,9 @@
     "往馬大社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.718304,
+   "lng": 135.727672
   },
   {
    "name": "高山八幡宮",
@@ -13177,7 +13525,9 @@
     "高山竹林園"
    ],
    "source_name": "奈良県神社庁「奈良県の神社」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja02.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja02.html",
+   "lat": 34.745,
+   "lng": 135.722222
   },
   {
    "name": "住吉神社（生駒市南田原町）",
@@ -13259,7 +13609,9 @@
     "貴舟神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.542669,
+   "lng": 135.704083
   },
   {
    "name": "長尾神社",
@@ -13291,7 +13643,9 @@
     "葛城市"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.503015,
+   "lng": 135.724154
   },
   {
    "name": "金村神社",
@@ -13306,7 +13660,9 @@
     "葛城市"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.485681,
+   "lng": 135.709559
   },
   {
    "name": "葛木御縣神社",
@@ -13321,7 +13677,9 @@
     "葛城山"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.486855,
+   "lng": 135.717541
   },
   {
    "name": "當麻山口神社",
@@ -13353,7 +13711,9 @@
     "當麻山口神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.525669,
+   "lng": 135.678037
   },
   {
    "name": "葛木倭文坐天羽雷命神社",
@@ -13417,7 +13777,9 @@
     "石園座多久虫玉神社"
    ],
    "source_name": "大和高田市「市内の神社」",
-   "source_url": "https://www.city.yamatotakada.nara.jp/soshikikarasagasu/sportsbunka/bunkashinko/rekishitekishigen_kenzobutsu/1/2315.html"
+   "source_url": "https://www.city.yamatotakada.nara.jp/soshikikarasagasu/sportsbunka/bunkashinko/rekishitekishigen_kenzobutsu/1/2315.html",
+   "lat": 34.515972,
+   "lng": 135.747111
   },
   {
    "name": "春日神社（大和高田市南本町）",
@@ -13449,7 +13811,9 @@
     "御所市"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.437377,
+   "lng": 135.719649
   },
   {
    "name": "長柄神社",
@@ -13464,7 +13828,9 @@
     "御所市"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.439716,
+   "lng": 135.716975
   },
   {
    "name": "巨勢山口神社",
@@ -13480,7 +13846,9 @@
     "葛城山"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.424838,
+   "lng": 135.746599
   },
   {
    "name": "葛木水分神社",
@@ -13496,7 +13864,9 @@
     "高天彦神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.439841,
+   "lng": 135.697918
   },
   {
    "name": "鴨山口神社",
@@ -13512,7 +13882,9 @@
     "鴨都波神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.461322,
+   "lng": 135.715404
   },
   {
    "name": "駒形大重神社",
@@ -13527,7 +13899,9 @@
     "御所市"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.45478,
+   "lng": 135.710819
   },
   {
    "name": "大穴持神社",
@@ -13542,7 +13916,9 @@
     "駒形大重神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.415306,
+   "lng": 135.738868
   },
   {
    "name": "丹生神社（宇陀市榛原雨師）",
@@ -13557,7 +13933,9 @@
     "丹生川上神社（上社・中社・下社）"
    ],
    "source_name": "奈良県神社庁「宇陀市・宇陀郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja07.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja07.html",
+   "lat": 34.522097,
+   "lng": 135.926769
   },
   {
    "name": "椋下神社",
@@ -13570,7 +13948,9 @@
    "highlights": "式内社、榛原の古社",
    "related": [],
    "source_name": "奈良県神社庁「宇陀市・宇陀郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja07.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja07.html",
+   "lat": 34.532531,
+   "lng": 135.961798
   },
   {
    "name": "高角神社（宇陀市大宇陀守道）",
@@ -13611,7 +13991,9 @@
    "highlights": "式内社、水の信仰",
    "related": [],
    "source_name": "奈良県神社庁「宇陀市・宇陀郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja07.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja07.html",
+   "lat": 34.52239,
+   "lng": 135.975259
   },
   {
    "name": "岡田小秦命神社",
@@ -13624,7 +14006,9 @@
    "highlights": "式内社、大宇陀の古社",
    "related": [],
    "source_name": "奈良県神社庁「宇陀市・宇陀郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja07.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja07.html",
+   "lat": 34.452864,
+   "lng": 135.97233
   },
   {
    "name": "神御子美牟須比命神社",
@@ -13723,7 +14107,9 @@
     "宇太水分神社"
    ],
    "source_name": "奈良県神社庁「宇陀市・宇陀郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja07.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja07.html",
+   "lat": 34.462407,
+   "lng": 136.018468
   },
   {
    "name": "大己貴神社（宇陀市榛原柳）",
@@ -13855,7 +14241,9 @@
    "highlights": "倭姫命の伝承、村名の由来、上津江杉",
    "related": [],
    "source_name": "奈良県神社庁「宇陀市・宇陀郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja07.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja07.html",
+   "lat": 34.494198,
+   "lng": 136.194702
   },
   {
    "name": "四社神社（御杖村菅野）",
@@ -13907,7 +14295,9 @@
    "highlights": "中峯山の氏神",
    "related": [],
    "source_name": "八百万の神「山辺郡山添村」",
-   "source_url": "https://yaokami.jp/nara/a29322/"
+   "source_url": "https://yaokami.jp/nara/a29322/",
+   "lat": 34.690299,
+   "lng": 136.064271
   },
   {
    "name": "岩尾神社",
@@ -14087,7 +14477,9 @@
    "highlights": "式内社、樫尾の古社",
    "related": [],
    "source_name": "奈良県神社庁「吉野郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html",
+   "lat": 34.367289,
+   "lng": 135.921894
   },
   {
    "name": "岩神神社（吉野町矢治）",
@@ -14308,7 +14700,9 @@
    "highlights": "式内社論社、水の女神",
    "related": [],
    "source_name": "奈良県神社庁「吉野郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html",
+   "lat": 34.341623,
+   "lng": 135.77333
   },
   {
    "name": "國栖神社（下市町阿知賀）",
@@ -14347,7 +14741,9 @@
    "highlights": "立石の氏神",
    "related": [],
    "source_name": "奈良県神社庁「吉野郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html",
+   "lat": 34.353889,
+   "lng": 135.831028
   },
   {
    "name": "熊野神社（下市町平原）",
@@ -14412,7 +14808,9 @@
    "highlights": "中戸の氏神",
    "related": [],
    "source_name": "奈良県神社庁「吉野郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html",
+   "lat": 34.306944,
+   "lng": 135.854722
   },
   {
    "name": "春日神社（黒滝村鳥住）",
@@ -14507,7 +14905,9 @@
    "highlights": "和田の氏神",
    "related": [],
    "source_name": "奈良県神社庁「吉野郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html",
+   "lat": 34.194164,
+   "lng": 135.822082
   },
   {
    "name": "国王神社（天川村滝尾）",
@@ -15141,7 +15541,9 @@
     "荒木神社（五條市今井）"
    ],
    "source_name": "奈良県神社庁「五條市」",
-   "source_url": "https://naraken-jinjacho.jp/jinja12.html"
+   "source_url": "https://naraken-jinjacho.jp/jinja12.html",
+   "lat": 34.353964,
+   "lng": 135.706584
   },
   {
    "name": "阿陀比売神社",
@@ -15154,7 +15556,9 @@
    "highlights": "式内社、市指定文化財の本殿",
    "related": [],
    "source_name": "奈良県神社庁「五條市」",
-   "source_url": "https://naraken-jinjacho.jp/jinja12.html"
+   "source_url": "https://naraken-jinjacho.jp/jinja12.html",
+   "lat": 34.368053,
+   "lng": 135.747885
   },
   {
    "name": "荒木神社（五條市今井）",
@@ -15184,7 +15588,9 @@
    "highlights": "式内社、丹生信仰",
    "related": [],
    "source_name": "奈良県神社庁「五條市」",
-   "source_url": "https://naraken-jinjacho.jp/jinja12.html"
+   "source_url": "https://naraken-jinjacho.jp/jinja12.html",
+   "lat": 34.32806,
+   "lng": 135.70088
   },
   {
    "name": "二見神社（五條市二見）",
@@ -15197,7 +15603,9 @@
    "highlights": "式内社",
    "related": [],
    "source_name": "奈良県神社庁「五條市」",
-   "source_url": "https://naraken-jinjacho.jp/jinja12.html"
+   "source_url": "https://naraken-jinjacho.jp/jinja12.html",
+   "lat": 34.342409,
+   "lng": 135.686262
   },
   {
    "name": "宮前霹靂神社",
@@ -15210,7 +15618,9 @@
    "highlights": "式内社、雷の神を思わせる社名",
    "related": [],
    "source_name": "奈良県神社庁「五條市」",
-   "source_url": "https://naraken-jinjacho.jp/jinja12.html"
+   "source_url": "https://naraken-jinjacho.jp/jinja12.html",
+   "lat": 34.378691,
+   "lng": 135.688093
   },
   {
    "name": "火雷神社（五條市御山町）",
@@ -15223,7 +15633,9 @@
    "highlights": "式内社、火と雷の神",
    "related": [],
    "source_name": "奈良県神社庁「五條市」",
-   "source_url": "https://naraken-jinjacho.jp/jinja12.html"
+   "source_url": "https://naraken-jinjacho.jp/jinja12.html",
+   "lat": 34.33679,
+   "lng": 135.694816
   },
   {
    "name": "高天岸野神社",
@@ -15236,7 +15648,9 @@
    "highlights": "式内社",
    "related": [],
    "source_name": "奈良県神社庁「五條市」",
-   "source_url": "https://naraken-jinjacho.jp/jinja12.html"
+   "source_url": "https://naraken-jinjacho.jp/jinja12.html",
+   "lat": 34.392325,
+   "lng": 135.677882
   },
   {
    "name": "落杣神社",
@@ -15251,7 +15665,9 @@
     "御霊神社"
    ],
    "source_name": "奈良県神社庁「五條市」",
-   "source_url": "https://naraken-jinjacho.jp/jinja12.html"
+   "source_url": "https://naraken-jinjacho.jp/jinja12.html",
+   "lat": 34.335354,
+   "lng": 135.68234
   },
   {
    "name": "高天佐太雄神社",
@@ -15277,7 +15693,9 @@
    "highlights": "式内社",
    "related": [],
    "source_name": "奈良県神社庁「五條市」",
-   "source_url": "https://naraken-jinjacho.jp/jinja12.html"
+   "source_url": "https://naraken-jinjacho.jp/jinja12.html",
+   "lat": 34.387071,
+   "lng": 135.6742
   },
   {
    "name": "波寳神社",
@@ -15290,7 +15708,9 @@
    "highlights": "式内社、住吉信仰",
    "related": [],
    "source_name": "奈良県神社庁「五條市」",
-   "source_url": "https://naraken-jinjacho.jp/jinja12.html"
+   "source_url": "https://naraken-jinjacho.jp/jinja12.html",
+   "lat": 34.311809,
+   "lng": 135.756501
   },
   {
    "name": "龍池神社（五條市三在町）",
@@ -15373,7 +15793,9 @@
     "興福寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.675222,
+   "lng": 135.829556
   },
   {
    "name": "知足院（東大寺）",
@@ -15499,7 +15921,9 @@
     "元興寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.67785,
+   "lng": 135.82674
   },
   {
    "name": "安穏寺（奈良市荻町）",
@@ -15791,7 +16215,9 @@
     "和爾下神社"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.593889,
+   "lng": 135.841806
   },
   {
    "name": "桂林寺（天理市九条町）",
@@ -15913,7 +16339,9 @@
     "宝山寺（生駒聖天）"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.705528,
+   "lng": 135.695
   },
   {
    "name": "石仏寺（生駒市藤尾町）",
@@ -15943,7 +16371,9 @@
     "長弓寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.662308,
+   "lng": 135.70134
   },
   {
    "name": "鶴林寺（生駒市谷田町）",
@@ -16111,7 +16541,9 @@
     "朝護孫子寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.609222,
+   "lng": 135.670583
   },
   {
    "name": "多聞院（平群町信貴畑）",
@@ -16126,7 +16558,9 @@
     "朝護孫子寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.620556,
+   "lng": 135.679167
   },
   {
    "name": "地蔵寺（平群町福貴）",
@@ -16141,7 +16575,9 @@
     "朝護孫子寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6275,
+   "lng": 135.693528
   },
   {
    "name": "平隆寺（三郷町勢野東）",
@@ -16157,7 +16593,9 @@
     "龍田大社"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.605556,
+   "lng": 135.698694
   },
   {
    "name": "遍照院（三郷町勢野西）",
@@ -16490,7 +16928,9 @@
     "法隆寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.611,
+   "lng": 135.754139
   },
   {
    "name": "妙楽寺（安堵町岡崎）",
@@ -16625,7 +17065,9 @@
     "当麻寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.513639,
+   "lng": 135.741222
   },
   {
    "name": "長谷本寺（大和高田市南本町）",
@@ -16831,7 +17273,9 @@
     "談山神社"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.479194,
+   "lng": 135.879583
   },
   {
    "name": "玄賓庵",
@@ -16960,7 +17404,9 @@
     "久米寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.510306,
+   "lng": 135.79475
   },
   {
    "name": "妙法寺（橿原市東池尻町）",
@@ -16990,7 +17436,9 @@
     "久米寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.492472,
+   "lng": 135.814861
   },
   {
    "name": "保寿院（橿原市膳夫町）",
@@ -17036,7 +17484,9 @@
     "橘寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.472694,
+   "lng": 135.8175
   },
   {
    "name": "定林寺（明日香村立部）",
@@ -17082,7 +17532,9 @@
     "橘寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.48215,
+   "lng": 135.812514
   },
   {
    "name": "岡本寺（明日香村岡）",
@@ -17209,7 +17661,9 @@
     "聖徳太子"
    ],
    "source_name": "お寺メイト 宇陀市寺院一覧",
-   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo212Detail.html"
+   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo212Detail.html",
+   "lat": 34.450556,
+   "lng": 135.929889
   },
   {
    "name": "光明寺（宇陀市大宇陀西山）",
@@ -17241,7 +17695,9 @@
     "光明寺（宇陀市大宇陀西山）"
    ],
    "source_name": "お寺メイト 宇陀市寺院一覧",
-   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo212Detail.html"
+   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo212Detail.html",
+   "lat": 34.480972,
+   "lng": 135.931611
   },
   {
    "name": "慶恩寺",
@@ -17256,7 +17712,9 @@
     "大願寺"
    ],
    "source_name": "お寺メイト 宇陀市寺院一覧",
-   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo212Detail.html"
+   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo212Detail.html",
+   "lat": 34.485111,
+   "lng": 135.93275
   },
   {
    "name": "平井大師寺",
@@ -17286,7 +17744,9 @@
     "安楽寺（宇陀市菟田野古市場）"
    ],
    "source_name": "お寺メイト 宇陀市寺院一覧",
-   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo212Detail.html"
+   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo212Detail.html",
+   "lat": 34.4775,
+   "lng": 135.963111
   },
   {
    "name": "覚恩寺",
@@ -17630,7 +18090,9 @@
    "highlights": "地域の信仰を伝える寺院",
    "related": [],
    "source_name": "全国寺院ドットコム 山添村寺院一覧",
-   "source_url": "https://jiin.jpn.com/temples/%e5%a5%88%e8%89%af%e7%9c%8c/%e5%b1%b1%e6%b7%bb%e6%9d%91/"
+   "source_url": "https://jiin.jpn.com/temples/%e5%a5%88%e8%89%af%e7%9c%8c/%e5%b1%b1%e6%b7%bb%e6%9d%91/",
+   "lat": 34.665417,
+   "lng": 135.997611
   },
   {
    "name": "福蔵寺（山添村伏拝）",
@@ -17731,7 +18193,9 @@
    "highlights": "地域の信仰を伝える寺院",
    "related": [],
    "source_name": "吉野ビジターズビューロー 観光スポット",
-   "source_url": "https://www.yoshino-kankou.jp/spot/temple/"
+   "source_url": "https://www.yoshino-kankou.jp/spot/temple/",
+   "lat": 34.413139,
+   "lng": 135.886417
   },
   {
    "name": "大師山寺",
@@ -17746,7 +18210,9 @@
     "弘法大師"
    ],
    "source_name": "吉野ビジターズビューロー 観光スポット",
-   "source_url": "https://www.yoshino-kankou.jp/spot/temple/"
+   "source_url": "https://www.yoshino-kankou.jp/spot/temple/",
+   "lat": 34.395,
+   "lng": 135.849722
   },
   {
    "name": "本善寺",
@@ -17761,7 +18227,9 @@
     "願行寺"
    ],
    "source_name": "吉野ビジターズビューロー 観光スポット",
-   "source_url": "https://www.yoshino-kankou.jp/spot/temple/"
+   "source_url": "https://www.yoshino-kankou.jp/spot/temple/",
+   "lat": 34.392831,
+   "lng": 135.858811
   },
   {
    "name": "安楽寺（吉野町西谷）",
@@ -18084,7 +18552,9 @@
     "遍照寺（黒滝村寺戸）"
    ],
    "source_name": "寺院データブック 黒滝村寺院一覧",
-   "source_url": "https://tera.tabidb.jp/nara/kurotaki/"
+   "source_url": "https://tera.tabidb.jp/nara/kurotaki/",
+   "lat": 34.331139,
+   "lng": 135.865861
   },
   {
    "name": "光照寺（黒滝村中戸）",
@@ -18682,7 +19152,9 @@
     "役行者"
    ],
    "source_name": "五條市公式サイト 五條の社寺仏閣・史跡",
-   "source_url": "https://www.city.gojo.lg.jp/soshiki/kankoshinko/5_1/5/1430.html"
+   "source_url": "https://www.city.gojo.lg.jp/soshiki/kankoshinko/5_1/5/1430.html",
+   "lat": 34.379778,
+   "lng": 135.666472
   },
   {
    "name": "櫻井寺",
@@ -18697,7 +19169,9 @@
     "大澤寺"
    ],
    "source_name": "五條市公式サイト 五條の社寺仏閣・史跡",
-   "source_url": "https://www.city.gojo.lg.jp/soshiki/kankoshinko/5_1/5/1430.html"
+   "source_url": "https://www.city.gojo.lg.jp/soshiki/kankoshinko/5_1/5/1430.html",
+   "lat": 34.351948,
+   "lng": 135.696121
   },
   {
    "name": "金剛寺（五條市野原西）",
@@ -18712,7 +19186,9 @@
     "生蓮寺"
    ],
    "source_name": "五條市公式サイト 五條の社寺仏閣・史跡",
-   "source_url": "https://www.city.gojo.lg.jp/soshiki/kankoshinko/5_1/5/1430.html"
+   "source_url": "https://www.city.gojo.lg.jp/soshiki/kankoshinko/5_1/5/1430.html",
+   "lat": 34.345722,
+   "lng": 135.701919
   },
   {
    "name": "草谷寺",
@@ -18743,7 +19219,9 @@
     "金剛寺（五條市野原西）"
    ],
    "source_name": "五條市公式サイト 五條の社寺仏閣・史跡",
-   "source_url": "https://www.city.gojo.lg.jp/soshiki/kankoshinko/5_1/5/1430.html"
+   "source_url": "https://www.city.gojo.lg.jp/soshiki/kankoshinko/5_1/5/1430.html",
+   "lat": 34.345611,
+   "lng": 135.679111
   },
   {
    "name": "犬飼山転法輪寺",
@@ -18774,7 +19252,9 @@
     "櫻井寺"
    ],
    "source_name": "五條市公式サイト 五條の社寺仏閣・史跡",
-   "source_url": "https://www.city.gojo.lg.jp/soshiki/kankoshinko/5_1/5/1430.html"
+   "source_url": "https://www.city.gojo.lg.jp/soshiki/kankoshinko/5_1/5/1430.html",
+   "lat": 34.287028,
+   "lng": 135.741528
   },
   {
    "name": "地福寺",
@@ -18790,7 +19270,9 @@
     "役行者"
    ],
    "source_name": "五條市公式サイト 五條の社寺仏閣・史跡",
-   "source_url": "https://www.city.gojo.lg.jp/soshiki/kankoshinko/5_1/5/1430.html"
+   "source_url": "https://www.city.gojo.lg.jp/soshiki/kankoshinko/5_1/5/1430.html",
+   "lat": 34.383056,
+   "lng": 135.694722
   },
   {
    "name": "満願寺（五條市霊安寺町）",
@@ -18845,6 +19327,1811 @@
    "related": [],
    "source_name": "五條市公式サイト 五條の社寺仏閣・史跡",
    "source_url": "https://www.city.gojo.lg.jp/soshiki/kankoshinko/5_1/5/1430.html"
+  },
+  {
+   "name": "淡海三船",
+   "reading": "おうみのみふね",
+   "category": "人物",
+   "location": "奈良市（平城京）",
+   "era": "奈良時代",
+   "designation": "",
+   "summary": "淡海三船（722〜785年）は、大友皇子（弘文天皇）の曾孫とされる奈良時代の文人・官人である。若くして出家し元開と号したが、のち還俗して朝廷に仕え、大学頭などを務めた。天平宝字8年（764年）の藤原仲麻呂の乱の後、孝謙上皇（称徳天皇）の側近として政治にも関与したとされる。漢詩文に優れ、『懐風藻』の序文や、鑑真の伝記『唐大和上東征伝』の撰者として知られる。ただし『唐大和上東征伝』の成立過程や三船の関与の度合いには研究上の議論もある。平城京の学問と仏教文化を結ぶ人物である。奈良の歴史を人物からたどる際には、関連する鑑真・唐招提寺と合わせて読むことで、時代背景や人間関係の広がりが見えてくる。事績の一部は後世の史料や伝承に依るため、確かな記録と伝承とを分けて理解することが大切である。",
+   "highlights": "『懐風藻』序と『唐大和上東征伝』に名が残り、奈良時代の漢文学と鑑真伝承の双方で重要。",
+   "related": [
+    "鑑真",
+    "唐招提寺",
+    "平城宮跡"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "吉備真備",
+   "reading": "きびのまきび",
+   "category": "人物",
+   "location": "奈良市（平城京）・広陵町",
+   "era": "奈良時代",
+   "designation": "",
+   "summary": "吉備真備（695〜775年）は、霊亀2年（716年）に遣唐留学生として唐へ渡り、天平7年（735年）に帰国した奈良時代の官人・学者である。唐で儒学・天文・兵法などを学び、帰国後は大学助などを経て政界で重用された。天平宝字8年（764年）の藤原仲麻呂の乱では孝謙上皇側に立ち、その後右大臣にまで昇った。片仮名の考案者と伝える説があるが、これは後世の伝承で確証はない。墓とされる吉備塚古墳が広陵町にあり、奈良と唐文化の交流を象徴する。この人物の評価は、同時代の政治・文化の動きの中で位置づけることでより立体的になる。遣唐使と奈良・吉備真備墓とされる吉備塚古墳などの関連項目を併せて参照すると、奈良の歴史における役割の輪郭がつかみやすくなる。",
+   "highlights": "遣唐留学生として約19年間唐に学び、帰国後に右大臣まで昇進した異例の経歴を持つ。",
+   "related": [
+    "遣唐使と奈良",
+    "吉備真備墓とされる吉備塚古墳",
+    "平城宮跡"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "最澄と南都",
+   "reading": "さいちょうとなんと",
+   "category": "人物",
+   "location": "奈良市（東大寺・興福寺）",
+   "era": "奈良時代末〜平安時代初期",
+   "designation": "",
+   "summary": "最澄（767〜822年）は、延暦7年（788年）に比叡山に一乗止観院（のち延暦寺）を開いた天台宗の開祖である。延暦23年（804年）に遣唐使として唐へ渡り天台教学を学んだ。帰国後、比叡山での大乗戒壇設立を求めたが、南都の僧綱や興福寺・東大寺など南都六宗側はこれに強く反対し、論争が続いた。最澄の死後、弘仁14年（823年）に嵯峨天皇が戒壇設立を許可した。南都と比叡山の対立は、平安仏教の成立過程を示す重要な局面である。人物像の再構成には、同時代史料だけでなく後世の伝記・伝承の検討も欠かせない。延暦寺と南都・南都六宗と関連づけて読むことで、奈良の歴史の流れの中での位置づけが明確になる。",
+   "highlights": "大乗戒壇をめぐる南都側との論争は、奈良仏教から平安仏教への転換を象徴する。",
+   "related": [
+    "延暦寺と南都",
+    "南都六宗",
+    "東大寺",
+    "興福寺"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "源頼朝と南都復興",
+   "reading": "みなもとのよりともとなんとふっこう",
+   "category": "人物",
+   "location": "奈良市（東大寺・興福寺）",
+   "era": "鎌倉時代初期",
+   "designation": "",
+   "summary": "治承4年（1180年）12月、平重衡の南都焼討ちにより東大寺・興福寺など奈良の寺々は大きな被害を受けた。源頼朝は鎌倉幕府を開く過程で南都復興を支援し、重源を大勧進職に推挙したとされる。文治元年（1185年）には東大寺大仏の開眼供養が行われ、建久6年（1195年）には大仏殿の落慶供養に頼朝自身も参列した。幕府の支援は、武家政権が宗教的権威を尊重しつつ全国支配を進める姿勢の表れと解釈されるが、支援の具体的な範囲には史料による差異もある。奈良の歴史を人物からたどる際には、関連する重源・南都焼討ち（1180年）と合わせて読むことで、時代背景や人間関係の広がりが見えてくる。事績の一部は後世の史料や伝承に依るため、確かな記録と伝承とを分けて理解することが大切である。",
+   "highlights": "建久6年（1195年）の東大寺大仏殿落慶に参列し、幕府による南都復興支援を印象づけた。",
+   "related": [
+    "重源",
+    "南都焼討ち（1180年）",
+    "東大寺大仏",
+    "興福寺"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "重源",
+   "reading": "ちょうげん",
+   "category": "人物",
+   "location": "奈良市（東大寺）",
+   "era": "平安時代末〜鎌倉時代初期",
+   "designation": "",
+   "summary": "重源（1121〜1206年）は、治承4年（1180年）の南都焼討ちで焼失した東大寺の復興を担った僧である。宋へ二度渡ったと伝えられ、文治元年（1185年）ごろ東大寺大勧進職に就いて全国から勧進を行い、大仏の修復と大仏殿再建を進めた。建久6年（1195年）の大仏殿落慶や南大門の再建にも関わった。各地に別所を置き、浄土信仰と土木・建築事業を結びつけた。渡宋回数や大仏修復の技術的詳細には諸説があるが、南都復興の中心人物であることは確かである。この人物の評価は、同時代の政治・文化の動きの中で位置づけることでより立体的になる。源頼朝と南都復興・東大寺などの関連項目を併せて参照すると、奈良の歴史における役割の輪郭がつかみやすくなる。",
+   "highlights": "東大寺大勧進として勧進を集め、大仏修復と大仏殿・南大門の再建を主導した。",
+   "related": [
+    "源頼朝と南都復興",
+    "東大寺",
+    "運慶",
+    "快慶"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "快慶",
+   "reading": "かいけい",
+   "category": "人物",
+   "location": "奈良市（東大寺）",
+   "era": "鎌倉時代初期",
+   "designation": "",
+   "summary": "快慶（生没年不詳）は、鎌倉時代初期に活躍した仏師で、運慶と並び称される慶派の代表的作家である。建仁3年（1203年）に完成した東大寺南大門金剛力士像のうち、吽形像の制作に関わったとされる（阿形は運慶ら）。東大寺俊乗堂の重源上人坐像や、奈良国立博物館所蔵の地蔵菩薩立像など、端正で写実的な作風の作品が伝わる。『安阿弥陀仏』と号し、阿弥陀信仰に基づく造像も多い。作品の帰属や制作分担には銘文・様式による検討が続いている。人物像の再構成には、同時代史料だけでなく後世の伝記・伝承の検討も欠かせない。運慶・重源と関連づけて読むことで、奈良の歴史の流れの中での位置づけが明確になる。",
+   "highlights": "東大寺南大門金剛力士吽形像など、慶派の写実的彫刻を代表する仏師である。",
+   "related": [
+    "運慶",
+    "重源",
+    "東大寺",
+    "運慶・快慶らと東大寺南大門金剛力士像"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "運慶",
+   "reading": "うんけい",
+   "category": "人物",
+   "location": "奈良市（東大寺・興福寺）",
+   "era": "平安時代末〜鎌倉時代初期",
+   "designation": "",
+   "summary": "運慶（？〜1223年）は、康慶の子で慶派を率いた鎌倉彫刻の巨匠である。文治2年（1186年）ごろの願成就院諸像で名を上げ、南都復興では興福寺の諸像や、建仁3年（1203年）完成の東大寺南大門金剛力士阿形像の制作を主導したとされる。力強く写実的な表現と玉眼の使用で知られる。興福寺北円堂の無著・世親像（建暦2年・1212年ごろ）も代表作である。南大門像の分担については史料と様式から複数の見解がある。奈良の歴史を人物からたどる際には、関連する快慶・興福寺と合わせて読むことで、時代背景や人間関係の広がりが見えてくる。事績の一部は後世の史料や伝承に依るため、確かな記録と伝承とを分けて理解することが大切である。",
+   "highlights": "東大寺南大門金剛力士像と興福寺無著・世親像に代表される鎌倉彫刻の中心人物。",
+   "related": [
+    "快慶",
+    "興福寺",
+    "東大寺",
+    "重源"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "一遍と奈良",
+   "reading": "いっぺんとなら",
+   "category": "人物",
+   "location": "奈良市・当麻寺（葛城市）",
+   "era": "鎌倉時代中期",
+   "designation": "",
+   "summary": "一遍（1239〜1289年）は、時宗の開祖で、念仏札を配りながら諸国を遊行した僧である。弘安年間（1278〜1288年）には大和にも足を運んだとされ、当麻寺への参詣や奈良での布教が伝わる。『一遍聖絵』には各地の遊行の様子が描かれ、大和の地名も見える。ただし大和での具体的な滞在期間や布教の実態は史料が限られ、後世の伝承と史実の区別には注意が必要である。南都の既成仏教とは異なる、民衆に開かれた念仏信仰の広がりを示す事例である。この人物の評価は、同時代の政治・文化の動きの中で位置づけることでより立体的になる。当麻寺・東大寺などの関連項目を併せて参照すると、奈良の歴史における役割の輪郭がつかみやすくなる。",
+   "highlights": "『一遍聖絵』に大和遊行の記録が残り、鎌倉新仏教と奈良の接点を示す。",
+   "related": [
+    "当麻寺",
+    "東大寺"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "楠木正成と吉野",
+   "reading": "くすのきまさしげとよしの",
+   "category": "人物",
+   "location": "吉野町・下市町",
+   "era": "鎌倉時代末〜南北朝時代",
+   "designation": "",
+   "summary": "楠木正成（？〜1336年）は、元弘元年（1331年）に後醍醐天皇の倒幕計画に呼応して河内で挙兵し、千早城・赤坂城で幕府軍を翻弄した武将である。大和では吉野城の攻防に関わり、正成の子正行らも吉野の南朝を支えた。吉野には正成ゆかりの伝承地が残るが、個々の伝承の史実性には検討を要するものも多い。延元元年（1336年）の湊川の戦いで戦死した。後醍醐天皇の吉野行幸（1336年）とともに、南朝の拠点としての吉野の歴史に深く結びつく。人物像の再構成には、同時代史料だけでなく後世の伝記・伝承の検討も欠かせない。後醍醐天皇・吉野と南朝、後醍醐天皇が開いたもう一つの朝廷と関連づけて読むことで、奈良の歴史の流れの中での位置づけが明確になる。",
+   "highlights": "吉野城攻防と南朝支援を通じて、吉野が南朝の拠点となる過程に関わった。",
+   "related": [
+    "後醍醐天皇",
+    "吉野と南朝、後醍醐天皇が開いたもう一つの朝廷",
+    "楠木正成関係墓所"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "松永久秀",
+   "reading": "まつながひさひで",
+   "category": "人物",
+   "location": "奈良市・大和郡山市・平群町（信貴山）",
+   "era": "戦国時代",
+   "designation": "",
+   "summary": "松永久秀（1510〜1577年）は、三好長慶の家臣から大和の実力者となった戦国武将である。永禄年間に多聞山城を築いて奈良を支配し、永禄10年（1567年）の東大寺大仏殿の戦いでは大仏殿が焼失した（久秀の意図によるものかは諸説ある）。信貴山城を拠点とし、織田信長に臣従と離反を繰り返した。天正5年（1577年）、信長に攻められて信貴山城で自害した。茶器「平蜘蛛」の逸話で知られるが、これは後世の伝承を含む。奈良の中世から近世への転換を体現する人物である。奈良の歴史を人物からたどる際には、関連する松永久秀墓（達磨寺）・信貴山城跡と合わせて読むことで、時代背景や人間関係の広がりが見えてくる。事績の一部は後世の史料や伝承に依るため、確かな記録と伝承とを分けて理解することが大切である。",
+   "highlights": "多聞山城・信貴山城を拠点に大和を支配し、東大寺大仏殿焼失の戦いにも関わった。",
+   "related": [
+    "松永久秀墓（達磨寺）",
+    "信貴山城跡",
+    "東大寺大仏"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "筒井順慶",
+   "reading": "つついじゅんけい",
+   "category": "人物",
+   "location": "大和郡山市（郡山城）",
+   "era": "戦国時代〜安土桃山時代",
+   "designation": "",
+   "summary": "筒井順慶（1549〜1584年）は、筒井城を本拠とした大和の国人領主で、松永久秀と大和の覇権を争った。天正4年（1576年）に織田信長から大和一国の支配を認められ、郡山城へ移って城下町整備を進めたとされる。天正10年（1582年）の本能寺の変では明智光秀と羽柴秀吉のいずれにも即座に与せず、「洞ヶ峠」の逸話で知られるが、実際の動向には諸説がある。天正12年（1584年）に病死し、筒井氏はのち伊賀へ移封された。近世郡山の基礎を築いた人物である。この人物の評価は、同時代の政治・文化の動きの中で位置づけることでより立体的になる。筒井順慶墓とされる場所・郡山城跡などの関連項目を併せて参照すると、奈良の歴史における役割の輪郭がつかみやすくなる。",
+   "highlights": "信長から大和支配を認められ郡山城を整備し、近世大和郡山の基礎を築いた。",
+   "related": [
+    "筒井順慶墓とされる場所",
+    "郡山城跡",
+    "筒井城跡",
+    "松永久秀"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "本居宣長と奈良",
+   "reading": "もとおりのりながとなら",
+   "category": "人物",
+   "location": "奈良市・桜井市（三輪）",
+   "era": "江戸時代中期",
+   "designation": "",
+   "summary": "本居宣長（1730〜1801年）は、伊勢松阪の国学者で『古事記伝』を著した。寛政年間にかけて大和を訪れ、三輪山や奈良の古社寺を巡った記録が残る。宣長は『古事記』の世界を大和の地形と結びつけて理解しようとし、三輪山をめぐる神話解釈にも影響を与えた。ただし宣長の大和旅行の詳細な日程や訪問地については、史料の解釈に幅がある。近世の国学が古代大和への関心を高め、のちの奈良研究・観光の基盤の一つとなったことを示す事例である。人物像の再構成には、同時代史料だけでなく後世の伝記・伝承の検討も欠かせない。古事記・日本書紀と大和・三輪山と関連づけて読むことで、奈良の歴史の流れの中での位置づけが明確になる。",
+   "highlights": "『古事記伝』の著者が大和の古社寺を実地に巡り、神話と地形を結びつけて考えた。",
+   "related": [
+    "古事記・日本書紀と大和",
+    "三輪山",
+    "大神神社"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "弓削氏",
+   "reading": "ゆげうじ",
+   "category": "人物",
+   "location": "奈良市（平城京）・河内国弓削",
+   "era": "奈良時代",
+   "designation": "",
+   "summary": "弓削氏は、物部氏の一族とされる氏族で、奈良時代には道鏡を輩出したことで知られる。道鏡は天平宝字8年（764年）の藤原仲麻呂の乱後に称徳天皇の信任を得て太政大臣禅師となり、神護景雲3年（769年）の宇佐八幡宮神託事件では皇位継承をめぐる問題となった。弓削氏からは道鏡の弟浄人らも高位に昇り、一族が急速に台頭したが、宝亀元年（770年）の称徳天皇崩御とともに失脚した。一族の出自や物部氏との関係には諸説がある。奈良の歴史を人物からたどる際には、関連する道鏡と称徳天皇・称徳天皇と合わせて読むことで、時代背景や人間関係の広がりが見えてくる。事績の一部は後世の史料や伝承に依るため、確かな記録と伝承とを分けて理解することが大切である。",
+   "highlights": "道鏡を輩出して一時朝廷の中枢を占めたが、称徳天皇の崩御とともに失脚した。",
+   "related": [
+    "道鏡と称徳天皇",
+    "称徳天皇",
+    "和気清麻呂"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "藤原宮子",
+   "reading": "ふじわらのみやこ",
+   "category": "人物",
+   "location": "奈良市（平城京）",
+   "era": "飛鳥時代末〜奈良時代",
+   "designation": "",
+   "summary": "藤原宮子（？〜754年）は、藤原不比等の娘で、文武天皇の夫人となり、のち聖武天皇の生母となった。神亀元年（724年）に聖武天皇が即位すると皇太夫人と称されたが、長く病にあったと伝えられる。天平勝宝元年（749年）に大皇太后となり、同6年（754年）に薨去した。光明皇后も不比等の娘であり、宮子は藤原氏が皇室と結びついて勢力を伸ばす過程の中心にいた。病状の実態や長屋王の変との関係については、史料の解釈をめぐって諸説がある。この人物の評価は、同時代の政治・文化の動きの中で位置づけることでより立体的になる。藤原不比等・聖武天皇などの関連項目を併せて参照すると、奈良の歴史における役割の輪郭がつかみやすくなる。",
+   "highlights": "聖武天皇の生母で、藤原不比等の娘として藤原氏の台頭を象徴する存在である。",
+   "related": [
+    "藤原不比等",
+    "聖武天皇",
+    "光明皇后",
+    "長屋王の変"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "称徳天皇",
+   "reading": "しょうとくてんのう",
+   "category": "人物",
+   "location": "奈良市（平城京）",
+   "era": "奈良時代",
+   "designation": "",
+   "summary": "称徳天皇（718〜770年）は、聖武天皇と光明皇后の娘で、天平勝宝元年（749年）に孝謙天皇として即位した。天平宝字2年（758年）に淳仁天皇へ譲位したが、同8年（764年）の藤原仲麻呂の乱を経て重祚し称徳天皇となった。道鏡を重用し、神護景雲3年（769年）の宇佐八幡宮神託事件では皇位継承問題が生じた。西大寺の建立や百万塔陀羅尼の制作など仏教事業も進めた。宝亀元年（770年）に崩御し、道鏡は失脚した。女帝の重祚という異例の経歴で知られる。人物像の再構成には、同時代史料だけでなく後世の伝記・伝承の検討も欠かせない。道鏡と称徳天皇・西大寺と関連づけて読むことで、奈良の歴史の流れの中での位置づけが明確になる。",
+   "highlights": "孝謙天皇として即位し譲位後に重祚した異例の女帝で、西大寺建立など仏教事業を進めた。",
+   "related": [
+    "道鏡と称徳天皇",
+    "西大寺",
+    "弓削氏",
+    "淳仁天皇"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "淳仁天皇",
+   "reading": "じゅんにんてんのう",
+   "category": "人物",
+   "location": "奈良市（平城京）・淡路島",
+   "era": "奈良時代",
+   "designation": "",
+   "summary": "淳仁天皇（733〜765年）は、舎人親王の子で、天平宝字2年（758年）に孝謙天皇の譲位を受けて即位した。藤原仲麻呂（恵美押勝）の後ろ盾で即位したとされ、仲麻呂政権と結びついた天皇であった。天平宝字8年（764年）に仲麻呂の乱が起こると、孝謙上皇により廃位されて淡路島へ配流され、同地で没した。廃帝とされ、のち明治時代に淳仁天皇の諡号が贈られた。平城京の政争が天皇の地位をも左右したことを示す事例である。奈良の歴史を人物からたどる際には、関連する藤原仲麻呂・称徳天皇と合わせて読むことで、時代背景や人間関係の広がりが見えてくる。事績の一部は後世の史料や伝承に依るため、確かな記録と伝承とを分けて理解することが大切である。",
+   "highlights": "藤原仲麻呂の後ろ盾で即位したが、その乱により廃位・配流された天皇である。",
+   "related": [
+    "藤原仲麻呂",
+    "称徳天皇",
+    "平城宮跡"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "光仁天皇",
+   "reading": "こうにんてんのう",
+   "category": "人物",
+   "location": "奈良市（平城京）",
+   "era": "奈良時代後期",
+   "designation": "",
+   "summary": "光仁天皇（709〜782年）は、施基親王の子で、宝亀元年（770年）に称徳天皇の崩御を受けて即位した。天智天皇の孫にあたる。道鏡を下野へ追放し、藤原百川らとともに政治の立て直しを図った。井上内親王を皇后としたが、のち廃后・幽閉され、山部親王（のち桓武天皇）が皇太子となった。延暦元年（782年）に崩御した。桓武天皇の父として、奈良時代から平安遷都へ向かう転換期の起点に位置する。井上内親王事件の真相には諸説がある。この人物の評価は、同時代の政治・文化の動きの中で位置づけることでより立体的になる。桓武天皇・光仁天皇陵（田原東陵）などの関連項目を併せて参照すると、奈良の歴史における役割の輪郭がつかみやすくなる。",
+   "highlights": "称徳天皇の後に即位して道鏡を追放し、桓武天皇へつながる皇統の転換点となった。",
+   "related": [
+    "桓武天皇",
+    "光仁天皇陵（田原東陵）",
+    "井上内親王墓（宇智陵）"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "山部赤人",
+   "reading": "やまべのあかひと",
+   "category": "人物",
+   "location": "奈良市・吉野町",
+   "era": "奈良時代前期",
+   "designation": "",
+   "summary": "山部赤人（生没年不詳）は、奈良時代前期の歌人で、『万葉集』に長歌・短歌が残る。神亀・天平年間（724〜749年）に聖武天皇の行幸に従い、吉野や難波などで詠んだ歌が知られる。「田子の浦ゆうち出でて見れば真白にぞ富士の高嶺に雪は降りける」は代表作である。柿本人麻呂と並ぶ万葉歌人と評されるが、身分や経歴の詳細は不明な点が多い。吉野讃歌など、大和の景観を詠んだ作品を通じて奈良時代の宮廷文化を伝える。人物像の再構成には、同時代史料だけでなく後世の伝記・伝承の検討も欠かせない。万葉集と奈良・柿本人麻呂と関連づけて読むことで、奈良の歴史の流れの中での位置づけが明確になる。",
+   "highlights": "聖武天皇の行幸に従って吉野などを詠み、柿本人麻呂と並ぶ万葉歌人とされる。",
+   "related": [
+    "万葉集と奈良",
+    "柿本人麻呂",
+    "吉野山"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "笠金村",
+   "reading": "かさのかなむら",
+   "category": "人物",
+   "location": "奈良市・吉野町",
+   "era": "奈良時代前期",
+   "designation": "",
+   "summary": "笠金村（生没年不詳）は、奈良時代前期の歌人で、『万葉集』に神亀年間（724〜729年）ごろの作歌が残る。元正天皇や聖武天皇の行幸に従い、吉野や難波、印南野などで詠んだ長歌が知られる。宮廷歌人として行幸の場で歌を献じたと考えられるが、官位や経歴の詳細は不明である。山部赤人と同時期に活動し、行幸歌の形式を整えた歌人として評価される。吉野の景観描写は、奈良時代の天皇と吉野の関係を考える手がかりとなる。奈良の歴史を人物からたどる際には、関連する万葉集と奈良・山部赤人と合わせて読むことで、時代背景や人間関係の広がりが見えてくる。事績の一部は後世の史料や伝承に依るため、確かな記録と伝承とを分けて理解することが大切である。",
+   "highlights": "行幸に従って吉野などを詠んだ宮廷歌人で、山部赤人と並ぶ存在である。",
+   "related": [
+    "万葉集と奈良",
+    "山部赤人",
+    "吉野山"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "高市黒人",
+   "reading": "たけちのくろひと",
+   "category": "人物",
+   "location": "奈良市・飛鳥",
+   "era": "飛鳥時代末〜奈良時代初期",
+   "designation": "",
+   "summary": "高市黒人（生没年不詳）は、持統・文武天皇の時代（7世紀末〜8世紀初め）に活躍した歌人で、『万葉集』に旅の歌が多く残る。持統天皇の伊勢行幸や吉野行幸に従ったとみられ、大和の地名を詠み込んだ作品がある。「大和には群山あれどとりよろふ天の香具山」は代表作の一つである。経歴の詳細は不明で、官人か舎人かについても定説はない。柿本人麻呂と同時代の歌人として、万葉初期の旅歌・行幸歌の担い手とされる。この人物の評価は、同時代の政治・文化の動きの中で位置づけることでより立体的になる。万葉集と奈良・持統天皇などの関連項目を併せて参照すると、奈良の歴史における役割の輪郭がつかみやすくなる。",
+   "highlights": "持統天皇の行幸に従い、大和三山などを詠んだ万葉初期の歌人である。",
+   "related": [
+    "万葉集と奈良",
+    "持統天皇",
+    "大和三山と万葉集、香具山・畝傍山・耳成山の歌枕"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "犬上御田鍬",
+   "reading": "いぬがみのみたすき",
+   "category": "人物",
+   "location": "明日香村（飛鳥）",
+   "era": "飛鳥時代",
+   "designation": "",
+   "summary": "犬上御田鍬（生没年不詳）は、舒明天皇2年（630年）に最初の遣唐使として唐へ派遣された使節である。翌年に唐の使者高表仁を伴って帰国したと『日本書紀』に記される。遣唐使の開始は、隋の滅亡と唐の成立という東アジア情勢の変化に対応した外交転換であり、飛鳥の朝廷が大陸の制度・文化を取り入れる起点となった。御田鍬の渡航経路や唐での交渉内容の詳細は不明な点が多く、遣唐使の初回をどの派遣とするかにも議論がある。人物像の再構成には、同時代史料だけでなく後世の伝記・伝承の検討も欠かせない。遣唐使と奈良・飛鳥宮跡と関連づけて読むことで、奈良の歴史の流れの中での位置づけが明確になる。",
+   "highlights": "舒明天皇2年（630年）の初回遣唐使とされ、飛鳥朝廷の対唐外交の起点に立つ。",
+   "related": [
+    "遣唐使と奈良",
+    "飛鳥宮跡"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "小野妹子",
+   "reading": "おののいもこ",
+   "category": "人物",
+   "location": "明日香村（飛鳥）・斑鳩町",
+   "era": "飛鳥時代",
+   "designation": "",
+   "summary": "小野妹子（生没年不詳）は、推古天皇15年（607年）に遣隋使として隋へ派遣された使節で、国書の「日出づる処の天子」文句で知られる。翌608年に隋使裴世清を伴って帰国し、再び隋へ渡ったとされる。斑鳩には小野妹子の墓と伝える場所があり、聖徳太子の斑鳩宮との関係が語られるが、墓の比定には確証がない。国書の文面の真偽や、妹子の官位・経歴についても史料の解釈に諸説がある。飛鳥外交を象徴する人物である。奈良の歴史を人物からたどる際には、関連する遣隋使と飛鳥・聖徳太子と斑鳩と合わせて読むことで、時代背景や人間関係の広がりが見えてくる。事績の一部は後世の史料や伝承に依るため、確かな記録と伝承とを分けて理解することが大切である。",
+   "highlights": "推古天皇15年（607年）の遣隋使で、斑鳩には墓と伝える地が残る。",
+   "related": [
+    "遣隋使と飛鳥",
+    "聖徳太子と斑鳩",
+    "推古天皇"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "蘇我倉山田石川麻呂",
+   "reading": "そがのくらやまだのいしかわのまろ",
+   "category": "人物",
+   "location": "桜井市（山田寺）",
+   "era": "飛鳥時代",
+   "designation": "",
+   "summary": "蘇我倉山田石川麻呂（？〜649年）は、蘇我蝦夷の弟・倉麻呂の子で、乙巳の変（645年）後に右大臣となった人物である。山田寺を建立したと伝えられ、その跡が桜井市に残る。大化5年（649年）、謀反の讒言を受けて山田寺で自害し、一族も多くが死んだ。この事件は中大兄皇子らによる蘇我氏分家への打撃と解釈されるが、讒言の背景や朝廷内の対立の実態には諸説がある。山田寺跡出土の仏頭は、のち興福寺に伝わったことで知られる。この人物の評価は、同時代の政治・文化の動きの中で位置づけることでより立体的になる。山田寺跡・山田寺跡仏頭などの関連項目を併せて参照すると、奈良の歴史における役割の輪郭がつかみやすくなる。",
+   "highlights": "乙巳の変後に右大臣となったが、大化5年（649年）に山田寺で自害した。",
+   "related": [
+    "山田寺跡",
+    "山田寺跡仏頭",
+    "乙巳の変と大化の改新、蘇我氏本宗家が倒れた645年"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "旻",
+   "reading": "みん",
+   "category": "人物",
+   "location": "明日香村（飛鳥）",
+   "era": "飛鳥時代",
+   "designation": "",
+   "summary": "旻（？〜653年）は、推古天皇16年（608年）に小野妹子の遣隋使に同行して隋へ渡り、唐の時代まで長く留学した学問僧である。舒明天皇4年（632年）ごろ帰国し、乙巳の変（645年）後の大化の改新では国博士として高向玄理とともに政治顧問を務めたとされる。唐の制度・学問を飛鳥朝廷へ伝えた人物として重要である。帰国年や改新への関与の具体的内容については史料が限られ、諸説がある。法隆寺などとの関係を伝える記録もある。人物像の再構成には、同時代史料だけでなく後世の伝記・伝承の検討も欠かせない。遣隋使と飛鳥・小野妹子と関連づけて読むことで、奈良の歴史の流れの中での位置づけが明確になる。",
+   "highlights": "遣隋留学生として長く大陸に学び、帰国後は国博士として改新政治に関わった。",
+   "related": [
+    "遣隋使と飛鳥",
+    "小野妹子",
+    "乙巳の変と大化の改新、蘇我氏本宗家が倒れた645年"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "南淵請安",
+   "reading": "みなぶちのしょうあん",
+   "category": "人物",
+   "location": "明日香村（飛鳥）",
+   "era": "飛鳥時代",
+   "designation": "",
+   "summary": "南淵請安（生没年不詳）は、推古天皇16年（608年）に遣隋使に同行して隋・唐へ留学した学問僧である。舒明天皇12年（640年）ごろ帰国し、飛鳥の南淵の地で中大兄皇子や中臣鎌足らに儒学を講じたと伝えられる。この学びの場が、乙巳の変（645年）に向けた連携の形成に結びついたと解釈されることが多い。ただし講義の実態や参加者の範囲は後世の記録に依るところが大きく、史実と伝承の区別には注意が必要である。奈良の歴史を人物からたどる際には、関連する遣隋使と飛鳥・中大兄皇子（天智天皇）と合わせて読むことで、時代背景や人間関係の広がりが見えてくる。事績の一部は後世の史料や伝承に依るため、確かな記録と伝承とを分けて理解することが大切である。",
+   "highlights": "中大兄皇子・中臣鎌足らに儒学を講じたと伝わり、乙巳の変前史に位置づけられる。",
+   "related": [
+    "遣隋使と飛鳥",
+    "中大兄皇子（天智天皇）",
+    "藤原鎌足"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "螺鈿紫檀五絃琵琶",
+   "reading": "らでんしたんのごげんびわ",
+   "category": "出土品",
+   "location": "奈良市（正倉院）",
+   "era": "奈良時代",
+   "designation": "国宝（正倉院宝物）",
+   "summary": "螺鈿紫檀五絃琵琶は、正倉院に伝わる奈良時代の楽器で、天平勝宝8歳（756年）に光明皇后が聖武天皇の遺品を東大寺へ献納した宝物の一つである。紫檀の胴に螺鈿と玳瑁で花鳥文などを表し、撥面には駱駝に乗る人物などが描かれる。五絃の琵琶は中国でも唐の時代に盛行したが、現存例は世界的にも極めて少なく、本品はその代表例とされる。制作地については唐製とする説が有力だが、細部の技法をめぐって研究が続いている。保存・公開の機会は限られることが多いため、展覧会や博物館での展示の際には、材質・技法・文様の細部に注目したい。正倉院宝物・国家珍宝帳との比較も、時代背景を理解する手がかりになる。",
+   "highlights": "五絃琵琶の現存例として世界的に貴重で、螺鈿・玳瑁の装飾が精緻である。",
+   "related": [
+    "正倉院宝物",
+    "国家珍宝帳",
+    "光明皇后",
+    "聖武天皇"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "平螺鈿背八角鏡",
+   "reading": "へいらでんはいのはっかくきょう",
+   "category": "出土品",
+   "location": "奈良市（正倉院）",
+   "era": "奈良時代",
+   "designation": "国宝（正倉院宝物）",
+   "summary": "平螺鈿背八角鏡は、正倉院に伝わる八角形の鏡で、天平勝宝8歳（756年）の東大寺献納宝物の一つである。鏡背には螺鈿で花鳥文を表し、琥珀やトルコ石などの象嵌を施す。唐の工芸の影響を強く受けた作とされ、奈良時代の宮廷工芸の水準を示す。制作地や工人については唐製説と日本製説があり、材料分析や様式比較による検討が続いている。毎年の正倉院展でも出陳されることがある代表的宝物である。材質や技法の科学的分析が進むことで、制作地や年代に関する従来の見解が見直される可能性もある。正倉院宝物・国家珍宝帳などの関連資料と併せて検討することが、理解を深める近道である。",
+   "highlights": "螺鈿と宝石象嵌による花鳥文が特徴で、唐風工芸の受容を示す鏡である。",
+   "related": [
+    "正倉院宝物",
+    "国家珍宝帳"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "鳥毛立女屏風",
+   "reading": "とりげりつじょのびょうぶ",
+   "category": "出土品",
+   "location": "奈良市（正倉院）",
+   "era": "奈良時代",
+   "designation": "国宝（正倉院宝物）",
+   "summary": "鳥毛立女屏風は、正倉院に伝わる六曲の屏風で、天平勝宝8歳（756年）の献納宝物の一つである。樹下に立つ女性像を描き、衣装や背景に鳥の羽毛を貼る鳥毛貼の技法が用いられたとされるが、羽毛は多くが失われている。唐の美人画の影響を受けた作とされ、奈良時代の絵画資料として貴重である。描かれた女性の身分や制作地については諸説があり、唐製か日本製かも確定していない。保存状態が脆弱なため公開機会は限られる。この品は、単独の美術品としてだけでなく、伝来の経緯や同時代の工芸・信仰の文脈の中で理解することが重要である。正倉院宝物・国家珍宝帳などの関連項目と合わせて見ることで、奈良時代前後の文化交流の実像に近づくことができる。",
+   "highlights": "鳥毛貼の技法を用いた樹下美人図で、奈良時代絵画の貴重な遺品である。",
+   "related": [
+    "正倉院宝物",
+    "国家珍宝帳"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "漆胡瓶",
+   "reading": "うるしのこへい",
+   "category": "出土品",
+   "location": "奈良市（正倉院）",
+   "era": "奈良時代",
+   "designation": "国宝（正倉院宝物）",
+   "summary": "漆胡瓶は、正倉院に伝わる漆塗りの瓶で、天平勝宝8歳（756年）の東大寺献納宝物の一つである。ペルシア系の水瓶の形を模したとされ、黒漆地に金銀の粉で山水・花鳥などを描く末金鏤の技法が見られる。シルクロードを通じた西方文化の受容を示す品として知られる。形の由来や制作地については、唐を経て伝わったとする見解が有力だが、細部には議論がある。奈良時代の国際性を象徴する宝物の一つである。保存・公開の機会は限られることが多いため、展覧会や博物館での展示の際には、材質・技法・文様の細部に注目したい。正倉院宝物・国家珍宝帳との比較も、時代背景を理解する手がかりになる。",
+   "highlights": "西方由来の形と末金鏤の装飾を併せ持ち、シルクロード文化の受容を示す。",
+   "related": [
+    "正倉院宝物",
+    "国家珍宝帳"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "白瑠璃碗",
+   "reading": "はくるりのわん",
+   "category": "出土品",
+   "location": "奈良市（正倉院）",
+   "era": "奈良時代",
+   "designation": "国宝（正倉院宝物）",
+   "summary": "白瑠璃碗は、正倉院に伝わるガラス製の碗で、天平勝宝8歳（756年）の献納宝物の一つである。乳白色のガラスに円文を連ねた装飾があり、ササン朝ペルシア系のガラス器の系譜に位置づけられることが多い。シルクロードを経て日本へ伝わったと考えられ、奈良時代の宮廷が遠方との交流で得た品々を示す。制作地や伝来経路の詳細には諸説があり、成分分析による研究も行われている。正倉院宝物の国際性を代表する品である。材質や技法の科学的分析が進むことで、制作地や年代に関する従来の見解が見直される可能性もある。正倉院宝物・国家珍宝帳などの関連資料と併せて検討することが、理解を深める近道である。",
+   "highlights": "ペルシア系ガラス器の系譜に連なる碗で、遠方との交流を物語る。",
+   "related": [
+    "正倉院宝物",
+    "国家珍宝帳"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "金銀鈿荘唐大刀",
+   "reading": "きんぎんでんそうのからたち",
+   "category": "出土品",
+   "location": "奈良市（正倉院）",
+   "era": "奈良時代",
+   "designation": "国宝（正倉院宝物）",
+   "summary": "金銀鈿荘唐大刀は、正倉院に伝わる大刀で、天平勝宝8歳（756年）の東大寺献納宝物の一つである。唐様式の拵えに金銀や宝石の象嵌を施した豪華な作で、聖武天皇の愛用品とされる。刀身や金具の制作地については唐製説と日本製説があり、様式・材料の両面から検討が続いている。奈良時代の武器・工芸と唐文化受容を考える資料であり、正倉院展でも注目される宝物である。献納目録である国家珍宝帳にも記載が見える。この品は、単独の美術品としてだけでなく、伝来の経緯や同時代の工芸・信仰の文脈の中で理解することが重要である。正倉院宝物・国家珍宝帳などの関連項目と合わせて見ることで、奈良時代前後の文化交流の実像に近づくことができる。",
+   "highlights": "唐様式の豪華な拵えを持つ大刀で、聖武天皇ゆかりの宝物とされる。",
+   "related": [
+    "正倉院宝物",
+    "国家珍宝帳",
+    "聖武天皇"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "聖武天皇宸翰『雑集』",
+   "reading": "しょうむてんのうしんかんざっしゅう",
+   "category": "出土品",
+   "location": "奈良市（正倉院）",
+   "era": "奈良時代",
+   "designation": "国宝（正倉院宝物）",
+   "summary": "『雑集』は、正倉院に伝わる写本で、聖武天皇の自筆（宸翰）とされる。天平3年（731年）ごろに書写されたと推定され、中国の詩文や仏教関係の文章を集めた内容である。光明皇后が天平勝宝8歳（756年）に東大寺へ献納した宝物の一つで、国家珍宝帳にも見える。聖武天皇の学問的素養や、奈良時代の宮廷における漢籍受容を示す資料である。書写年代や編纂の経緯については、筆跡や紙質の研究により検討が続いている。保存・公開の機会は限られることが多いため、展覧会や博物館での展示の際には、材質・技法・文様の細部に注目したい。正倉院宝物・国家珍宝帳との比較も、時代背景を理解する手がかりになる。",
+   "highlights": "聖武天皇自筆と伝わる写本で、奈良時代宮廷の学問と漢籍受容を示す。",
+   "related": [
+    "正倉院宝物",
+    "国家珍宝帳",
+    "聖武天皇"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "国家珍宝帳",
+   "reading": "こっかちんぽうちょう",
+   "category": "出土品",
+   "location": "奈良市（正倉院）",
+   "era": "奈良時代",
+   "designation": "国宝（正倉院宝物）",
+   "summary": "国家珍宝帳は、天平勝宝8歳（756年）6月21日付で、光明皇后が聖武天皇の遺品を東大寺盧舎那仏へ献納した際の目録である。螺鈿紫檀五絃琵琶や平螺鈿背八角鏡など、献納品の品名・数量・寸法などが記され、正倉院宝物の由来を確かめる基本史料である。のちの献納目録と合わせて、宝物の伝来と管理の歴史をたどることができる。記載と現存品の対応については、品名の解釈をめぐって研究が続いているものもある。材質や技法の科学的分析が進むことで、制作地や年代に関する従来の見解が見直される可能性もある。正倉院宝物・光明皇后などの関連資料と併せて検討することが、理解を深める近道である。",
+   "highlights": "756年の東大寺献納目録で、正倉院宝物の由来を確かめる基本史料である。",
+   "related": [
+    "正倉院宝物",
+    "光明皇后",
+    "螺鈿紫檀五絃琵琶"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "竜首水瓶（法隆寺献納宝物）",
+   "reading": "りゅうしゅすいびょう",
+   "category": "出土品",
+   "location": "斑鳩町（法隆寺）・東京国立博物館",
+   "era": "飛鳥時代〜奈良時代",
+   "designation": "国宝",
+   "summary": "竜首水瓶は、法隆寺に伝わり明治時代に皇室へ献納された法隆寺献納宝物の一つで、現在は東京国立博物館に保管される。注口が竜の首の形をし、胴部に鳳凰などの文様を刻む金属製の水瓶である。飛鳥時代から奈良時代にかけての作とされ、隋・唐の金属工芸の影響が見られる。制作地や年代の細部には諸説がある。法隆寺の宝物が近代に献納され、博物館で保存・公開されるようになった経緯を示す品でもある。この品は、単独の美術品としてだけでなく、伝来の経緯や同時代の工芸・信仰の文脈の中で理解することが重要である。法隆寺献納宝物・法隆寺などの関連項目と合わせて見ることで、奈良時代前後の文化交流の実像に近づくことができる。",
+   "highlights": "竜首の注口を持つ水瓶で、法隆寺献納宝物を代表する金属工芸品である。",
+   "related": [
+    "法隆寺献納宝物",
+    "法隆寺"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "金銅製透彫鞍金具（藤ノ木古墳）",
+   "reading": "こんどうせいすかしぼりくらかなぐ",
+   "category": "出土品",
+   "location": "斑鳩町（藤ノ木古墳）",
+   "era": "古墳時代後期（6世紀後半）",
+   "designation": "国宝",
+   "summary": "金銅製透彫鞍金具は、昭和60年（1985年）の藤ノ木古墳石棺調査で出土した馬具の一部である。鞍の前輪・後輪を飾る金銅製の金具で、龍や鳳凰などを透彫で表す精緻な作である。6世紀後半の古墳時代後期の作とされ、朝鮮半島との交流や、当時の金工技術の水準を示す。被葬者については穴穂部皇子らとする説など諸説があり確定していない。藤ノ木古墳出土品は国宝に指定され、橿原考古学研究所附属博物館などで保管・展示される。保存・公開の機会は限られることが多いため、展覧会や博物館での展示の際には、材質・技法・文様の細部に注目したい。藤ノ木古墳・藤ノ木古墳出土品との比較も、時代背景を理解する手がかりになる。",
+   "highlights": "龍・鳳凰の透彫を施した鞍金具で、6世紀後半の金工技術と半島交流を示す。",
+   "related": [
+    "藤ノ木古墳",
+    "藤ノ木古墳出土品",
+    "藤ノ木古墳金銅製馬具"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "鼉龍文盾形銅鏡（富雄丸山古墳）",
+   "reading": "だりゅうもんたてがたどうきょう",
+   "category": "出土品",
+   "location": "奈良市（富雄丸山古墳）",
+   "era": "古墳時代前期（4世紀後半）",
+   "designation": "",
+   "summary": "鼉龍文盾形銅鏡は、令和4年（2022年）から令和5年（2023年）にかけての富雄丸山古墳の発掘調査で、蛇行剣とともに粘土槨から出土した盾形の銅鏡である。長さ約64センチメートルで、鼉龍と呼ばれる竜の文様を表す。盾形銅鏡としては国内最大級と報じられた。4世紀後半ごろの作と推定されるが、年代や用途、被葬者との関係については調査・研究が続いている。古墳時代の鏡の多様性と、富雄丸山古墳の重要性を示す発見である。材質や技法の科学的分析が進むことで、制作地や年代に関する従来の見解が見直される可能性もある。富雄丸山古墳・蛇行剣などの関連資料と併せて検討することが、理解を深める近道である。",
+   "highlights": "長さ約64センチの盾形銅鏡で、蛇行剣と並ぶ富雄丸山古墳の注目出土品である。",
+   "related": [
+    "富雄丸山古墳",
+    "蛇行剣",
+    "盾形銅鏡",
+    "富雄丸山古墳の蛇行剣と盾形銅鏡"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "金銅製履（藤ノ木古墳）",
+   "reading": "こんどうせいくつ",
+   "category": "出土品",
+   "location": "斑鳩町（藤ノ木古墳）",
+   "era": "古墳時代後期（6世紀後半）",
+   "designation": "国宝",
+   "summary": "金銅製履は、昭和60年（1985年）の藤ノ木古墳石棺調査で出土した、金属製の履物である。金銅製の板を組み合わせ、透彫や魚々子文などで装飾する。6世紀後半の作とされ、朝鮮半島の古墳出土例との比較から、半島との交流や渡来系工人の関与が論じられる。実際に履くためのものか、副葬用の儀礼品かについては諸説がある。冠や鞍金具などとともに藤ノ木古墳出土品として国宝に指定されている。この品は、単独の美術品としてだけでなく、伝来の経緯や同時代の工芸・信仰の文脈の中で理解することが重要である。藤ノ木古墳・藤ノ木古墳出土品などの関連項目と合わせて見ることで、奈良時代前後の文化交流の実像に近づくことができる。",
+   "highlights": "透彫装飾を施した金銅製の履で、半島との交流を示す副葬品である。",
+   "related": [
+    "藤ノ木古墳",
+    "藤ノ木古墳出土品",
+    "金銅製透彫鞍金具（藤ノ木古墳）"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "平城京木簡",
+   "reading": "へいじょうきょうもっかん",
+   "category": "出土品",
+   "location": "奈良市（平城京跡・平城宮跡）",
+   "era": "奈良時代",
+   "designation": "",
+   "summary": "平城京木簡は、平城京跡や平城宮跡の発掘調査で出土した木簡の総称である。昭和36年（1961年）の平城宮跡調査で大量の木簡が見つかって以降、二条大路や長屋王邸跡などから数万点が出土している。荷札、文書、付札など内容は多様で、税の輸送、官庁の事務、貴族の家政、食材や労働の実態を伝える。削屑まで含めると膨大な数に上り、古代史研究の基本資料となっている。個々の木簡の釈読や年代比定は現在も進められている。保存・公開の機会は限られることが多いため、展覧会や博物館での展示の際には、材質・技法・文様の細部に注目したい。木簡・二条大路木簡との比較も、時代背景を理解する手がかりになる。",
+   "highlights": "数万点に及ぶ木簡が、奈良時代の行政・家政・物流の実態を伝える。",
+   "related": [
+    "木簡",
+    "二条大路木簡",
+    "長屋王家木簡",
+    "平城宮跡"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "伎楽面（正倉院宝物）",
+   "reading": "ぎがくめん",
+   "category": "出土品",
+   "location": "奈良市（正倉院）",
+   "era": "奈良時代",
+   "designation": "国宝（正倉院宝物）",
+   "summary": "伎楽面は、正倉院に伝わる仮面の一群で、天平勝宝4年（752年）の東大寺大仏開眼供養などで用いられたとされる。伎楽は大陸から伝わった仮面劇で、治道・師子・迦楼羅など多様な役柄の面が残る。木彫に彩色を施した作が多く、奈良時代の芸能と彫刻を考える資料である。制作年代や使用場面の詳細には諸説があり、開眼供養との直接の関係も検討が続いている。東大寺の法会文化の国際性を示す宝物である。材質や技法の科学的分析が進むことで、制作地や年代に関する従来の見解が見直される可能性もある。正倉院宝物・東大寺大仏開眼供養（752年）などの関連資料と併せて検討することが、理解を深める近道である。",
+   "highlights": "大仏開眼供養の時代に連なる仮面群で、奈良時代の芸能を伝える。",
+   "related": [
+    "正倉院宝物",
+    "東大寺大仏開眼供養（752年）"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "子日目利箒",
+   "reading": "ねのひのめとぎぼうき",
+   "category": "出土品",
+   "location": "奈良市（正倉院）",
+   "era": "奈良時代",
+   "designation": "国宝（正倉院宝物）",
+   "summary": "子日目利箒は、正倉院に伝わる小さな箒で、天平勝宝8歳（756年）の献納宝物の一つとされる。正月の子の日に野外で若菜を摘み、目をこすって邪気を払う子日行事に用いられたと解釈される。聖武天皇ゆかりの品とされ、奈良時代の宮廷行事や年中行事を知る資料である。用途の解釈には諸説があり、実際の使用方法は確定していない。日常の道具が宝物として伝わった点でも、正倉院宝物の多様性を示す。この品は、単独の美術品としてだけでなく、伝来の経緯や同時代の工芸・信仰の文脈の中で理解することが重要である。正倉院宝物・国家珍宝帳などの関連項目と合わせて見ることで、奈良時代前後の文化交流の実像に近づくことができる。",
+   "highlights": "子日の行事に用いられたとされる小さな箒で、宮廷の年中行事を伝える。",
+   "related": [
+    "正倉院宝物",
+    "国家珍宝帳",
+    "奈良の祭りと年中行事"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "東大寺大仏殿鎮壇具",
+   "reading": "とうだいじだいぶつでんちんだんぐ",
+   "category": "出土品",
+   "location": "奈良市（東大寺）",
+   "era": "奈良時代",
+   "designation": "国宝",
+   "summary": "東大寺大仏殿鎮壇具は、大仏殿の基壇下などから出土した、建物の鎮壇のために埋納された品々である。金銅製の小刀や鏡、銭貨、玉類など多様な品が含まれ、天平勝宝4年（752年）の大仏開眼供養前後の埋納と推定される。昭和の調査で確認され、国宝に指定されている。鎮壇の具体的な儀礼内容や埋納の時期・主体については諸説がある。東大寺創建期の信仰と建築儀礼を示す貴重な資料である。保存・公開の機会は限られることが多いため、展覧会や博物館での展示の際には、材質・技法・文様の細部に注目したい。東大寺・東大寺大仏との比較も、時代背景を理解する手がかりになる。",
+   "highlights": "大仏殿基壇下に埋納された鎮壇具で、創建期の建築儀礼を示す。",
+   "related": [
+    "東大寺",
+    "東大寺大仏",
+    "東大寺大仏開眼供養（752年）"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "飛鳥寺塔心礎納置品",
+   "reading": "あすかでらとうしんそなうちひん",
+   "category": "出土品",
+   "location": "明日香村（飛鳥寺跡）",
+   "era": "飛鳥時代",
+   "designation": "重要文化財",
+   "summary": "飛鳥寺塔心礎納置品は、飛鳥寺（法興寺）の塔心礎の下から出土した舎利容器や金銅製小塔、玉類、銭貨などである。推古天皇4年（596年）に完成したとされる飛鳥寺は、日本初の本格的寺院の一つであり、塔心礎への納置は舎利信仰に基づく儀礼と考えられる。昭和の発掘調査で確認された。納置品の年代や、寺の創建年代との関係については研究が続いている。飛鳥仏教の受容と寺院造営の実態を示す資料である。材質や技法の科学的分析が進むことで、制作地や年代に関する従来の見解が見直される可能性もある。飛鳥寺・飛鳥寺跡などの関連資料と併せて検討することが、理解を深める近道である。",
+   "highlights": "塔心礎下の舎利容器などが、飛鳥寺創建期の舎利信仰を示す。",
+   "related": [
+    "飛鳥寺",
+    "飛鳥寺跡",
+    "塔心礎"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "平城宮跡出土漆紙文書",
+   "reading": "へいじょうきゅうせきしゅつどしっしもんじょ",
+   "category": "出土品",
+   "location": "奈良市（平城宮跡）",
+   "era": "奈良時代",
+   "designation": "",
+   "summary": "平城宮跡出土漆紙文書は、平城宮跡の発掘調査で出土した、漆の付着により文字が残った紙文書である。奈良時代の官庁で廃棄された文書が、漆器製作などの過程で再利用され、土中で漆に守られて残ったと考えられる。戸籍や計帳、官庁の事務文書など、木簡とは異なる紙文書の実態を伝える。釈読には赤外線撮影などの技術が用いられ、研究が進められている。古代の文書行政と紙の再利用を知る貴重な資料である。この品は、単独の美術品としてだけでなく、伝来の経緯や同時代の工芸・信仰の文脈の中で理解することが重要である。平城宮跡・平城京木簡などの関連項目と合わせて見ることで、奈良時代前後の文化交流の実像に近づくことができる。",
+   "highlights": "漆に守られて残った紙文書が、奈良時代の文書行政の実態を伝える。",
+   "related": [
+    "平城宮跡",
+    "平城京木簡",
+    "戸籍（古代）",
+    "計帳"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "高松塚古墳出土金銅製透彫金具",
+   "reading": "たかまつづかこふんしゅつどこんどうせいすかしぼりかなぐ",
+   "category": "出土品",
+   "location": "明日香村（高松塚古墳）",
+   "era": "飛鳥時代（7世紀末〜8世紀初め）",
+   "designation": "国宝",
+   "summary": "高松塚古墳出土金銅製透彫金具は、昭和47年（1972年）の高松塚古墳発掘調査で石槨内から出土した、棺などに用いられたとみられる金銅製の金具である。透彫の文様を施し、海獣葡萄鏡やガラス玉などとともに副葬されていた。被葬者については皇族・貴族の有力者とする説など諸説があり確定していない。壁画とともに、飛鳥時代末期の葬送儀礼と工芸水準を示す。出土品は国宝に指定されている。保存・公開の機会は限られることが多いため、展覧会や博物館での展示の際には、材質・技法・文様の細部に注目したい。高松塚古墳・高松塚古墳壁画との比較も、時代背景を理解する手がかりになる。",
+   "highlights": "石槨内から出土した透彫金具で、壁画と並ぶ高松塚古墳の副葬品である。",
+   "related": [
+    "高松塚古墳",
+    "高松塚古墳壁画",
+    "高松塚古墳海獣葡萄鏡"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "薬師寺東塔檫銘",
+   "reading": "やくしじとうとうさつめい",
+   "category": "出土品",
+   "location": "奈良市（薬師寺）",
+   "era": "奈良時代",
+   "designation": "国宝",
+   "summary": "薬師寺東塔檫銘は、薬師寺東塔の檫（水煙の下の部材）に刻まれた銘文である。養老2年（718年）に天武天皇の発願を受けて薬師寺が平城京へ移され、東塔が建立された経緯などが記される。東塔は奈良時代の木造建築として国宝に指定され、檫銘はその建立年代を考える基本資料である。銘文の解釈や、藤原京の本薬師寺との関係については研究が続いている。平成から令和にかけての大修理でも注目された。材質や技法の科学的分析が進むことで、制作地や年代に関する従来の見解が見直される可能性もある。薬師寺・薬師寺東塔水煙などの関連資料と併せて検討することが、理解を深める近道である。",
+   "highlights": "東塔建立の経緯を記す銘文で、薬師寺の歴史を考える基本資料である。",
+   "related": [
+    "薬師寺",
+    "薬師寺東塔水煙",
+    "本薬師寺跡"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "倶舎宗",
+   "reading": "くしゃしゅう",
+   "category": "用語",
+   "location": "奈良市（東大寺・興福寺など）",
+   "era": "奈良時代",
+   "designation": "",
+   "summary": "倶舎宗は、南都六宗の一つで、世親の『倶舎論』に基づく教学を学ぶ宗派である。飛鳥時代に道昭らが唐から法相教学とともに伝え、奈良時代には東大寺・興福寺などで学ばれた。独立した寺院組織を持つというより、僧侶が修学する学派としての性格が強いとされる。法相宗と兼学されることが多く、両者の関係については研究上の議論がある。南都仏教が大陸の教学を体系的に受容したことを示す宗派である。この概念を理解することは、奈良の歴史の制度・文化の仕組みを読み解く基礎となる。南都六宗・法相宗などの関連項目と合わせて学ぶことで、時代ごとの変化や地域的な特徴が見えてくる。",
+   "highlights": "『倶舎論』を学ぶ南都六宗の一つで、法相宗と兼学されることが多かった。",
+   "related": [
+    "南都六宗",
+    "法相宗",
+    "東大寺"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "法相宗",
+   "reading": "ほっそうしゅう",
+   "category": "用語",
+   "location": "奈良市（興福寺・薬師寺）",
+   "era": "奈良時代〜現代",
+   "designation": "",
+   "summary": "法相宗は、南都六宗の一つで、玄奘が唐へ伝えた唯識教学に基づく宗派である。道昭が白雉4年（653年）に唐から帰国して伝え、元興寺・興福寺・薬師寺などで学ばれた。奈良時代には玄昉らが重用され、興福寺は藤原氏の氏寺として法相教学の中心となった。平安時代以降も南都に残り、現在は興福寺・薬師寺を中心に法相宗として存続する。唯識の教理は難解とされ、僧侶の修学制度と結びついて伝承された。用語の意味や制度の実態は時代により変化するため、成立期と後世の用法とを分けて考える必要がある。南都六宗・興福寺との関係を押さえることで、奈良の歴史における位置づけが明確になる。",
+   "highlights": "唯識教学に基づく南都六宗の一つで、興福寺・薬師寺に今も伝わる。",
+   "related": [
+    "南都六宗",
+    "興福寺",
+    "薬師寺",
+    "玄昉"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "華厳宗",
+   "reading": "けごんしゅう",
+   "category": "用語",
+   "location": "奈良市（東大寺）",
+   "era": "奈良時代〜現代",
+   "designation": "",
+   "summary": "華厳宗は、南都六宗の一つで、『華厳経』に基づく教学を学ぶ宗派である。奈良時代に審祥らが伝え、良弁のもとで東大寺の教学の中心となった。天平勝宝4年（752年）の大仏開眼供養は、華厳の盧舎那仏信仰と結びつく。東大寺は現在も華厳宗の大本山である。華厳教学が国家仏教の理念と結びついた過程については、聖武天皇の発願との関係をめぐって研究が続いている。南都仏教を代表する宗派の一つである。教科書的な定義だけでなく、奈良の具体的な遺跡・史料に即して理解することが大切である。南都六宗・東大寺などの事例と結びつけることで、抽象的な概念が実感を持って理解できる。",
+   "highlights": "『華厳経』に基づき、東大寺大仏の盧舎那仏信仰と結びついた宗派である。",
+   "related": [
+    "南都六宗",
+    "東大寺",
+    "良弁",
+    "東大寺大仏"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "律宗",
+   "reading": "りっしゅう",
+   "category": "用語",
+   "location": "奈良市（唐招提寺・西大寺）",
+   "era": "奈良時代〜現代",
+   "designation": "",
+   "summary": "律宗は、南都六宗の一つで、仏教の戒律を学び実践する宗派である。天平勝宝6年（754年）に鑑真が来日し、東大寺に戒壇を築いて授戒を行ったことが画期となった。鑑真はのち唐招提寺を開き、律学の中心となった。平安時代以降は南都の律学が衰退したが、鎌倉時代に叡尊・忍性らが西大寺を中心に律宗を再興した。現在も唐招提寺・西大寺などに伝わる。戒律の伝来は、僧侶の資格制度の整備と深く関わった。この概念を理解することは、奈良の歴史の制度・文化の仕組みを読み解く基礎となる。南都六宗・鑑真などの関連項目と合わせて学ぶことで、時代ごとの変化や地域的な特徴が見えてくる。",
+   "highlights": "鑑真の来日を画期とし、唐招提寺・西大寺に伝わる戒律の宗派である。",
+   "related": [
+    "南都六宗",
+    "鑑真",
+    "唐招提寺",
+    "叡尊",
+    "忍性"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "三論宗",
+   "reading": "さんろんしゅう",
+   "category": "用語",
+   "location": "奈良市（東大寺・元興寺）",
+   "era": "奈良時代",
+   "designation": "",
+   "summary": "三論宗は、南都六宗の一つで、中観派の『中論』『百論』『十二門論』の三論に基づく教学を学ぶ宗派である。飛鳥時代に慧灌らが高句麗から伝え、元興寺や東大寺などで学ばれた。空の思想を中心とする教理は、のちの日本仏教にも影響を与えた。独立した組織としての存続は平安時代以降弱まったが、学派としては南都に伝わった。三論宗の伝来経路や、成実宗との兼学関係については諸説がある。用語の意味や制度の実態は時代により変化するため、成立期と後世の用法とを分けて考える必要がある。南都六宗・成実宗との関係を押さえることで、奈良の歴史における位置づけが明確になる。",
+   "highlights": "中観派の三論に基づく南都六宗の一つで、元興寺・東大寺で学ばれた。",
+   "related": [
+    "南都六宗",
+    "成実宗",
+    "元興寺"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "成実宗",
+   "reading": "じょうじつしゅう",
+   "category": "用語",
+   "location": "奈良市（東大寺・元興寺）",
+   "era": "奈良時代",
+   "designation": "",
+   "summary": "成実宗は、南都六宗の一つで、『成実論』に基づく教学を学ぶ宗派である。三論宗と兼学されることが多く、元興寺・東大寺などで学ばれた。飛鳥時代に伝えられたとされるが、伝来の詳細には不明な点が多い。独立した寺院組織を持たず、学派としての性格が強かったため、平安時代以降は衰退した。南都六宗の中で最も実態が分かりにくい宗派の一つとされ、研究が続いている。教科書的な定義だけでなく、奈良の具体的な遺跡・史料に即して理解することが大切である。南都六宗・三論宗などの事例と結びつけることで、抽象的な概念が実感を持って理解できる。",
+   "highlights": "『成実論』を学ぶ南都六宗の一つで、三論宗と兼学されることが多かった。",
+   "related": [
+    "南都六宗",
+    "三論宗",
+    "元興寺"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "延暦寺と南都",
+   "reading": "えんりゃくじとなんと",
+   "category": "用語",
+   "location": "奈良市・大津市（比叡山）",
+   "era": "平安時代",
+   "designation": "",
+   "summary": "延暦寺と南都の関係は、平安時代初期の仏教界の主導権をめぐる対立として知られる。最澄が比叡山に大乗戒壇の設立を求めたのに対し、東大寺・興福寺など南都の僧綱は反対し、弘仁年間（810〜824年）に論争が続いた。最澄の死後の弘仁14年（823年）に戒壇設立が許可され、天台宗は独立した授戒制度を持った。その後も南都と比叡山は強訴などで競合したが、学問的交流も続いた。対立の実態は、単なる宗派争いではなく国家の僧侶統制制度の問題でもあった。この概念を理解することは、奈良の歴史の制度・文化の仕組みを読み解く基礎となる。最澄と南都・南都六宗などの関連項目と合わせて学ぶことで、時代ごとの変化や地域的な特徴が見えてくる。",
+   "highlights": "大乗戒壇をめぐる論争が、奈良仏教から平安仏教への転換を象徴する。",
+   "related": [
+    "最澄と南都",
+    "南都六宗",
+    "強訴",
+    "戒壇"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "遣唐使と奈良",
+   "reading": "けんとうしとなら",
+   "category": "用語",
+   "location": "明日香村（飛鳥）・奈良市（平城京）",
+   "era": "飛鳥時代〜平安時代初期",
+   "designation": "",
+   "summary": "遣唐使は、舒明天皇2年（630年）の犬上御田鍬の派遣から、寛平6年（894年）の菅原道真の建議による停止まで、約20回派遣された唐への使節である。飛鳥・奈良時代には、留学生・学問僧が唐の制度・仏教・文化を持ち帰り、平城京の政治・文化に大きな影響を与えた。吉備真備・阿倍仲麻呂・鑑真の来日など、奈良と唐の交流を象徴する事例が多い。派遣回数の数え方や、遭難・中止の扱いについては諸説がある。用語の意味や制度の実態は時代により変化するため、成立期と後世の用法とを分けて考える必要がある。犬上御田鍬・吉備真備との関係を押さえることで、奈良の歴史における位置づけが明確になる。",
+   "highlights": "約20回派遣され、唐の制度・仏教・文化を飛鳥・奈良へ伝えた使節である。",
+   "related": [
+    "犬上御田鍬",
+    "吉備真備",
+    "阿倍仲麻呂と遣唐使",
+    "鑑真"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "遣隋使と飛鳥",
+   "reading": "けんずいしとあすか",
+   "category": "用語",
+   "location": "明日香村（飛鳥）",
+   "era": "飛鳥時代",
+   "designation": "",
+   "summary": "遣隋使は、推古天皇8年（600年）から同26年（618年）にかけて、隋へ派遣された使節である。小野妹子の派遣（607年）がよく知られ、学問僧の旻・南淵請安らが留学した。隋の制度や仏教・学問が飛鳥朝廷へ伝えられ、冠位十二階や十七条憲法など、国家形成の動きと結びついた。派遣回数や国書の文面については『隋書』と『日本書紀』の記述に差異があり、解釈に諸説がある。飛鳥外交の起点を示す制度である。教科書的な定義だけでなく、奈良の具体的な遺跡・史料に即して理解することが大切である。小野妹子・旻などの事例と結びつけることで、抽象的な概念が実感を持って理解できる。",
+   "highlights": "小野妹子らの派遣により、隋の制度・学問が飛鳥朝廷へ伝えられた。",
+   "related": [
+    "小野妹子",
+    "旻",
+    "南淵請安",
+    "冠位十二階"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "飛鳥浄御原令",
+   "reading": "あすかきよみはらりょう",
+   "category": "用語",
+   "location": "明日香村（飛鳥）",
+   "era": "飛鳥時代後期",
+   "designation": "",
+   "summary": "飛鳥浄御原令は、天武天皇の時代に編纂が進められ、持統天皇3年（689年）に施行されたとされる律令である。大宝律令（701年）の前身に位置づけられ、官制や身分制度の整備が進んだと考えられる。条文そのものは現存せず、『日本書紀』などの記述から復元が試みられている。施行の範囲や大宝律令との関係については諸説があり、律（刑法）の有無も確定していない。飛鳥から奈良への律令国家形成の過程を示す法典である。この概念を理解することは、奈良の歴史の制度・文化の仕組みを読み解く基礎となる。大宝律令・持統天皇などの関連項目と合わせて学ぶことで、時代ごとの変化や地域的な特徴が見えてくる。",
+   "highlights": "持統天皇3年（689年）施行とされ、大宝律令の前身に位置づけられる。",
+   "related": [
+    "大宝律令",
+    "持統天皇",
+    "浄御原宮跡"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "冠位十二階",
+   "reading": "かんいじゅうにかい",
+   "category": "用語",
+   "location": "明日香村（飛鳥）",
+   "era": "飛鳥時代",
+   "designation": "",
+   "summary": "冠位十二階は、推古天皇11年（603年）に聖徳太子と蘇我馬子が定めたとされる冠位制度である。徳・仁・礼・信・義・智の六徳を大小に分け、十二階の冠位を個人の能力・功績に応じて授けた。氏族の世襲的な地位とは別に、朝廷への奉仕を評価する仕組みの始まりと解釈される。ただし制定主体や運用の実態については、史料の解釈をめぐって諸説がある。のちの律令制の位階制度へつながる制度である。用語の意味や制度の実態は時代により変化するため、成立期と後世の用法とを分けて考える必要がある。聖徳太子・蘇我馬子・入鹿との関係を押さえることで、奈良の歴史における位置づけが明確になる。",
+   "highlights": "推古天皇11年（603年）に定められた、能力・功績による冠位制度である。",
+   "related": [
+    "聖徳太子",
+    "蘇我馬子・入鹿",
+    "遣隋使と飛鳥"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "氏姓制度",
+   "reading": "しせいせいど",
+   "category": "用語",
+   "location": "奈良県内（大和）",
+   "era": "古墳時代〜飛鳥時代",
+   "designation": "",
+   "summary": "氏姓制度は、古墳時代から飛鳥時代にかけて、大和政権が豪族を氏（うじ）と姓（かばね）によって編成した制度である。臣・連・君・直などの姓は、朝廷における地位や職掌を示したとされる。天武天皇13年（684年）の八色の姓により再編され、律令制の位階・官制へ移行していった。制度の成立時期や、姓の意味については諸説があり、地域ごとの差異も指摘される。大和の豪族支配の仕組みを理解する基本概念である。教科書的な定義だけでなく、奈良の具体的な遺跡・史料に即して理解することが大切である。国造・部民制などの事例と結びつけることで、抽象的な概念が実感を持って理解できる。",
+   "highlights": "氏と姓により豪族を編成した制度で、八色の姓を経て律令制へ移行した。",
+   "related": [
+    "国造",
+    "部民制",
+    "屯倉"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "部民制",
+   "reading": "べみんせい",
+   "category": "用語",
+   "location": "奈良県内（大和）",
+   "era": "古墳時代〜飛鳥時代",
+   "designation": "",
+   "summary": "部民制は、古墳時代から飛鳥時代にかけて、特定の職掌や生産に従事する集団（部）を豪族や朝廷が支配した制度である。渡来系の技術者集団や、各地の生産・軍事に関わる部が知られる。大化の改新（645年）以降、部民は公民として再編されていったとされる。部の成立時期や支配の実態については、地域や部ごとに差異があり諸説がある。大和政権の支配構造と、律令制への移行を考える概念である。この概念を理解することは、奈良の歴史の制度・文化の仕組みを読み解く基礎となる。氏姓制度・屯倉などの関連項目と合わせて学ぶことで、時代ごとの変化や地域的な特徴が見えてくる。",
+   "highlights": "職掌・生産集団である部を支配した制度で、改新後に公民へ再編された。",
+   "related": [
+    "氏姓制度",
+    "屯倉",
+    "国造"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "屯倉",
+   "reading": "みやけ",
+   "category": "用語",
+   "location": "奈良県内（大和）",
+   "era": "古墳時代〜飛鳥時代",
+   "designation": "",
+   "summary": "屯倉は、古墳時代から飛鳥時代にかけて、大和政権が各地に置いた直轄地・経営拠点である。農業生産や物資の集積、軍事・交通の拠点としての役割を持ったとされる。大和国内にも複数の屯倉が置かれたと考えられるが、具体的な所在地の比定には諸説がある。大化の改新（645年）以降、屯倉は廃止され、律令制の国・郡制度へ移行していった。政権の地方支配の前段階を示す制度である。用語の意味や制度の実態は時代により変化するため、成立期と後世の用法とを分けて考える必要がある。氏姓制度・国造との関係を押さえることで、奈良の歴史における位置づけが明確になる。",
+   "highlights": "大和政権の直轄地・経営拠点で、改新後に国・郡制度へ移行した。",
+   "related": [
+    "氏姓制度",
+    "国造",
+    "部民制"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "国造",
+   "reading": "くにのみやつこ",
+   "category": "用語",
+   "location": "奈良県内（大和）",
+   "era": "古墳時代〜飛鳥時代",
+   "designation": "",
+   "summary": "国造は、古墳時代から飛鳥時代にかけて、大和政権が各地の豪族を任命した地方支配の役職である。大和国内では葛城・平群・巨勢などの豪族が知られ、政権の中枢を構成した。国造は祭祀・軍事・行政を担ったとされるが、制度の成立時期や権限の範囲については諸説がある。大化の改新（645年）以降、国造制は廃止され、国司・郡司による律令制の地方支配へ移行した。大和政権の支配構造を理解する基本概念である。教科書的な定義だけでなく、奈良の具体的な遺跡・史料に即して理解することが大切である。氏姓制度・屯倉などの事例と結びつけることで、抽象的な概念が実感を持って理解できる。",
+   "highlights": "各地の豪族を任命した地方支配の役職で、改新後に国司制度へ移行した。",
+   "related": [
+    "氏姓制度",
+    "屯倉",
+    "国司"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "御県",
+   "reading": "みあがた",
+   "category": "用語",
+   "location": "奈良県内（大和）",
+   "era": "古墳時代〜飛鳥時代",
+   "designation": "",
+   "summary": "御県は、大和国内に置かれた天皇直轄の領地・組織で、十市・志貴・山辺・高市・葛木・曾布の六御県が知られる。県主（あがたぬし）が管理し、祭祀や物資の供給に関わったとされる。御県の成立時期や機能については諸説があり、律令制の郡との関係も議論されている。神社の名に「御県」を冠するものが残り、大和の古代地名・祭祀を考える手がかりとなる。大和政権の直轄支配を示す制度である。この概念を理解することは、奈良の歴史の制度・文化の仕組みを読み解く基礎となる。氏姓制度・国造などの関連項目と合わせて学ぶことで、時代ごとの変化や地域的な特徴が見えてくる。",
+   "highlights": "大和の六御県として知られ、県主が管理した天皇直轄の領地である。",
+   "related": [
+    "氏姓制度",
+    "国造",
+    "神奈備"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "神祇官",
+   "reading": "じんぎかん",
+   "category": "用語",
+   "location": "奈良市（平城宮）",
+   "era": "飛鳥時代末〜平安時代",
+   "designation": "",
+   "summary": "神祇官は、律令制において神祇祭祀を司った官庁で、太政官と並ぶ二官の一つである。平城宮にも置かれ、天皇の祭祀や全国の神社の管理、祈年祭・新嘗祭などの執行を担った。成立時期については天武天皇の時代とする説などが知られる。平安時代以降は次第に衰退したが、明治時代に復活した時期もある。奈良時代の国家祭祀と神社制度を理解する基本概念であり、平城宮跡の官衙配置とも関わる。用語の意味や制度の実態は時代により変化するため、成立期と後世の用法とを分けて考える必要がある。二官八省・平城宮跡との関係を押さえることで、奈良の歴史における位置づけが明確になる。",
+   "highlights": "太政官と並ぶ二官の一つで、国家祭祀と神社管理を司った官庁である。",
+   "related": [
+    "二官八省",
+    "平城宮跡",
+    "祝詞"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "院政と南都",
+   "reading": "いんせいとなんと",
+   "category": "用語",
+   "location": "奈良市（東大寺・興福寺）",
+   "era": "平安時代後期",
+   "designation": "",
+   "summary": "院政は、白河上皇が応徳3年（1086年）に譲位して院政を開始して以降、上皇・法皇が政治の実権を握った体制である。南都の東大寺・興福寺は、院政期に寺領の拡大や僧兵の強訴を通じて政治に影響を与えた。興福寺は藤原氏の氏寺として、東大寺は国家仏教の中心として、院や朝廷と交渉を重ねた。強訴の実態や寺院勢力の政治的影響については、史料の解釈に諸説がある。平安後期の奈良を理解する枠組みである。教科書的な定義だけでなく、奈良の具体的な遺跡・史料に即して理解することが大切である。強訴・中世の奈良と僧兵などの事例と結びつけることで、抽象的な概念が実感を持って理解できる。",
+   "highlights": "院政期の南都寺院は、寺領拡大と強訴により政治に影響を与えた。",
+   "related": [
+    "強訴",
+    "中世の奈良と僧兵",
+    "興福寺",
+    "東大寺"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "廃仏毀釈と奈良",
+   "reading": "はいぶつきしゃくとなら",
+   "category": "用語",
+   "location": "奈良県内",
+   "era": "明治時代初期",
+   "designation": "",
+   "summary": "廃仏毀釈は、明治元年（1868年）の神仏分離令を契機に、全国で仏教寺院や仏像が破壊・廃棄された動きである。奈良でも興福寺の五重塔が売却されそうになったり、多くの寺院が廃寺・縮小したりした。一方で、奈良の文化財保護の動きもこの時期に始まり、明治時代後期の古社寺保存法（1897年）へつながった。被害の程度は地域・寺院ごとに差異があり、奈良全体への影響については研究が続いている。近代奈良の文化財観の転換点である。この概念を理解することは、奈良の歴史の制度・文化の仕組みを読み解く基礎となる。神仏分離と奈良・近代の文化財保護と棚田嘉十郎などの関連項目と合わせて学ぶことで、時代ごとの変化や地域的な特徴が見えてくる。",
+   "highlights": "神仏分離令を契機に寺院・仏像が被害を受けた一方、文化財保護の動きも始まった。",
+   "related": [
+    "神仏分離と奈良",
+    "近代の文化財保護と棚田嘉十郎",
+    "興福寺"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "神仏分離と奈良",
+   "reading": "しんぶつぶんりとなら",
+   "category": "用語",
+   "location": "奈良県内",
+   "era": "明治時代初期",
+   "designation": "",
+   "summary": "神仏分離は、明治元年（1868年）の神仏分離令により、神社と寺院、神と仏を分離しようとした政策である。奈良では春日大社と興福寺の関係、神宮寺の廃止、僧侶の還俗など、長く続いた神仏習合の体制が大きく変わった。分離の実施過程や地域ごとの対応には差異があり、廃仏毀釈と結びついた事例も多い。現在の奈良の神社・寺院の姿は、この分離を経て形成された面が大きい。近代の宗教制度の転換を示す概念である。用語の意味や制度の実態は時代により変化するため、成立期と後世の用法とを分けて考える必要がある。神仏習合・廃仏毀釈と奈良との関係を押さえることで、奈良の歴史における位置づけが明確になる。",
+   "highlights": "1868年の神仏分離令により、春日大社と興福寺など神仏習合の体制が変わった。",
+   "related": [
+    "神仏習合",
+    "廃仏毀釈と奈良",
+    "春日大社",
+    "興福寺"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "大和まな",
+   "reading": "やまとまな",
+   "category": "食・名物",
+   "location": "奈良県内",
+   "era": "近世〜現代",
+   "designation": "奈良県伝統野菜",
+   "summary": "大和まなは、奈良県で古くから栽培されてきた葉物野菜で、大和野菜の一つである。冬に収穫され、霜に当たることで甘みが増すとされ、煮物や漬物、炒め物などに用いられる。春日大社の神饌にも用いられたと伝えられるが、その歴史の詳細には諸説がある。奈良県により伝統野菜として位置づけられ、生産者や行政による継承の取り組みが進められている。奈良の冬の食文化を代表する野菜である。郷土食の起源には伝承を含むものが多いため、確かな記録と語り継がれてきた由来とを分けて楽しむことが大切である。大和野菜・神饌などの関連項目も、奈良の食文化を広く知る手がかりとなる。",
+   "highlights": "冬に甘みが増す葉物野菜で、奈良の伝統野菜として継承が進められている。",
+   "related": [
+    "大和野菜",
+    "神饌",
+    "春日大社"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "大和芋",
+   "reading": "やまといも",
+   "category": "食・名物",
+   "location": "御所市",
+   "era": "近世〜現代",
+   "designation": "奈良県伝統野菜",
+   "summary": "大和芋は、奈良県御所市周辺で栽培されてきた山芋の一種で、大和野菜の一つである。粘りが強く、とろろや揚げ物などに用いられる。御所の地名にちなむ「御所芋」とも呼ばれることがある。栽培の歴史は江戸時代にさかのぼると伝えられるが、起源の詳細には諸説がある。生産量は限られ、地域の特産品として継承の取り組みが行われている。葛城山麓の食文化を示す食材である。奈良の食文化は、寺院・神社の行事や山間部の暮らし、街道の往来などと結びついて育まれてきた。大和野菜・大和三山と万葉集、香具山・畝傍山・耳成山の歌枕などの関連項目と合わせて見ることで、地域ごとの食材や調理法の多様性が見えてくる。",
+   "highlights": "粘りの強い山芋で、御所市周辺の特産品として知られる。",
+   "related": [
+    "大和野菜",
+    "大和三山と万葉集、香具山・畝傍山・耳成山の歌枕"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "大和橘",
+   "reading": "やまとたちばな",
+   "category": "食・名物",
+   "location": "奈良市・桜井市",
+   "era": "古代〜現代",
+   "designation": "",
+   "summary": "大和橘は、日本在来の柑橘である橘のうち、奈良県内で保存・栽培されてきた系統である。『古事記』や『日本書紀』には、垂仁天皇の命で田道間守が常世の国から橘を持ち帰った伝承が記される。果実は小さく酸味が強く、生食よりも加工や観賞、神饌などに用いられてきた。近年は大和橘の保存・活用の取り組みが進められている。伝承と実際の栽培史の関係については諸説があり、古代の柑橘文化を考える素材である。生産量や作り手が限られるものも多く、継承のための取り組みが地域で進められている。神饌・古事記・日本書紀と大和と関連づけて味わうことで、奈良の風土と食の結びつきがより深く理解できる。",
+   "highlights": "田道間守の伝承に連なる在来柑橘で、保存・活用の取り組みが進む。",
+   "related": [
+    "神饌",
+    "古事記・日本書紀と大和"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "鹿せんべい",
+   "reading": "しかせんべい",
+   "category": "食・名物",
+   "location": "奈良市（奈良公園）",
+   "era": "近世〜現代",
+   "designation": "",
+   "summary": "鹿せんべいは、奈良公園の鹿に与えるための餌として販売される、米ぬかや小麦粉などを原料としたせんべいである。春日大社の神鹿として保護されてきた奈良の鹿は、国の天然記念物に指定されている。鹿せんべいの販売は、観光客と鹿の関わりの象徴となっているが、与え方や鹿の健康・安全への配慮が求められている。原料や製法は販売者により異なる。奈良観光の名物として広く知られるが、人間の食べ物ではない点に注意が必要である。郷土食の起源には伝承を含むものが多いため、確かな記録と語り継がれてきた由来とを分けて楽しむことが大切である。春日大社・春日若宮おん祭などの関連項目も、奈良の食文化を広く知る手がかりとなる。",
+   "highlights": "奈良公園の鹿への餌として販売され、奈良観光の象徴となっている。",
+   "related": [
+    "春日大社",
+    "春日若宮おん祭"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "天理ラーメン",
+   "reading": "てんりらーめん",
+   "category": "食・名物",
+   "location": "天理市",
+   "era": "昭和時代〜現代",
+   "designation": "",
+   "summary": "天理ラーメンは、奈良県天理市を中心に広まったご当地ラーメンで、白菜などの野菜をたっぷり使い、にんにくや唐辛子の効いた醤油味のスープが特徴とされる。昭和時代に屋台から始まった店が起源と伝えられ、複数の店がそれぞれの味を提供している。発祥の店や成立時期については諸説がある。天理教の参拝者や地域住民に親しまれ、奈良県を代表するご当地麺料理の一つとして知られる。奈良の食文化は、寺院・神社の行事や山間部の暮らし、街道の往来などと結びついて育まれてきた。天理市などの関連項目と合わせて見ることで、地域ごとの食材や調理法の多様性が見えてくる。",
+   "highlights": "白菜たっぷりのピリ辛醤油味で、天理市発祥のご当地ラーメンである。",
+   "related": [
+    "布留遺跡"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "めはり寿司",
+   "reading": "めはりずし",
+   "category": "食・名物",
+   "location": "十津川村・吉野地方",
+   "era": "近世〜現代",
+   "designation": "",
+   "summary": "めはり寿司は、高菜の漬物の葉で酢飯のおにぎりを包んだ郷土料理で、熊野地方から奈良県十津川郷士・吉野地方にかけて伝わる。山仕事や農作業の弁当として、大きく口を開けて食べる様子から「目張り」の名がついたと伝えられる。具材や味付けは地域・家庭により異なる。起源の詳細には諸説がある。山間部の保存食・携帯食の知恵を示す料理として、郷土食の継承の取り組みでも取り上げられている。生産量や作り手が限られるものも多く、継承のための取り組みが地域で進められている。十津川郷士・吉野山と関連づけて味わうことで、奈良の風土と食の結びつきがより深く理解できる。",
+   "highlights": "高菜の葉で包むおにぎりで、山間部の携帯食として伝わる郷土料理である。",
+   "related": [
+    "十津川郷士",
+    "吉野山"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "吉野川の鮎",
+   "reading": "よしのがわのあゆ",
+   "category": "食・名物",
+   "location": "吉野町・川上村・下市町",
+   "era": "古代〜現代",
+   "designation": "",
+   "summary": "吉野川の鮎は、奈良県南部を流れる吉野川で獲れる鮎で、塩焼きや甘露煮などに調理される。吉野川は紀の川の上流であり、清流に育つ鮎は地域の夏の味覚として知られる。古代から吉野の山川の幸は朝廷への献上や祭祀とも関わったと考えられるが、具体的な記録は限られる。近年の漁獲量は環境や放流事業の影響を受け、資源管理の取り組みが行われている。吉野の自然と食文化を結ぶ食材である。郷土食の起源には伝承を含むものが多いため、確かな記録と語り継がれてきた由来とを分けて楽しむことが大切である。吉野山・吉野葛などの関連項目も、奈良の食文化を広く知る手がかりとなる。",
+   "highlights": "清流・吉野川の夏の味覚で、塩焼きや甘露煮に調理される。",
+   "related": [
+    "吉野山",
+    "吉野葛"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "奈良茶飯",
+   "reading": "ならちゃめし",
+   "category": "食・名物",
+   "location": "奈良市",
+   "era": "近世〜現代",
+   "designation": "",
+   "summary": "奈良茶飯は、ほうじ茶や番茶で炊いたご飯に、小豆などを加えた奈良の郷土料理である。東大寺や興福寺の僧侶の食事に由来すると伝えられ、茶粥と並ぶ奈良の茶食文化の一つとされる。炊き方や具材は家庭・店により異なり、起源の詳細には諸説がある。茶の香りと小豆の風味が特徴で、奈良漬などとともに供されることが多い。寺院文化と庶民の食生活が結びついた料理として知られる。奈良の食文化は、寺院・神社の行事や山間部の暮らし、街道の往来などと結びついて育まれてきた。茶粥・奈良漬などの関連項目と合わせて見ることで、地域ごとの食材や調理法の多様性が見えてくる。",
+   "highlights": "茶で炊くご飯に小豆を加えた郷土料理で、僧侶の食事に由来すると伝わる。",
+   "related": [
+    "茶粥",
+    "奈良漬",
+    "東大寺"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "大和ポーク",
+   "reading": "やまとぽーく",
+   "category": "食・名物",
+   "location": "奈良県内",
+   "era": "現代",
+   "designation": "",
+   "summary": "大和ポークは、奈良県内で生産される豚肉のブランド名である。県内の生産者が、飼料や飼育方法にこだわって育てたとされる。ブランドの成立時期や生産基準の詳細は、生産者団体や行政の取り組みにより定められている。大和牛・大和肉鶏と並び、奈良県の畜産ブランドの一つとして飲食店や販売店で扱われる。地域の畜産振興と食のブランド化の事例である。生産量や作り手が限られるものも多く、継承のための取り組みが地域で進められている。大和牛・大和肉鶏と関連づけて味わうことで、奈良の風土と食の結びつきがより深く理解できる。",
+   "highlights": "奈良県産豚肉のブランドで、大和牛・大和肉鶏と並ぶ畜産品である。",
+   "related": [
+    "大和牛",
+    "大和肉鶏"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "片平あかね",
+   "reading": "かたひらあかね",
+   "category": "食・名物",
+   "location": "山添村",
+   "era": "近世〜現代",
+   "designation": "奈良県伝統野菜",
+   "summary": "片平あかねは、奈良県山添村片平地区で栽培されてきた赤かぶの一種で、大和野菜の一つである。鮮やかな赤色の皮が特徴で、漬物などに用いられる。栽培の歴史は古いと伝えられるが、起源の詳細には諸説がある。生産量は限られ、伝統野菜として継承の取り組みが行われている。高原地帯の気候を生かした農業と、地域の食文化を示す食材である。郷土食の起源には伝承を含むものが多いため、確かな記録と語り継がれてきた由来とを分けて楽しむことが大切である。大和野菜・山添村などの関連項目も、奈良の食文化を広く知る手がかりとなる。",
+   "highlights": "山添村片平地区の赤かぶで、鮮やかな赤色が特徴の伝統野菜である。",
+   "related": [
+    "大和野菜"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "奈良の柿酢",
+   "reading": "ならのかきす",
+   "category": "食・名物",
+   "location": "奈良県内（五條市など）",
+   "era": "近世〜現代",
+   "designation": "",
+   "summary": "柿酢は、熟した柿を発酵させて作る酢で、柿の産地である奈良県でも古くから家庭で作られてきたとされる。五條市など柿栽培の盛んな地域では、規格外の柿の活用方法としても注目されている。製法は家庭により異なり、発酵の管理には経験を要する。近年は特産品としての商品化も進められている。柿の葉寿司や干し柿と並び、柿を余すところなく使う奈良の食文化を示す調味料である。奈良の食文化は、寺院・神社の行事や山間部の暮らし、街道の往来などと結びついて育まれてきた。柿・五條の柿などの関連項目と合わせて見ることで、地域ごとの食材や調理法の多様性が見えてくる。",
+   "highlights": "熟柿を発酵させる酢で、柿産地ならではの活用法として注目される。",
+   "related": [
+    "柿",
+    "五條の柿",
+    "柿の葉寿司"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "吉野の葛うどん",
+   "reading": "よしののくずうどん",
+   "category": "食・名物",
+   "location": "吉野町",
+   "era": "近世〜現代",
+   "designation": "",
+   "summary": "葛うどんは、吉野葛を練り込んだうどんで、奈良県吉野地方の名物とされる。葛の産地である吉野では、葛切りや葛餅など葛を用いた食品が多く作られてきた。葛うどんはつるりとした喉越しが特徴とされ、温かくても冷たくても供される。成立時期や製法の詳細は店により異なり、起源には諸説がある。吉野葛の食文化の広がりを示す料理である。生産量や作り手が限られるものも多く、継承のための取り組みが地域で進められている。吉野葛・葛切りと関連づけて味わうことで、奈良の風土と食の結びつきがより深く理解できる。",
+   "highlights": "吉野葛を練り込んだうどんで、つるりとした喉越しが特徴である。",
+   "related": [
+    "吉野葛",
+    "葛切り",
+    "葛餅"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "飛鳥板蓋宮跡",
+   "reading": "あすかいたぶきのみやあと",
+   "category": "遺跡・史跡",
+   "location": "明日香村岡",
+   "era": "飛鳥時代",
+   "designation": "史跡",
+   "summary": "飛鳥板蓋宮跡は、明日香村岡に位置する宮跡で、皇極天皇の宮とされる。皇極天皇4年（645年）の乙巳の変では、この宮で蘇我入鹿が中大兄皇子らに殺害されたと『日本書紀』に記される。発掘調査では掘立柱建物や石敷きなどが確認され、宮殿の構造が検討されている。板蓋宮の正確な範囲や、のちの後飛鳥岡本宮との関係については諸説がある。飛鳥の宮殿遺跡群の中でも、政治的転換の舞台として重要である。遺跡は保存と活用の両立が課題であり、整備の進み具合により見学の印象も変わる。乙巳の変と大化の改新、蘇我氏本宗家が倒れた645年・飛鳥宮跡などの周辺遺跡と結びつけて理解することで、地域の歴史像が立体的になる。",
+   "highlights": "乙巳の変の舞台とされる宮跡で、発掘調査により建物跡などが確認されている。",
+   "related": [
+    "乙巳の変と大化の改新、蘇我氏本宗家が倒れた645年",
+    "飛鳥宮跡",
+    "後飛鳥岡本宮跡"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "後飛鳥岡本宮跡",
+   "reading": "のちのあすかおかもとのみやあと",
+   "category": "遺跡・史跡",
+   "location": "明日香村岡",
+   "era": "飛鳥時代",
+   "designation": "史跡",
+   "summary": "後飛鳥岡本宮跡は、明日香村岡に位置する宮跡で、斉明天皇の宮とされる。斉明天皇2年（656年）に岡本宮が焼失した後、後岡本宮が営まれたと『日本書紀』に記される。発掘調査では大規模な掘立柱建物や石組溝などが確認されている。飛鳥板蓋宮や飛鳥岡本宮との位置関係については諸説があり、飛鳥宮跡の重層的な宮殿変遷を考える上で重要である。斉明天皇の時代の土木事業や対外政策とも関わる遺跡である。現地では、遺構の保存状態や案内表示により理解のしやすさが異なるため、事前に位置関係を押さえて訪れることが望ましい。飛鳥板蓋宮跡・飛鳥宮跡などの関連遺跡と合わせて巡ることで、古代大和の景観や交通網の広がりが見えてくる。",
+   "highlights": "斉明天皇の宮とされる遺跡で、飛鳥の宮殿変遷を考える上で重要である。",
+   "related": [
+    "飛鳥板蓋宮跡",
+    "飛鳥宮跡",
+    "斉明天皇陵（越智岡上陵）"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "浄御原宮跡",
+   "reading": "きよみはらのみやあと",
+   "category": "遺跡・史跡",
+   "location": "明日香村",
+   "era": "飛鳥時代後期",
+   "designation": "史跡",
+   "summary": "浄御原宮跡は、天武天皇が天武天皇元年（672年）の壬申の乱後に営んだ宮の跡とされる。飛鳥浄御原令の編纂や、天武・持統天皇の政治の舞台となった。所在地については飛鳥宮跡周辺とする説が有力だが、正確な範囲は確定していない。発掘調査の成果と文献記録を照合する研究が続いている。律令国家形成期の宮殿として、飛鳥から藤原京への移行を考える上で重要な遺跡である。発掘調査の進展により、遺跡の年代や性格に関する見解が更新されることもある。天武天皇・飛鳥浄御原令との関係を押さえておくと、奈良の歴史の流れの中での位置づけが明確になる。",
+   "highlights": "天武天皇の宮とされ、飛鳥浄御原令編纂の舞台となった遺跡である。",
+   "related": [
+    "天武天皇",
+    "飛鳥浄御原令",
+    "飛鳥宮跡",
+    "壬申の乱672年、吉野から挙兵した大海人皇子"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "斑鳩宮跡",
+   "reading": "いかるがのみやあと",
+   "category": "遺跡・史跡",
+   "location": "斑鳩町法隆寺",
+   "era": "飛鳥時代",
+   "designation": "",
+   "summary": "斑鳩宮跡は、聖徳太子が推古天皇13年（605年）ごろ斑鳩に移り住んだ宮の跡とされる。法隆寺東院の地下からは、発掘調査により掘立柱建物などが確認され、斑鳩宮の遺構と考えられている。山背大兄王が蘇我入鹿の襲撃を受けて自害した地でもある。宮の正確な範囲や建物配置については諸説がある。法隆寺の創建と斑鳩の政治的中心としての役割を考える上で重要な遺跡である。遺跡は保存と活用の両立が課題であり、整備の進み具合により見学の印象も変わる。聖徳太子と斑鳩・法隆寺などの周辺遺跡と結びつけて理解することで、地域の歴史像が立体的になる。",
+   "highlights": "聖徳太子の斑鳩宮の跡とされ、法隆寺東院地下で遺構が確認されている。",
+   "related": [
+    "聖徳太子と斑鳩",
+    "法隆寺",
+    "蘇我入鹿と山背大兄王"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "平城宮大極殿跡",
+   "reading": "へいじょうきゅうだいごくでんあと",
+   "category": "遺跡・史跡",
+   "location": "奈良市佐紀町",
+   "era": "奈良時代",
+   "designation": "特別史跡",
+   "summary": "平城宮大極殿跡は、平城宮の中心施設である大極殿の跡で、天皇の即位や朝賀などの儀礼が行われた。第一次大極殿は平城遷都の和銅3年（710年）ごろに建立され、のち恭仁京への遷都に伴い移築されたとされる。現在、第一次大極殿は復元され、平城宮跡歴史公園の象徴となっている。復元の根拠は発掘調査と文献・絵画資料によるが、細部の意匠には推定を含む部分もある。奈良時代の国家儀礼の中心を示す遺跡である。現地では、遺構の保存状態や案内表示により理解のしやすさが異なるため、事前に位置関係を押さえて訪れることが望ましい。平城宮跡・平城宮朝堂院跡などの関連遺跡と合わせて巡ることで、古代大和の景観や交通網の広がりが見えてくる。",
+   "highlights": "即位・朝賀の儀礼が行われた大極殿の跡で、第一次大極殿が復元されている。",
+   "related": [
+    "平城宮跡",
+    "平城宮朝堂院跡",
+    "平城宮跡の復元整備"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "平城宮朝堂院跡",
+   "reading": "へいじょうきゅうちょうどういんあと",
+   "category": "遺跡・史跡",
+   "location": "奈良市佐紀町",
+   "era": "奈良時代",
+   "designation": "特別史跡",
+   "summary": "平城宮朝堂院跡は、大極殿の南に広がる朝堂院の跡で、官人たちが参列して儀礼や政務を行った空間である。第一次朝堂院と第二次朝堂院があり、時代により配置が変わった。発掘調査により建物の礎石や広場の様子が確認され、一部が復元・整備されている。朝堂院の使われ方や儀礼の実態については、文献と遺構の照合による研究が続いている。平城宮の政治的中心の構造を示す遺跡である。発掘調査の進展により、遺跡の年代や性格に関する見解が更新されることもある。平城宮跡・平城宮大極殿跡との関係を押さえておくと、奈良の歴史の流れの中での位置づけが明確になる。",
+   "highlights": "官人が参列した朝堂院の跡で、平城宮の政治的中心の構造を示す。",
+   "related": [
+    "平城宮跡",
+    "平城宮大極殿跡"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "興福寺旧境内",
+   "reading": "こうふくじきゅうけいだい",
+   "category": "遺跡・史跡",
+   "location": "奈良市登大路町",
+   "era": "奈良時代〜近世",
+   "designation": "史跡",
+   "summary": "興福寺旧境内は、藤原氏の氏寺である興福寺の旧境内の範囲を示す史跡である。和銅3年（710年）の平城遷都に伴い、藤原不比等により現在の地へ移されたとされる。境内には五重塔・三重塔・東金堂・北円堂などが残り、中金堂は平成30年（2018年）に再建された。発掘調査では奈良時代の建物跡や瓦などが確認されている。旧境内の範囲や建物配置の変遷については研究が続いている。世界遺産「古都奈良の文化財」の構成資産である。遺跡は保存と活用の両立が課題であり、整備の進み具合により見学の印象も変わる。興福寺・藤原不比等などの周辺遺跡と結びつけて理解することで、地域の歴史像が立体的になる。",
+   "highlights": "藤原氏の氏寺の旧境内範囲で、五重塔など多くの文化財が残る。",
+   "related": [
+    "興福寺",
+    "藤原不比等",
+    "古都奈良の文化財"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "横大路跡",
+   "reading": "よこおおじあと",
+   "category": "遺跡・史跡",
+   "location": "桜井市〜香芝市",
+   "era": "飛鳥時代〜奈良時代",
+   "designation": "",
+   "summary": "横大路は、飛鳥・藤原京から西へ延び、竹内街道へ接続した古代の幹線道路である。大和の東西を結び、難波への交通路として重要な役割を果たした。現在の国道165号線などに沿う区間が多いとされるが、正確な経路には諸説がある。沿道には集落や寺院跡が分布し、古代の交通・物流を考える手がかりとなる。下ツ道・中ツ道・上ツ道と交差し、古代大和の道路網の骨格をなした。現地では、遺構の保存状態や案内表示により理解のしやすさが異なるため、事前に位置関係を押さえて訪れることが望ましい。竹内街道・下ツ道跡などの関連遺跡と合わせて巡ることで、古代大和の景観や交通網の広がりが見えてくる。",
+   "highlights": "飛鳥から西へ延び竹内街道へ接続した、古代大和の東西幹線である。",
+   "related": [
+    "竹内街道",
+    "下ツ道跡",
+    "中ツ道跡",
+    "上ツ道跡"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "下ツ道跡",
+   "reading": "しもつみちあと",
+   "category": "遺跡・史跡",
+   "location": "奈良市〜橿原市",
+   "era": "飛鳥時代〜奈良時代",
+   "designation": "",
+   "summary": "下ツ道は、平城京から南へ延び、藤原京・飛鳥へ至る古代の幹線道路で、三つの南北道の中で最も西に位置する。条坊制の道路と重なる区間もあり、都城の計画と道路網の関係を示す。現在の道路や地割に痕跡が残る区間があるが、正確な経路には諸説がある。沿道の集落・寺院跡と合わせて、古代大和の交通体系を考える上で重要な遺跡である。発掘調査の進展により、遺跡の年代や性格に関する見解が更新されることもある。横大路跡・中ツ道跡との関係を押さえておくと、奈良の歴史の流れの中での位置づけが明確になる。",
+   "highlights": "平城京から藤原京・飛鳥へ至る三南北道のうち最も西の道である。",
+   "related": [
+    "横大路跡",
+    "中ツ道跡",
+    "上ツ道跡",
+    "条坊制"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "中ツ道跡",
+   "reading": "なかつみちあと",
+   "category": "遺跡・史跡",
+   "location": "奈良市〜桜井市",
+   "era": "飛鳥時代〜奈良時代",
+   "designation": "",
+   "summary": "中ツ道は、平城京から南へ延びる古代の幹線道路で、三つの南北道の中央に位置する。藤原京の朱雀大路と重なる区間があるとされ、都城計画との関係が論じられる。現在の道路や地名に痕跡が残るが、正確な経路には諸説がある。横大路との交差点周辺は古代の交通の要衝であったと考えられる。古代大和の道路網と都城の関係を示す遺跡である。遺跡は保存と活用の両立が課題であり、整備の進み具合により見学の印象も変わる。横大路跡・下ツ道跡などの周辺遺跡と結びつけて理解することで、地域の歴史像が立体的になる。",
+   "highlights": "三南北道の中央の道で、藤原京の朱雀大路との関係が論じられる。",
+   "related": [
+    "横大路跡",
+    "下ツ道跡",
+    "上ツ道跡",
+    "藤原京跡・朱雀大路跡"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "上ツ道跡",
+   "reading": "かみつみちあと",
+   "category": "遺跡・史跡",
+   "location": "奈良市〜桜井市",
+   "era": "飛鳥時代〜奈良時代",
+   "designation": "",
+   "summary": "上ツ道は、平城京から南へ延びる古代の幹線道路で、三つの南北道の中で最も東に位置する。山の辺の道と並行する区間があり、春日・三輪などの古社や集落を結んだ。現在の道路や地割に痕跡が残る区間があるが、正確な経路には諸説がある。沿道には神社・寺院・古墳が分布し、古代の祭祀・交通を考える手がかりとなる。古代大和の道路網の骨格を示す遺跡である。現地では、遺構の保存状態や案内表示により理解のしやすさが異なるため、事前に位置関係を押さえて訪れることが望ましい。横大路跡・下ツ道跡などの関連遺跡と合わせて巡ることで、古代大和の景観や交通網の広がりが見えてくる。",
+   "highlights": "三南北道のうち最も東の道で、山の辺の道と並行する区間がある。",
+   "related": [
+    "横大路跡",
+    "下ツ道跡",
+    "中ツ道跡",
+    "山の辺の道"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "御所まち環濠集落",
+   "reading": "ごせまちかんごうしゅうらく",
+   "category": "遺跡・史跡",
+   "location": "御所市御所",
+   "era": "中世〜近世",
+   "designation": "",
+   "summary": "御所まち環濠集落は、御所市中心部に残る、環濠に囲まれた集落の痕跡である。中世から近世にかけて、葛城地方の交通・商業の拠点として発展し、濠や土塁により防御が図られたとされる。現在も旧環濠の痕跡や町割り、古い商家の建物が残る。集落の成立時期や環濠の変遷については諸説がある。稗田環濠集落と並び、大和の環濠集落の事例として知られる。発掘調査の進展により、遺跡の年代や性格に関する見解が更新されることもある。環濠集落・稗田環濠集落との関係を押さえておくと、奈良の歴史の流れの中での位置づけが明確になる。",
+   "highlights": "環濠の痕跡と町割りが残る集落で、葛城地方の交通・商業の拠点であった。",
+   "related": [
+    "環濠集落",
+    "稗田環濠集落"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
+  },
+  {
+   "name": "雷丘東方遺跡",
+   "reading": "いかづちおかとうほういせき",
+   "category": "遺跡・史跡",
+   "location": "明日香村雷",
+   "era": "飛鳥時代",
+   "designation": "",
+   "summary": "雷丘東方遺跡は、明日香村雷の丘陵東方に位置する飛鳥時代の遺跡である。発掘調査により掘立柱建物や石組溝などが確認され、宮殿や官衙に関わる施設の可能性があるとされる。飛鳥宮跡や石神遺跡など、周辺の宮殿・官衙遺跡群との関係が検討されている。遺跡の性格や年代の詳細については諸説があり、調査・研究が続いている。飛鳥の政治的中心の広がりを考える上で注目される遺跡である。遺跡は保存と活用の両立が課題であり、整備の進み具合により見学の印象も変わる。飛鳥宮跡・石神遺跡などの周辺遺跡と結びつけて理解することで、地域の歴史像が立体的になる。",
+   "highlights": "掘立柱建物などが確認され、飛鳥の宮殿・官衙との関係が検討されている。",
+   "related": [
+    "飛鳥宮跡",
+    "石神遺跡"
+   ],
+   "source_name": "",
+   "source_url": "",
+   "article_id": null,
+   "lat": null,
+   "lng": null
   }
  ]
 }
