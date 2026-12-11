@@ -116,6 +116,15 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
 .api-guide-card p{font-size:13.5px;margin:0 0 8px}
 .api-guide-card .official{display:inline-block;background:var(--green);color:#fff;border-radius:6px;padding:7px 14px;font-weight:700;font-size:14px}
 .api-guide-card .official:hover{text-decoration:none;background:var(--green2)}
+.manual-box{border:2px dashed var(--accent);border-radius:8px;padding:12px 14px;margin:10px 0;background:#fff8f2}
+.manual-box h3{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.manual-box p{font-size:13px;color:var(--muted);margin:0 0 8px}
+.manual-box textarea{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:6px;font-size:14px;font-family:inherit;resize:vertical;margin-bottom:8px;background:#fff}
+.manual-actions{display:flex;flex-wrap:wrap;gap:8px}
+.manual-actions button{background:var(--green);color:#fff;border:none;border-radius:6px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer}
+.manual-actions button.sub{background:#fff;color:var(--green);border:1px solid var(--green)}
+.ai-manual-head{font-weight:800;font-size:15px;margin:14px 0 4px}
+#aiAddManual{background:#fff;color:var(--green);border:1px solid var(--green);border-radius:6px;padding:7px 14px;font-size:13.5px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -140,6 +149,10 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
     <p class="ai-note">お持ちのAIサービスのAPIキーを入力すると、<strong>奈良の話題に限らず、どんなテーマでも</strong>質問や議論ができます。Gemini・OpenAI・Claudeを同時に設定でき、有効化した複数のAIへ並行して問い合わせて回答を見比べたり、AI同士に議論させたりできます。奈良の話題では、このサイトの記事データを参考資料として添付できます（下のトグルで切り替え可能）。APIキーは<strong>このブラウザのlocalStorageにのみ保存</strong>され、サイト運営側のサーバーには送信されません（静的サイトのため、送信先は選んだAI事業者のAPIだけです）。キーの管理・利用料金は自己責任でお願いします。共用端末では使わないでください。議論モードはラウンド数×参加AIの数だけAPIを呼ぶため、通常の質問より利用料金が増えます。</p>
     <p class="ai-note">無料で使えるのはGemini・Groq・OpenRouter（無料モデル）です。OpenAI・Claudeは有料のため既定では無効にしています。<a href="#apiGuidePanel" id="aiGuideLink">APIキーの入手方法を見る</a></p>
     <div id="aiProviders"></div>
+    <p class="ai-manual-head">手動（コピペ）参加者</p>
+    <p class="ai-note">APIキーがなくても、ChatGPTなどの外部AI画面とコピー＆ペーストでやり取りすれば議論に参加させられます（無料）。名前を付けて枠を追加し、有効化してください。その参加者の番になると貼り付け用プロンプトが表示されるので、外部AIに貼って回答をコピーし、このサイトに貼り戻して「登録」を押すと次へ進みます。API参加者と混在できます（例：Geminiは自動＋ChatGPTは手動）。</p>
+    <div id="aiManualSlots"></div>
+    <div class="ai-settings"><button type="button" id="aiAddManual">＋ 手動参加者を追加</button></div>
     <div class="ai-settings">
       <button type="button" id="aiSaveKey">設定を保存</button>
       <span id="aiKeyStatus"></span>
@@ -162,6 +175,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
         <select id="aiSummarizer" aria-label="まとめ役">
           <option value="">自動（最初のAI）</option>
           <option value="gemini">Google Gemini</option>
+          <option value="groq">Groq</option>
+          <option value="openrouter">OpenRouter</option>
           <option value="openai">OpenAI</option>
           <option value="anthropic">Anthropic Claude</option>
         </select>
@@ -244,6 +259,16 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
         <p>料金：<strong>無料では使えません。</strong>キーの作成自体は無料ですが、利用はトークン単位の従量課金で、恒久的な無料枠はありません（新規アカウントに少額のテスト用クレジットが付く場合があります）。無料で使いたい方はGemini・Groq・OpenRouterを使ってください。claude.aiの有料プランとは別料金です。</p>
         <a class="official" href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">Claude Console（公式）で発行</a>
       </div>
+<div class="api-guide-card">
+        <h3>手動モード（APIキーなし・無料でChatGPT等を参加させる）</h3>
+        <ol>
+          <li>「AIに聞く」パネルの「手動（コピペ）参加者」で「＋ 手動参加者を追加」を押し、名前（例：ChatGPT）を付けて有効化する</li>
+          <li>質問・議論を始めると、その参加者の番で「貼り付け用プロンプト」が表示されるので、コピーボタンでコピーする</li>
+          <li>ChatGPTなどの外部AIの画面に貼り付けて回答をもらう</li>
+          <li>回答をコピーして、このサイトの「回答を貼り戻す」欄に貼り、「登録して次へ」を押すと議論が進む</li>
+        </ol>
+        <p>APIキーが不要なので、ChatGPTの無料プラン等でも参加させられます。Gemini等のAPI参加者と混在もできます。なお、ChatGPTにメールアドレスを与えても自動では参加できません（メールを受け取って返事する仕組みではないため）。手動モードはその代わりの方法です。</p>
+      </div>
     </div>
     <p class="ai-note" style="margin-top:12px">共通の注意：キーはこのブラウザのlocalStorageにのみ保存され、サイト運営側には送信されません。ただし共用端末や他人のブラウザでは入力しないでください。使い終わったら「AIに聞く」パネルの「キー削除」で消すこともできます。</p>
   </section>
@@ -267,7 +292,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v1.2</div>
+    <div>奈良歴史まとめ バージョン v1.3</div>
   </div>
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -413,6 +438,141 @@ const AI_PROVIDERS=[
 const AI_LS_PREFIX="nara-history-ai-";
 let aiHistoryByProvider={}; // provider -> [{role,text}] メモリ内のみ
 
+const AI_MANUAL_LS_KEY="nara-history-ai-manual-slots";
+function aiLoadManualSlots(){
+  try{const v=JSON.parse(localStorage.getItem(AI_MANUAL_LS_KEY)||"[]");return Array.isArray(v)?v:[];}catch(e){return [];}
+}
+function aiStoreManualSlots(list){localStorage.setItem(AI_MANUAL_LS_KEY,JSON.stringify(list));}
+function aiRenderManualSlots(){
+  const box=document.getElementById("aiManualSlots");
+  if(!box)return;
+  const slots=aiLoadManualSlots();
+  box.innerHTML="";
+  if(!slots.length){
+    const note=document.createElement("p");
+    note.className="ai-note";
+    note.textContent="手動参加者はまだいません。「＋ 手動参加者を追加」で枠を作れます。";
+    box.appendChild(note);
+  }
+  slots.forEach(slot=>{
+    const row=document.createElement("div");
+    row.className="ai-provider-row";
+    const nameLabel=document.createElement("label");
+    nameLabel.className="pname";
+    const chk=document.createElement("input");
+    chk.type="checkbox";chk.checked=slot.enabled!==false;
+    chk.setAttribute("aria-label","手動参加者を有効化");
+    chk.addEventListener("change",()=>{
+      const list=aiLoadManualSlots().map(x=>x.id===slot.id?{...x,enabled:chk.checked}:x);
+      aiStoreManualSlots(list);aiRefreshSummarizerOptions();
+    });
+    nameLabel.appendChild(chk);
+    nameLabel.appendChild(document.createTextNode("手動（コピペ）"));
+    row.appendChild(nameLabel);
+    const nameInput=document.createElement("input");
+    nameInput.type="text";nameInput.value=slot.name||"";
+    nameInput.placeholder="名前（例：ChatGPT）";
+    nameInput.setAttribute("aria-label","手動参加者の名前");
+    nameInput.addEventListener("change",()=>{
+      const list=aiLoadManualSlots().map(x=>x.id===slot.id?{...x,name:nameInput.value.trim()}:x);
+      aiStoreManualSlots(list);aiRefreshSummarizerOptions();
+    });
+    row.appendChild(nameInput);
+    const status=document.createElement("span");
+    status.className="pstatus";status.textContent="APIキー不要";
+    row.appendChild(status);
+    const del=document.createElement("button");
+    del.type="button";del.textContent="枠を削除";
+    del.addEventListener("click",()=>{
+      aiStoreManualSlots(aiLoadManualSlots().filter(x=>x.id!==slot.id));
+      aiRenderManualSlots();aiRefreshSummarizerOptions();
+    });
+    row.appendChild(del);
+    box.appendChild(row);
+  });
+  aiRefreshSummarizerOptions();
+}
+function aiRefreshSummarizerOptions(){
+  const sel=document.getElementById("aiSummarizer");
+  if(!sel)return;
+  const current=sel.value;
+  sel.innerHTML="";
+  const auto=document.createElement("option");auto.value="";auto.textContent="自動（最初の参加者）";sel.appendChild(auto);
+  AI_PROVIDERS.forEach(p=>{
+    const o=document.createElement("option");o.value=p.id;o.textContent=p.label;sel.appendChild(o);
+  });
+  aiLoadManualSlots().forEach(slot=>{
+    const o=document.createElement("option");o.value=slot.id;
+    o.textContent=(slot.name||"手動参加者")+"（手動）";sel.appendChild(o);
+  });
+  sel.value=[...sel.options].some(o=>o.value===current)?current:"";
+}
+document.getElementById("aiAddManual").addEventListener("click",()=>{
+  const list=aiLoadManualSlots();
+  list.push({id:"manual-"+Date.now()+"-"+Math.floor(Math.random()*100000),name:"",enabled:true});
+  aiStoreManualSlots(list);
+  aiRenderManualSlots();
+});
+
+let aiManualResolve=null;
+function aiManualPromptText(target,question,instruction,refs,prevText){
+  let text="あなたは議論・相談の参加者「"+target.label+"」です。日本語で、根拠を示して答えてください。諸説ある事柄は断定せず「〜説」等と明記してください。回答本文だけを書いてください。\n\nテーマ："+question+"\n";
+  if(prevText)text+="\nこれまでの議論経緯：\n"+prevText+"\n";
+  if(refs&&refs.length){
+    text+="\n参考資料（奈良歴史まとめサイトの記事）：\n"+refs.map((a,i)=>"["+(i+1)+"] "+a.title+"（"+a.category+"）\n"+a.summary+"\n出典: "+a.source_name+" "+a.source_url).join("\n\n")+"\n";
+  }
+  text+="\n指示："+instruction;
+  return text;
+}
+function aiManualAnswer(target,promptText){
+  return new Promise(resolve=>{
+    aiManualResolve=resolve;
+    const log=document.getElementById("aiLog");
+    const box=document.createElement("div");
+    box.className="manual-box";
+    const h=document.createElement("h3");
+    h.textContent="手動参加者の番です："+target.label;
+    box.appendChild(h);
+    const p=document.createElement("p");
+    p.textContent="下のプロンプトをコピーして、"+target.label+"の画面に貼り付けてください。回答をコピーしたら、このサイトの欄に貼り戻して「登録して次へ」を押してください。待ち状態の間、議論はここで止まっています。";
+    box.appendChild(p);
+    const promptArea=document.createElement("textarea");
+    promptArea.rows=8;promptArea.readOnly=true;promptArea.value=promptText;
+    promptArea.setAttribute("aria-label","貼り付け用プロンプト");
+    box.appendChild(promptArea);
+    const answerArea=document.createElement("textarea");
+    answerArea.rows=6;answerArea.placeholder="外部AIの回答をここに貼り戻してください";
+    answerArea.setAttribute("aria-label","回答を貼り戻す");
+    box.appendChild(answerArea);
+    const actions=document.createElement("div");
+    actions.className="manual-actions";
+    const copyBtn=document.createElement("button");copyBtn.type="button";copyBtn.textContent="プロンプトをコピー";
+    copyBtn.addEventListener("click",async()=>{
+      try{await navigator.clipboard.writeText(promptText);copyBtn.textContent="コピーしました";}
+      catch(e){promptArea.select();copyBtn.textContent="選択しました（手動でコピーしてください）";}
+      setTimeout(()=>copyBtn.textContent="プロンプトをコピー",2000);
+    });
+    const done=(value)=>{
+      if(aiManualResolve===resolve)aiManualResolve=null;
+      box.remove();
+      resolve(value);
+    };
+    const regBtn=document.createElement("button");regBtn.type="button";regBtn.textContent="登録して次へ";
+    regBtn.addEventListener("click",()=>{
+      const v=answerArea.value.trim();
+      if(!v){answerArea.focus();return;}
+      done(v);
+    });
+    const skipBtn=document.createElement("button");skipBtn.type="button";skipBtn.className="sub";skipBtn.textContent="この参加者をスキップ";
+    skipBtn.addEventListener("click",()=>done(null));
+    actions.append(copyBtn,regBtn,skipBtn);
+    box.appendChild(actions);
+    log.appendChild(box);
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});
+    copyBtn.focus();
+  });
+}
+
 function aiRenderProviderRows(){
   const box=document.getElementById("aiProviders");
   box.innerHTML="";
@@ -464,7 +624,7 @@ document.getElementById("aiBtn").addEventListener("click",()=>{
   const panel=document.getElementById("aiPanel");
   panel.hidden=!panel.hidden;
   document.getElementById("aiBtn").setAttribute("aria-expanded",String(!panel.hidden));
-  if(!panel.hidden){aiRenderProviderRows();document.getElementById("aiQuestion").focus();}
+  if(!panel.hidden){aiRenderProviderRows();aiRenderManualSlots();document.getElementById("aiQuestion").focus();}
 });
 document.getElementById("aiSaveKey").addEventListener("click",()=>{
   AI_PROVIDERS.forEach(p=>{
@@ -587,7 +747,11 @@ const model=(modelEl&&modelEl.value.trim())||localStorage.getItem(AI_LS_PREFIX+"
 const keyEl=document.getElementById("aiKey-"+p.id);
 const key=((keyEl&&keyEl.value.trim())||localStorage.getItem(AI_LS_PREFIX+"key-"+p.id)||"").trim();
 return {...p,enabled,model,key};
-}).filter(t=>t.enabled&&t.key);
+ }).filter(t=>t.enabled&&t.key).concat(
+  aiLoadManualSlots().filter(slot=>slot.enabled!==false).map(slot=>({
+    id:slot.id,label:(slot.name&&slot.name.trim())||"手動参加者",model:"手動（コピペ）",key:"",manual:true,enabled:true
+  }))
+ );
 }
 
 function aiSystemPrompt(question,useContext){
@@ -614,7 +778,7 @@ const question=qEl.value.trim();
 if(!question)return;
 const targets=aiTargets();
 if(!targets.length){
-aiAppendMsg("error","有効なAIがありません。使いたいAIにチェックを入れ、APIキーを入力して「設定を保存」を押してください。無料で使えるのはGemini・Groq・OpenRouter（無料モデル）です。入手方法は上の「APIキーの入手方法」ボタンから確認できます。");
+aiAppendMsg("error","有効な参加者がありません。APIを使う場合はAIにチェックを入れAPIキーを入力して「設定を保存」を押してください。APIキーなしの場合は「手動（コピペ）参加者」を追加して有効化してください。無料で使えるAPIはGemini・Groq・OpenRouter（無料モデル）です。入手方法は上の「APIキーの入手方法」ボタンから確認できます。");
 return;
 }
 const mode=document.getElementById("aiMode").value;
@@ -631,12 +795,23 @@ const session={id:"d"+Date.now(),title:question,created_at:new Date().toISOStrin
 try{
 if(mode!=="debate"){
 sendBtn.textContent="考え中…（"+targets.length+"つのAI）";
-const results=await Promise.allSettled(targets.map(async t=>{
-const history=(aiHistoryByProvider[t.id]||[]).concat([{role:"user",text:question}]);
-const answer=await aiCall(t.id,t.model,t.key,system,history);
-aiHistoryByProvider[t.id]=history.concat([{role:"assistant",text:answer}]).slice(-12);
-return answer;
-}));
+const results=[];
+for(const t of targets){
+  if(aiAbort){results.push({status:"rejected",reason:new Error("停止しました")});continue;}
+  if(t.manual){
+    const prompt=aiManualPromptText(t,question,"テーマについて、あなたの考えと根拠を述べてください。",refs,"");
+    const answer=await aiManualAnswer(t,prompt);
+    if(answer==null)results.push({status:"rejected",reason:new Error("スキップされました")});
+    else results.push({status:"fulfilled",value:answer});
+  }else{
+    try{
+      const history=(aiHistoryByProvider[t.id]||[]).concat([{role:"user",text:question}]);
+      const answer=await aiCall(t.id,t.model,t.key,system,history);
+      aiHistoryByProvider[t.id]=history.concat([{role:"assistant",text:answer}]).slice(-12);
+      results.push({status:"fulfilled",value:answer});
+    }catch(e){results.push({status:"rejected",reason:e});}
+  }
+}
 const round={label:"回答",entries:[]};
 results.forEach((r,i)=>{
 const t=targets[i],label=t.label+"（"+t.model+"）";
@@ -646,7 +821,7 @@ else{aiAppendMsg("error","エラーが発生しました："+r.reason.message+"\
 session.rounds.push(round);
 }else{
 if(targets.length<2){
-aiAppendMsg("error","議論モードには、有効化＋キー設定済みのAIが2つ以上必要です。");
+aiAppendMsg("error","議論モードには、参加者（APIキー設定済みのAI、または手動参加者）が2つ以上必要です。");
 return;
 }
 const totalRounds=parseInt(document.getElementById("aiRounds").value,10)||3;
@@ -656,16 +831,33 @@ for(let roundNo=1;roundNo<=totalRounds;roundNo++){
 if(aiAbort){aiAppendMsg("error","議論を停止しました。");break;}
 sendBtn.textContent="議論中… 第"+roundNo+"ラウンド（"+alive.length+"つのAI）";
 aiRoundHead("第"+roundNo+"ラウンド"+(roundNo===1?"（各自の主張）":"（他AIへの賛成・反論・補足）"));
-const results=await Promise.allSettled(alive.map(async t=>{
+const results=[];
+// API参加者は並行、手動参加者は順番にコピペ待ち
+const apiAlive=alive.filter(t=>!t.manual);
+const apiResults=await Promise.allSettled(apiAlive.map(async t=>{
 let prompt;
 if(roundNo===1){
 prompt="議論テーマ："+question+"\n\nあなたの立場と根拠を述べてください。他の参加者の意見はまだ見ていません。";
 }else{
-const others=prevEntries.filter(e=>e.providerId!==t.id).map(e=>"\n"+e.text).join("\n\n");
+const others=prevEntries.filter(e=>e.providerId!==t.id).map(e=>"\n"+e.speaker+"："+e.text).join("\n\n");
 prompt="議論テーマ："+question+"\n\n前ラウンドの他の参加者の意見：\n"+others+"\n\nこれらに対して、賛成できる点・反論したい点・補足したい点を具体的に述べてください。自分の主張が変わった場合はその理由も書いてください。";
 }
 return await aiCall(t.id,t.model,t.key,system,[{role:"user",text:prompt}]);
 }));
+const resultById={};
+apiAlive.forEach((t,i)=>{resultById[t.id]=apiResults[i];});
+for(const t of alive){
+  if(!t.manual){results.push(resultById[t.id]);continue;}
+  if(aiAbort){results.push({status:"rejected",reason:new Error("停止しました")});continue;}
+  const instruction=roundNo===1
+    ?"あなたの立場と根拠を述べてください。他の参加者の意見はまだ見ていません。"
+    :"前ラウンドの他の参加者の意見に対して、賛成できる点・反論したい点・補足したい点を具体的に述べてください。自分の主張が変わった場合はその理由も書いてください。";
+  const prevText=roundNo===1?"":prevEntries.filter(e=>e.providerId!==t.id).map(e=>e.speaker+"："+e.text).join("\n\n");
+  const prompt=aiManualPromptText(t,question,instruction,roundNo===1?refs:[],prevText);
+  const answer=await aiManualAnswer(t,prompt);
+  if(answer==null)results.push({status:"rejected",reason:new Error("スキップされました")});
+  else results.push({status:"fulfilled",value:answer});
+}
 const round={label:"第"+roundNo+"ラウンド",entries:[]};
 const nextAlive=[];
 results.forEach((r,i)=>{
@@ -675,7 +867,7 @@ aiAppendMsg("assistant",r.value,roundNo===1?refs:null,label);
 round.entries.push({speaker:label,providerId:t.id,text:r.value});
 nextAlive.push(t);
 }else{
-aiAppendMsg("error","エラーが発生したため、このAIは議論から外れます："+r.reason.message,null,label);
+aiAppendMsg("error","この参加者は議論から外れます："+r.reason.message,null,label);
 round.entries.push({speaker:label,providerId:t.id,text:"（エラー："+r.reason.message+"）"});
 }
 });
@@ -691,7 +883,14 @@ sendBtn.textContent="まとめを作成中…";
 aiRoundHead("議論のまとめ（"+summarizer.label+"）");
 const transcript=session.rounds.map(r=>r.label+"\n"+r.entries.map(e=>"\n"+e.text).join("\n\n")).join("\n\n");
 try{
-const summary=await aiCall(summarizer.id,summarizer.model,summarizer.key,system,[{role:"user",text:"議論テーマ："+question+"\n\n以下はAI同士の議論記録です。一致点・相違点・結論（または残された論点）を整理してまとめてください。\n\n"+transcript}]);
+let summary;
+if(summarizer.manual){
+  const prompt=aiManualPromptText(summarizer,question,"以下の議論記録について、一致点・相違点・結論（または残された論点）を整理してまとめてください。",refs,transcript);
+  summary=await aiManualAnswer(summarizer,prompt);
+  if(summary==null)throw new Error("まとめ役がスキップされました");
+}else{
+  summary=await aiCall(summarizer.id,summarizer.model,summarizer.key,system,[{role:"user",text:"議論テーマ："+question+"\n\n以下はAI同士の議論記録です。一致点・相違点・結論（または残された論点）を整理してまとめてください。\n\n"+transcript}]);
+}
 aiAppendMsg("assistant",summary,refs,summarizer.label+"（"+summarizer.model+"）まとめ");
 session.summary=summary;
 }catch(e){
@@ -708,7 +907,7 @@ document.getElementById("aiSaveDiscussion").disabled=false;
 }
 }
 }
-document.getElementById("aiStop").addEventListener("click",()=>{aiAbort=true;document.getElementById("aiStop").textContent="停止中…";});
+document.getElementById("aiStop").addEventListener("click",()=>{aiAbort=true;document.getElementById("aiStop").textContent="停止中…";if(aiManualResolve){const r=aiManualResolve;aiManualResolve=null;r(null);}});
 document.getElementById("aiMode").addEventListener("change",e=>{
 document.getElementById("aiSend").textContent=e.target.value==="debate"?"議論する":"質問する";
 });
