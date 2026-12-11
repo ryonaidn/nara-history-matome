@@ -320,7 +320,7 @@ footer{padding:22px 0 32px;line-height:1.9}
 .ency-detail img{max-width:100%;border-radius:12px}
 .ency-meta{font-size:14px;background:rgba(0,0,0,.04);border-radius:12px;padding:12px;margin:12px 0}
 
-/* ===== v3.1 文字色コントラスト調整 ===== */
+/* ===== v3.2 文字色コントラスト調整 ===== */
 :root{--ink:#1f1d18;--muted:#57503f;--green:#1f4529;--accent:#8f3f1c}
 body{color:var(--ink)}
 a{color:#1f4529}
@@ -386,6 +386,16 @@ a{color:#1f4529}
 @media(min-width:700px){.rel-modal{align-items:center}.rel-sheet{border-radius:18px}}
 @media(prefers-color-scheme:dark){.rel-sheet{background:#243129;color:#f2eee2}.rel-sheet .yomi,.rel-sheet dt{color:#c9c2ae}.rel-sheet dd{color:#f2eee2}.rel-sheet button{background:#1c2420;color:#a8d8b9}}
 .rel-ach{background:#f6f2e7;border-left:5px solid #b03a2e;border-radius:8px;padding:12px 14px;margin:12px 0}.rel-ach h4{margin:0 0 6px;font-size:17px;color:#8f3f1c}.rel-ach p{margin:0;font-size:16.5px;line-height:1.7;color:#1f1d18}@media(prefers-color-scheme:dark){.rel-ach{background:#1c2420}.rel-ach h4{color:#e8a37c}.rel-ach p{color:#f2eee2}}
+
+#mikataBtn{background:transparent;color:#fff;border:1.5px solid #fff;border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:46px}
+#mikataBtn[aria-expanded=true]{background:#fff;color:#1f4529}
+.mikata-guide{max-width:840px;margin:14px auto;line-height:1.9;font-size:16px}
+.mikata-guide h3{font-size:23px}.mikata-guide h4{font-size:18px;border-left:5px solid var(--accent);padding-left:10px;margin:22px 0 8px}
+.mikata-fig{margin:14px 0;text-align:center}.mikata-fig svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.mikata-fig figcaption,.mikata-credit{font-size:12px;color:var(--muted)}
+.mikata-card p{display:block;-webkit-line-clamp:unset;overflow:visible}
+.mikata-meta{font-size:13px;color:var(--muted);line-height:1.7}
+.mikata-img{max-width:100%;border-radius:10px}
 </style>
 </head>
 <body>
@@ -405,6 +415,7 @@ a{color:#1f4529}
       <button id="chronoBtn" type="button" aria-expanded="false">年表</button>
       <button id="courseBtn" type="button" aria-expanded="false">散策コース</button>
       <button id="relBtn" type="button" aria-expanded="false">家系図</button>
+      <button id="mikataBtn" type="button" aria-expanded="false">見方・曼荼羅</button>
       <span id="updateStatus"></span>
     </div>
   </div>
@@ -625,7 +636,7 @@ a{color:#1f4529}
     <p class="ai-note">記事・百科事典の項目・教科書の章に付けた星マーク（☆）をまとめて見返せます。保存先はこの端末のブラウザ内（localStorage）で、端末やブラウザを変えると引き継がれません。</p>
     <div class="fav-tools">
       <input type="search" id="favSearch" placeholder="お気に入りを検索" aria-label="お気に入り検索">
-      <select id="favType" aria-label="種類で絞り込み"><option value="">すべて</option><option value="article">記事</option><option value="ency">百科事典</option><option value="textbook">教科書</option></select>
+      <select id="favType" aria-label="種類で絞り込み"><option value="">すべて</option><option value="article">記事</option><option value="ency">百科事典</option><option value="textbook">教科書</option><option value="mikata">見方・曼荼羅</option></select>
       <button id="favCopy" type="button">Markdownコピー</button>
       <button id="favDownload" type="button">Markdownダウンロード</button>
     </div>
@@ -651,6 +662,13 @@ a{color:#1f4529}
     <p class="ai-note">蘇我氏・藤原氏・天皇家・奈良仏教の人物関係図です。横にスクロールできます。人物名を押すと百科事典の項目へ飛びます（項目がある場合）。</p>
     <div id="relBody"><p>「家系図」を開くと読み込みます。</p></div>
   </section>
+  <section class="aipanel" id="mikataPanel" hidden>
+    <h2>見方シリーズ・曼荼羅・仏教美術</h2>
+    <p class="ai-note">曼荼羅・古墳・仏像・寺院建築・神社・木簡・瓦土器・石仏・庭園・城跡の「見方」を図解付きで解説し、奈良関係の曼荼羅と仏像・仏教美術を項目ごとにまとめています。公開時期・拝観方法は変わるため、事前に公式案内でご確認ください。信仰・ご利益は「〜と伝わる」形で記しています。</p>
+    <div class="ency-tools"><input type="search" id="mikataSearch" placeholder="見方・曼荼羅・仏像を検索" aria-label="見方シリーズ検索"></div>
+    <div class="ency-chips" id="mikataCats"></div>
+    <div id="mikataBody"><p>「見方・曼荼羅」を開くと読み込みます。</p></div>
+  </section>
   <section class="mapbox" id="mapSection">
     <h2>どこに何があるかマップ</h2>
     <p class="map-note">奈良県内の遺跡・史跡・古墳・寺院神社などの場所をマーカーで表示します。カテゴリを選ぶとマーカーも絞り込まれます。マーカーをタップすると説明と記事へのリンクが出ます。範囲の広い遺跡・古墳群は代表点に置いています。地図タイルはOpenStreetMapを利用しています。</p>
@@ -671,7 +689,7 @@ a{color:#1f4529}
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v3.1</div>
+    <div>奈良歴史まとめ バージョン v3.2</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -1878,7 +1896,7 @@ document.addEventListener("click",ev=>{
   if(a)favToggle("article",a.id,a.title,a.category);
 });
 function favMarkdown(){
-  const names={article:"記事",ency:"百科事典",textbook:"教科書"};
+  const names={article:"記事",ency:"百科事典",textbook:"教科書",mikata:"見方・曼荼羅"};
   return "# 奈良歴史まとめ お気に入り\n\n"+favLoad().map(f=>"- ["+(names[f.type]||f.type)+"] "+f.title+(f.category?"（"+f.category+"）":"")).join("\n")+"\n";
 }
 function renderFav(){
@@ -1888,7 +1906,7 @@ function renderFav(){
   const list=favLoad().filter(f=>(!type||f.type===type)&&(!q||(f.title+(f.category||"")).includes(q)));
   body.innerHTML="";
   if(!list.length){const p=document.createElement("p");p.textContent="お気に入りはまだありません。記事・百科事典・教科書の章の「☆ お気に入り」を押すとここに集まります。";body.appendChild(p);return;}
-  const names={article:"記事",ency:"百科事典",textbook:"教科書"};
+  const names={article:"記事",ency:"百科事典",textbook:"教科書",mikata:"見方・曼荼羅"};
   list.forEach(f=>{
     const div=document.createElement("div");div.className="fav-item";
     const h=document.createElement("h3");h.textContent=f.title;div.appendChild(h);
@@ -1897,6 +1915,7 @@ function renderFav(){
     jump.onclick=async()=>{
       if(f.type==="article")jumpToArticle(f.id);
       else if(f.type==="textbook")tbJumpTo(f.id);
+      else if(f.type==="mikata"){const panel=document.getElementById("mikataPanel");panel.hidden=false;document.getElementById("mikataBtn").setAttribute("aria-expanded","true");if(f.id.startsWith("guide:"))mikataGuideId=f.id.slice(6);await loadMikata();panel.scrollIntoView({behavior:"smooth",block:"start"});}
       else{const panel=document.getElementById("encyPanel");panel.hidden=false;document.getElementById("encyBtn").setAttribute("aria-expanded","true");await loadEncy();const e=encyItems.find(x=>x.name===f.id);if(e)showEncy(e);}
     };
     div.appendChild(jump);
@@ -1998,7 +2017,7 @@ async function loadCourses(){
     });
   }catch(e){body.innerHTML="<p>散策コースの読み込みに失敗しました。</p>";}
 }
-// 家系図レンダラー（v3.1）: 伝統的な縦型家系図形式
+// 家系図レンダラー（v3.2）: 伝統的な縦型家系図形式
 // データ形式: relations.json {groups:[{id,title,name,era,crest,note,people:[{id,name,gen,col,relation,years,note,parents:[],spouse}]}]}
 // 既存の loadRelations() を置き換える。百科事典ジャンプ（loadEncy/showEncy/encyItems）は既存関数を利用。
 let relData=null, relZoom=1.2;
@@ -2263,6 +2282,104 @@ function tbReadCheck(id){
   return label;
 }
 tbProgressRender();
+// ===== 見方シリーズ・曼荼羅・仏教美術 (v3.2) =====
+let mikataData=null, mikataCat="すべて", mikataGuideId=null;
+const MIKATA_CATS=["すべて","見方ガイド","曼荼羅","仏像・仏教美術"];
+function mikataDiagram(kind){
+  const S={
+   mandala:`<svg viewBox="0 0 360 220" role="img" aria-label="曼荼羅模式図"><rect width="360" height="220" fill="#fff8e8"/><circle cx="180" cy="110" r="92" fill="#f3d9a4" stroke="#8f3f1c" stroke-width="3"/><circle cx="180" cy="110" r="62" fill="#fff" stroke="#2c5a3a" stroke-width="3"/><circle cx="180" cy="110" r="30" fill="#b03a2e"/><text x="180" y="116" text-anchor="middle" fill="#fff" font-weight="700">中心</text>${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180,x=180+Math.cos(r)*46,y=110+Math.sin(r)*46;return `<circle cx="${x}" cy="${y}" r="13" fill="#2c5a3a"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="#fff" font-size="10">仏</text>`}).join("")}<text x="180" y="24" text-anchor="middle" font-weight="700">中心 → 周囲 → 外側へ読む</text></svg>`,
+   kofun:`<svg viewBox="0 0 360 220" role="img" aria-label="前方後円墳模式図"><rect width="360" height="220" fill="#eef5e9"/><path d="M70 150 L150 92 A58 58 0 1 1 150 168 Z" fill="#7a9a5b" stroke="#2c5a3a" stroke-width="3"/><ellipse cx="205" cy="130" rx="92" ry="72" fill="none" stroke="#4a7ca5" stroke-width="5" stroke-dasharray="8 5"/><text x="92" y="138" font-weight="700">前方部</text><text x="178" y="134" font-weight="700">後円部</text><text x="250" y="205">周濠</text><circle cx="178" cy="105" r="7" fill="#8f3f1c"/><text x="190" y="100" font-size="12">埋葬施設</text></svg>`,
+   buddha:`<svg viewBox="0 0 360 220" role="img" aria-label="仏像模式図"><rect width="360" height="220" fill="#fff8e8"/><circle cx="180" cy="62" r="42" fill="none" stroke="#c49a2c" stroke-width="8"/><circle cx="180" cy="62" r="20" fill="#8a6d3b"/><path d="M145 190 Q150 95 180 88 Q210 95 215 190 Z" fill="#5b4a2f"/><ellipse cx="180" cy="196" rx="62" ry="14" fill="#2c5a3a"/><text x="238" y="62">光背</text><text x="238" y="125">印相（手の形）</text><text x="238" y="198">台座</text></svg>`,
+   temple:`<svg viewBox="0 0 360 220" role="img" aria-label="伽藍模式図"><rect width="360" height="220" fill="#eef5e9"/><rect x="55" y="35" width="250" height="150" fill="none" stroke="#2c5a3a" stroke-width="4"/><rect x="150" y="150" width="60" height="35" fill="#b03a2e"/><text x="180" y="172" text-anchor="middle" fill="#fff">中門</text><rect x="85" y="70" width="55" height="70" fill="#5b4a2f"/><text x="112" y="110" text-anchor="middle" fill="#fff">塔</text><rect x="220" y="70" width="55" height="70" fill="#8f3f1c"/><text x="247" y="110" text-anchor="middle" fill="#fff">金堂</text><rect x="135" y="42" width="90" height="28" fill="#2c5a3a"/><text x="180" y="61" text-anchor="middle" fill="#fff">講堂</text><text x="180" y="210" text-anchor="middle">回廊で囲まれた伽藍</text></svg>`,
+   shrine:`<svg viewBox="0 0 360 220" role="img" aria-label="神社模式図"><rect width="360" height="220" fill="#fff5f0"/><path d="M180 205 L180 55" stroke="#999" stroke-width="18"/><path d="M70 55 H290 M95 55 V105 M265 55 V105 M80 82 H280" stroke="#b03a2e" stroke-width="10" fill="none"/><rect x="135" y="118" width="90" height="38" fill="#5b4a2f"/><text x="180" y="142" text-anchor="middle" fill="#fff">拝殿</text><rect x="150" y="72" width="60" height="30" fill="#8f3f1c"/><text x="180" y="92" text-anchor="middle" fill="#fff">本殿</text><text x="300" y="60">鳥居</text><text x="205" y="200">参道</text></svg>`,
+   mokkan:`<svg viewBox="0 0 360 220" role="img" aria-label="木簡模式図"><rect width="360" height="220" fill="#fff8e8"/><rect x="125" y="18" width="110" height="185" rx="8" fill="#d9b878" stroke="#8a6d3b" stroke-width="3"/><text x="180" y="55" text-anchor="middle" font-size="20" writing-mode="vertical-rl">荷札木簡</text><text x="160" y="120" text-anchor="middle" writing-mode="vertical-rl">国・郡・里</text><text x="200" y="120" text-anchor="middle" writing-mode="vertical-rl">品目・数量</text><circle cx="180" cy="35" r="6" fill="#fff" stroke="#8a6d3b"/><text x="255" y="60">紐を通す孔</text></svg>`,
+   tile:`<svg viewBox="0 0 360 220" role="img" aria-label="軒丸瓦模式図"><rect width="360" height="220" fill="#f3ece2"/><circle cx="140" cy="110" r="78" fill="#6b6259" stroke="#3f382f" stroke-width="4"/>${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180,x=140+Math.cos(r)*42,y=110+Math.sin(r)*42;return `<ellipse cx="${x}" cy="${y}" rx="18" ry="28" fill="#cfc4b2" transform="rotate(${a+90} ${x} ${y})"/>`}).join("")}<circle cx="140" cy="110" r="18" fill="#cfc4b2"/><text x="245" y="90">蓮華文</text><text x="245" y="120">花弁の数・形</text><text x="245" y="150">周縁の珠文</text></svg>`,
+   stone:`<svg viewBox="0 0 360 220" role="img" aria-label="磨崖仏模式図"><rect width="360" height="220" fill="#e9e4da"/><path d="M55 205 L95 35 L275 20 L320 205 Z" fill="#8d8578"/><circle cx="185" cy="82" r="34" fill="none" stroke="#fff8e8" stroke-width="5"/><circle cx="185" cy="82" r="17" fill="#6f675b"/><path d="M150 190 Q155 115 185 108 Q215 115 220 190Z" fill="#6f675b" stroke="#fff8e8" stroke-width="3"/><text x="255" y="90">岩壁に彫る</text></svg>`,
+   garden:`<svg viewBox="0 0 360 220" role="img" aria-label="庭園模式図"><rect width="360" height="220" fill="#eef5e9"/><ellipse cx="175" cy="125" rx="125" ry="62" fill="#9fc7d9"/><ellipse cx="130" cy="118" rx="42" ry="20" fill="#7a9a5b"/><circle cx="275" cy="62" r="28" fill="#2c5a3a"/><path d="M35 195 Q130 150 205 180 T335 165" fill="none" stroke="#b8a888" stroke-width="10"/><text x="150" y="128">池</text><text x="258" y="118">借景の山・木</text><text x="55" y="205">回遊路</text></svg>`,
+   castle:`<svg viewBox="0 0 360 220" role="img" aria-label="城跡模式図"><rect width="360" height="220" fill="#eef5e9"/><path d="M45 190 L130 70 H235 L320 190 Z" fill="#7a9a5b"/><rect x="145" y="92" width="80" height="28" fill="#8d8578"/><text x="185" y="111" text-anchor="middle">本丸・曲輪</text><path d="M35 202 Q180 175 330 202" fill="none" stroke="#4a7ca5" stroke-width="9"/><text x="285" y="195">堀</text><text x="72" y="150">土塁・石垣</text><text x="245" y="150">虎口</text></svg>`
+  };
+  return S[kind]||S.mandala;
+}
+async function loadMikata(){
+  const body=document.getElementById("mikataBody");
+  if(!mikataData){
+    try{const res=await fetch("mikata.json?t="+Date.now());mikataData=await res.json();}
+    catch(e){body.innerHTML="<p>見方シリーズの読み込みに失敗しました。</p>";return;}
+  }
+  renderMikata();
+}
+function mikataEncyLink(name){
+  const a=document.createElement("a");a.href="#";a.textContent="百科事典："+name;
+  a.onclick=async ev=>{ev.preventDefault();const panel=document.getElementById("encyPanel");panel.hidden=false;document.getElementById("encyBtn").setAttribute("aria-expanded","true");panel.scrollIntoView({behavior:"smooth",block:"start"});await loadEncy();const t=encyItems.find(x=>x.name===name);if(t)showEncy(t);else{document.getElementById("encySearch").value=name;renderEncy();}};
+  return a;
+}
+function renderMikata(){
+  if(!mikataData)return;
+  const body=document.getElementById("mikataBody");body.innerHTML="";
+  const q=(document.getElementById("mikataSearch").value||"").trim();
+  const chips=document.getElementById("mikataCats");chips.innerHTML="";
+  MIKATA_CATS.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="ency-chip"+(mikataCat===c?" on":"");b.textContent=c;b.onclick=()=>{mikataCat=c;renderMikata();};chips.appendChild(b);});
+  const guides=mikataData.guides||[], mandala=mikataData.mandala||[], art=mikataData.art||[];
+  const match=s=>!q||s.includes(q);
+  if(mikataCat==="すべて"||mikataCat==="見方ガイド"){
+    const h=document.createElement("h3");h.textContent="見方ガイド（"+guides.length+"シリーズ）";body.appendChild(h);
+    const nav=document.createElement("div");nav.className="ency-chips";
+    guides.forEach(g=>{const b=document.createElement("button");b.type="button";b.className="ency-chip"+(mikataGuideId===g.id?" on":"");b.textContent=g.title;b.onclick=()=>{mikataGuideId=g.id;renderMikata();const el=document.getElementById("mikata-guide");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});};nav.appendChild(b);});
+    body.appendChild(nav);
+    const g=guides.find(x=>x.id===mikataGuideId)||guides[0];
+    if(g&&match(g.title+g.lead+JSON.stringify(g.sections))){
+      const div=document.createElement("article");div.className="mikata-guide";div.id="mikata-guide";
+      const gh=document.createElement("h3");gh.textContent=g.title;div.appendChild(gh);
+      div.appendChild(favStarBtn("mikata","guide:"+g.id,g.title,"見方ガイド"));
+      const lead=document.createElement("p");lead.textContent=g.lead;div.appendChild(lead);
+      const fig=document.createElement("figure");fig.className="mikata-fig";fig.innerHTML=mikataDiagram(g.diagram);
+      const cap=document.createElement("figcaption");cap.textContent="模式図（当サイト作成）。実物そのものではありません。";fig.appendChild(cap);div.appendChild(fig);
+      (g.sections||[]).forEach(s=>{
+        const sh=document.createElement("h4");sh.textContent=s.heading;div.appendChild(sh);
+        String(s.body||"").split(/\n+/).forEach(par=>{const p=document.createElement("p");p.textContent=par;div.appendChild(p);});
+        if(s.points&&s.points.length){const ul=document.createElement("ul");s.points.forEach(pt=>{const li=document.createElement("li");li.textContent=pt;ul.appendChild(li);});div.appendChild(ul);}
+      });
+      if(g.examples&&g.examples.length){
+        const eh=document.createElement("h4");eh.textContent="奈良の実例";div.appendChild(eh);
+        const ul=document.createElement("ul");
+        g.examples.forEach(ex=>{const li=document.createElement("li");const b=document.createElement("strong");b.textContent=ex.name;li.appendChild(b);li.appendChild(document.createTextNode(" ― "+(ex.note||"")+" "));if(ex.related)li.appendChild(mikataEncyLink(ex.related));ul.appendChild(li);});
+        div.appendChild(ul);
+      }
+      body.appendChild(div);
+    }
+  }
+  const renderItems=(title,items,catName)=>{
+    const list=items.filter(e=>match([e.name,e.reading,e.place,e.era,e.summary,e.highlights].join(" ")));
+    const h=document.createElement("h3");h.textContent=title+"（"+list.length+"件／全"+items.length+"件）";body.appendChild(h);
+    const grid=document.createElement("div");grid.className="ency-list";
+    list.forEach(e=>{
+      const card=document.createElement("article");card.className="ency-card mikata-card";
+      const ch=document.createElement("h3");ch.textContent=e.name+(e.reading?"（"+e.reading+"）":"");card.appendChild(ch);
+      card.appendChild(favStarBtn("mikata",catName+":"+e.name,e.name,catName));
+      if(e.image_url){const img=document.createElement("img");img.src=e.image_url;img.alt=e.name;img.loading="lazy";img.className="mikata-img";card.appendChild(img);
+        if(e.image_credit){const cap=document.createElement("div");cap.className="mikata-credit";cap.textContent=e.image_credit;card.appendChild(cap);}}
+      const meta=document.createElement("p");meta.className="mikata-meta";
+      meta.textContent=[e.place?"所在地・所蔵："+e.place:"",e.era?"時代："+e.era:"",e.size?"大きさ："+e.size:"",e.material?"材質："+e.material:"",e.opening?"公開・拝観："+e.opening:""].filter(Boolean).join(" ／ ");
+      card.appendChild(meta);
+      const p=document.createElement("p");p.className="mikata-summary";p.textContent=e.summary||"";card.appendChild(p);
+      if(e.highlights){const hp=document.createElement("p");hp.className="mikata-summary";const b=document.createElement("strong");b.textContent="見どころ：";hp.appendChild(b);hp.appendChild(document.createTextNode(e.highlights));card.appendChild(hp);}
+      (e.related||[]).forEach(r=>{const rp=document.createElement("p");rp.appendChild(mikataEncyLink(r));card.appendChild(rp);});
+      if(e.source_url){const sp=document.createElement("p");const a=document.createElement("a");a.href=e.source_url;a.target="_blank";a.rel="noopener";a.textContent="出典："+(e.source_name||e.source_url);sp.appendChild(a);card.appendChild(sp);}
+      grid.appendChild(card);
+    });
+    body.appendChild(grid);
+  };
+  if(mikataCat==="すべて"||mikataCat==="曼荼羅")renderItems("奈良関係の曼荼羅",mandala,"曼荼羅");
+  if(mikataCat==="すべて"||mikataCat==="仏像・仏教美術")renderItems("仏像・仏教美術",art,"仏像・仏教美術");
+  favRefreshStars();
+}
+document.getElementById("mikataSearch").addEventListener("input",renderMikata);
+document.getElementById("mikataBtn").addEventListener("click",()=>{
+  const panel=document.getElementById("mikataPanel");panel.hidden=!panel.hidden;
+  document.getElementById("mikataBtn").setAttribute("aria-expanded",String(!panel.hidden));
+  if(!panel.hidden){loadMikata();panel.scrollIntoView({behavior:"smooth",block:"start"});}
+});
+
 </script>
 </body>
 </html>
