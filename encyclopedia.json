@@ -102,7 +102,9 @@
    "source_name": "各社寺公式サイト等（URL未確認）",
    "source_url": "",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Asukadera%2C_koudou-ato.jpg/500px-Asukadera%2C_koudou-ato.jpg",
-   "image_credit": "飛鳥寺講堂跡。蘇我馬子が造営した飛鳥寺の跡に、現在の飛鳥寺が建ちます（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）"
+   "image_credit": "飛鳥寺講堂跡。蘇我馬子が造営した飛鳥寺の跡に、現在の飛鳥寺が建ちます（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）",
+   "lat": 34.4786718,
+   "lng": 135.820198
   },
   {
    "name": "安倍文殊院",
@@ -120,7 +122,9 @@
     "安倍晴明"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5037932,
+   "lng": 135.8417544
   },
   {
    "name": "甘樫丘遺跡群",
@@ -242,7 +246,9 @@
     "七支刀"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5976962,
+   "lng": 135.851874
   },
   {
    "name": "宇陀松山城跡",
@@ -328,7 +334,9 @@
     "浄土庭園"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6954027,
+   "lng": 135.9152006
   },
   {
    "name": "大伴家持",
@@ -412,7 +420,9 @@
     "石上神宮"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5287534,
+   "lng": 135.8517574
   },
   {
    "name": "岡寺",
@@ -430,7 +440,9 @@
     "西国三十三所"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4716806,
+   "lng": 135.8283148
   },
   {
    "name": "乙女山古墳",
@@ -518,7 +530,9 @@
     "飛鳥寺"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4878022,
+   "lng": 135.7884958
   },
   {
    "name": "春日大歳神木簡",
@@ -555,7 +569,9 @@
    "source_name": "春日大社公式サイト",
    "source_url": "https://www.kasugataisha.or.jp/",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Kasuga-taisha%2C_chumon-3.jpg/500px-Kasuga-taisha%2C_chumon-3.jpg",
-   "image_credit": "春日大社中門（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）"
+   "image_credit": "春日大社中門（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）",
+   "lat": 34.6805063,
+   "lng": 135.8460746
   },
   {
    "name": "葛城の古墳（屋敷山・室宮山）",
@@ -660,7 +676,9 @@
     "蘇我馬子"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.677802,
+   "lng": 135.831327
   },
   {
    "name": "鑑真",
@@ -783,7 +801,9 @@
    "source_name": "各社寺公式サイト等（URL未確認）",
    "source_url": "",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Kinpusenji_Yoshino_Nara02n4272.jpg/500px-Kinpusenji_Yoshino_Nara02n4272.jpg",
-   "image_credit": "吉野・金峯山寺蔵王堂。現存建物は天正20年（1592年）の再建（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）"
+   "image_credit": "吉野・金峯山寺蔵王堂。現存建物は天正20年（1592年）の再建（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）",
+   "lat": 34.3690666,
+   "lng": 135.8590627
   },
   {
    "name": "行基",
@@ -975,7 +995,9 @@
    "source_name": "各社寺公式サイト等（URL未確認）",
    "source_url": "",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Kofuku-ji%2C_gaikan-2.jpg/500px-Kofuku-ji%2C_gaikan-2.jpg",
-   "image_credit": "興福寺東金堂・五重塔。五重塔の現存建物は応永33年（1426年）の再建とされる（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）"
+   "image_credit": "興福寺東金堂・五重塔。五重塔の現存建物は応永33年（1426年）の再建とされる（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）",
+   "lat": 34.6840903,
+   "lng": 135.8360457
   },
   {
    "name": "光明皇后",
@@ -1320,7 +1342,9 @@
     "神仏習合"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4915429,
+   "lng": 135.8518224
   },
   {
    "name": "新薬師寺",
@@ -1531,7 +1555,9 @@
     "葛城"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5159748,
+   "lng": 135.6948376
   },
   {
    "name": "高取城跡",
@@ -1619,7 +1645,9 @@
     "聖徳太子"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4699277,
+   "lng": 135.8179119
   },
   {
    "name": "龍田大社",
@@ -1688,7 +1716,9 @@
     "興福寺"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4656409,
+   "lng": 135.8614119
   },
   {
    "name": "大官大寺跡",
@@ -1740,7 +1770,9 @@
     "信貴山縁起絵巻"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6091783,
+   "lng": 135.6702642
   },
   {
    "name": "筒井順慶墓とされる場所",
@@ -1776,7 +1808,9 @@
     "西国三十三所"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.426149,
+   "lng": 135.8096682
   },
   {
    "name": "天武・持統天皇陵（野口王墓古墳）",
@@ -1814,7 +1848,9 @@
    "source_name": "各社寺公式サイト等（URL未確認）",
    "source_url": "",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Toshodaiji_Nara_Nara_pref14n4065.jpg/500px-Toshodaiji_Nara_Nara_pref14n4065.jpg",
-   "image_credit": "唐招提寺礼堂。現在の建物は鎌倉時代の再建。唐招提寺は鑑真が開いた戒律の道場（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）"
+   "image_credit": "唐招提寺礼堂。現在の建物は鎌倉時代の再建。唐招提寺は鑑真が開いた戒律の道場（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）",
+   "lat": 34.6757374,
+   "lng": 135.7853483
   },
   {
    "name": "東大寺",
@@ -1834,7 +1870,9 @@
    "source_name": "各社寺公式サイト等（URL未確認）",
    "source_url": "",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Todaiji07s3200.jpg/500px-Todaiji07s3200.jpg",
-   "image_credit": "東大寺大仏殿。現在の建物は江戸時代の再建で、奈良時代の規模より小さい（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）"
+   "image_credit": "東大寺大仏殿。現在の建物は江戸時代の再建で、奈良時代の規模より小さい（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）",
+   "lat": 34.6882437,
+   "lng": 135.8397568
   },
   {
    "name": "東大寺大仏",
@@ -2111,7 +2149,9 @@
     "西国三十三所"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5350901,
+   "lng": 135.9067332
   },
   {
    "name": "埴輪",
@@ -2214,7 +2254,9 @@
     "平城宮跡"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5898065,
+   "lng": 135.7479519
   },
   {
    "name": "笛吹神社古墳",
@@ -2409,7 +2451,9 @@
     "斑鳩"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6232794,
+   "lng": 135.745632
   },
   {
    "name": "宝来山古墳（垂仁天皇陵）",
@@ -2446,7 +2490,9 @@
    "source_name": "各社寺公式サイト等（URL未確認）",
    "source_url": "",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Five-storied_Pagoda_-_H%C5%8Dry%C5%AB-ji_-_Ikaruga%2C_Nara%2C_Japan_-_DSC07559.jpg/500px-Five-storied_Pagoda_-_H%C5%8Dry%C5%AB-ji_-_Ikaruga%2C_Nara%2C_Japan_-_DSC07559.jpg",
-   "image_credit": "法隆寺五重塔。斑鳩に建つ現存最古級の木造塔です（出典: Wikimedia Commons、Daderot、CC0 1.0）"
+   "image_credit": "法隆寺五重塔。斑鳩に建つ現存最古級の木造塔です（出典: Wikimedia Commons、Daderot、CC0 1.0）",
+   "lat": 34.614013,
+   "lng": 135.7360432
   },
   {
    "name": "法隆寺金堂壁画",
@@ -2481,7 +2527,9 @@
     "斑鳩"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.621262,
+   "lng": 135.7392684
   },
   {
    "name": "ホケノ山古墳",
@@ -2533,7 +2581,9 @@
     "平城宮跡"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6922316,
+   "lng": 135.8043784
   },
   {
    "name": "本多忠勝関係墓所",
@@ -2740,7 +2790,9 @@
     "女人高野"
    ],
    "source_name": "各社寺公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5379679,
+   "lng": 136.0406198
   },
   {
    "name": "メスリ山古墳",
@@ -2849,7 +2901,9 @@
    "source_name": "各社寺公式サイト等（URL未確認）",
    "source_url": "",
    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Yakushi-ji%2C_kondou-3.jpg/500px-Yakushi-ji%2C_kondou-3.jpg",
-   "image_credit": "薬師寺金堂（奈良市西ノ京）。薬師寺は藤原京から平城京へ移った（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）"
+   "image_credit": "薬師寺金堂（奈良市西ノ京）。薬師寺は藤原京から平城京へ移った（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）",
+   "lat": 34.6685633,
+   "lng": 135.7845628
   },
   {
    "name": "柳本古墳群",
@@ -6973,7 +7027,9 @@
     "春日若宮おん祭"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6196936,
+   "lng": 135.8078385
   },
   {
    "name": "率川神社",
@@ -6988,7 +7044,9 @@
     "大神神社"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.68132,
+   "lng": 135.825709
   },
   {
    "name": "漢國神社",
@@ -7001,7 +7059,9 @@
    "highlights": "饅頭の祖神を祀る林神社、秋の例祭の神輿渡御",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6835164,
+   "lng": 135.825305
   },
   {
    "name": "手向山八幡宮",
@@ -7016,7 +7076,9 @@
     "東大寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6878525,
+   "lng": 135.8447215
   },
   {
    "name": "氷室神社",
@@ -7032,7 +7094,9 @@
     "奈良国立博物館"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6843088,
+   "lng": 135.837848
   },
   {
    "name": "崇道天皇社",
@@ -7045,7 +7109,9 @@
    "highlights": "早良親王を祀る御霊信仰の社、静かな杜",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6735844,
+   "lng": 135.8334406
   },
   {
    "name": "奈良豆比古神社",
@@ -7060,7 +7126,9 @@
     "春日大社"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.7043562,
+   "lng": 135.8339665
   },
   {
    "name": "添御縣坐神社",
@@ -7073,7 +7141,9 @@
    "highlights": "平城宮跡に近い式内社、集落の氏神",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.7044403,
+   "lng": 135.7958667
   },
   {
    "name": "往馬大社",
@@ -7086,7 +7156,9 @@
    "highlights": "火祭りと松明行事、生駒山麓の社殿",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6783097,
+   "lng": 135.7037568
   },
   {
    "name": "矢田坐久志玉比古神社",
@@ -7101,7 +7173,9 @@
     "矢田寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6518292,
+   "lng": 135.7480565
   },
   {
    "name": "賣太神社",
@@ -7116,7 +7190,9 @@
     "太安万侶"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6393183,
+   "lng": 135.7966888
   },
   {
    "name": "夜都伎神社",
@@ -7132,7 +7208,9 @@
     "石上神宮"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5836597,
+   "lng": 135.8483406
   },
   {
    "name": "和爾下神社",
@@ -7147,7 +7225,9 @@
     "山の辺の道"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6201167,
+   "lng": 135.8351411
   },
   {
    "name": "穴師坐兵主神社",
@@ -7189,7 +7269,9 @@
    "highlights": "崇神天皇ゆかりの古社、境内の湧き水",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5284212,
+   "lng": 135.9604552
   },
   {
    "name": "宇太水分神社",
@@ -7202,7 +7284,9 @@
    "highlights": "国宝の本殿三棟、水分神の祭祀",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5234621,
+   "lng": 135.9530291
   },
   {
    "name": "葛木御歳神社",
@@ -7228,7 +7312,9 @@
    "highlights": "高天原伝承の地、杉の巨木の神域",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4181138,
+   "lng": 135.6959341
   },
   {
    "name": "一言主神社",
@@ -7241,7 +7327,9 @@
    "highlights": "一言の願いを聞くと伝わる神、雄略天皇の故事",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4457254,
+   "lng": 135.7125426
   },
   {
    "name": "鴨都波神社",
@@ -7256,7 +7344,9 @@
     "高鴨神社"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4601676,
+   "lng": 135.732835
   },
   {
    "name": "葛木坐火雷神社",
@@ -7282,7 +7372,9 @@
    "highlights": "倭文氏の氏神、織物ゆかりの地",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.530695,
+   "lng": 135.6890154
   },
   {
    "name": "畝傍山口神社",
@@ -7310,7 +7402,9 @@
    "highlights": "天香山の山頂の社、占いの神の伝承",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4972369,
+   "lng": 135.8182638
   },
   {
    "name": "耳成山口神社",
@@ -7355,7 +7449,9 @@
     "檜隈寺跡"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4568376,
+   "lng": 135.8028632
   },
   {
    "name": "勝手神社",
@@ -7370,7 +7466,9 @@
     "金峯山寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.3645908,
+   "lng": 135.8625968
   },
   {
    "name": "吉野神宮",
@@ -7385,7 +7483,9 @@
     "後醍醐天皇塔尾陵"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.3846331,
+   "lng": 135.8455058
   },
   {
    "name": "村屋神社",
@@ -7400,7 +7500,9 @@
     "大神神社"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5482864,
+   "lng": 135.8174725
   },
   {
    "name": "池坐朝霧黄幡比売神社",
@@ -7428,7 +7530,9 @@
     "唐古・鍵遺跡"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5838055,
+   "lng": 135.7644421
   },
   {
    "name": "斑鳩神社",
@@ -7444,7 +7548,9 @@
     "聖徳太子"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6178197,
+   "lng": 135.7369932
   },
   {
    "name": "平群坐紀氏神社",
@@ -7457,7 +7563,9 @@
    "highlights": "紀氏の氏神、平群谷の古社",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6356958,
+   "lng": 135.7034986
   },
   {
    "name": "片岡坐神社",
@@ -7500,7 +7608,9 @@
     "馬見古墳群"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5545151,
+   "lng": 135.7393756
   },
   {
    "name": "門僕神社",
@@ -7513,7 +7623,9 @@
    "highlights": "曽爾高原麓の山里の古社",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5129512,
+   "lng": 136.1263053
   },
   {
    "name": "御霊神社",
@@ -7526,7 +7638,9 @@
    "highlights": "井上内親王を祀る御霊信仰の社",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.3759844,
+   "lng": 135.7420434
   },
   {
    "name": "十輪院",
@@ -7541,7 +7655,9 @@
     "元興寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6763419,
+   "lng": 135.8332388
   },
   {
    "name": "福智院",
@@ -7557,7 +7673,9 @@
     "十輪院"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6769853,
+   "lng": 135.8353145
   },
   {
    "name": "称名寺",
@@ -7570,7 +7688,9 @@
    "highlights": "阿弥陀如来像、ならまち南の浄土宗寺院",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6870111,
+   "lng": 135.8247042
   },
   {
    "name": "伝香寺",
@@ -7583,7 +7703,9 @@
    "highlights": "散り椿、筒井順慶ゆかりの寺",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6806285,
+   "lng": 135.8257577
   },
   {
    "name": "帯解寺",
@@ -7596,7 +7718,9 @@
    "highlights": "安産祈願の子安地蔵",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6448974,
+   "lng": 135.8267269
   },
   {
    "name": "興福院",
@@ -7612,7 +7736,9 @@
     "海龍王寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6942732,
+   "lng": 135.8223288
   },
   {
    "name": "弘仁寺",
@@ -7627,7 +7753,9 @@
     "空海（奈良関係）"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6287112,
+   "lng": 135.8535725
   },
   {
    "name": "円照寺",
@@ -7642,7 +7770,9 @@
     "帯解寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6445602,
+   "lng": 135.8395174
   },
   {
    "name": "竹林寺",
@@ -7658,7 +7788,9 @@
     "行基墓（竹林寺）"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6724932,
+   "lng": 135.7031476
   },
   {
    "name": "慈光院",
@@ -7671,7 +7803,9 @@
    "highlights": "片桐石州の茶道の寺、借景庭園",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6315579,
+   "lng": 135.758749
   },
   {
    "name": "松尾寺",
@@ -7684,7 +7818,9 @@
    "highlights": "日本最古の厄除け霊場と伝わる観音",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6354256,
+   "lng": 135.7272867
   },
   {
    "name": "矢田寺",
@@ -7699,7 +7835,9 @@
     "矢田坐久志玉比古神社"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6494922,
+   "lng": 135.7364881
   },
   {
    "name": "額安寺",
@@ -7729,7 +7867,9 @@
     "郡山城跡"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6486645,
+   "lng": 135.77645
   },
   {
    "name": "長岳寺",
@@ -7745,7 +7885,9 @@
     "空海（奈良関係）"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5609693,
+   "lng": 135.8520599
   },
   {
    "name": "大野寺",
@@ -7760,7 +7902,9 @@
     "室生寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5626852,
+   "lng": 136.015676
   },
   {
    "name": "佛隆寺",
@@ -7790,7 +7934,9 @@
     "室生寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5637672,
+   "lng": 135.9833556
   },
   {
    "name": "九品寺",
@@ -7803,7 +7949,9 @@
    "highlights": "九体の阿弥陀像、彼岸花の名所",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.453927,
+   "lng": 135.712386
   },
   {
    "name": "吉祥草寺",
@@ -7816,7 +7964,9 @@
    "highlights": "役小角生誕地と伝わる寺",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4610645,
+   "lng": 135.7486633
   },
   {
    "name": "船宿寺",
@@ -7829,7 +7979,9 @@
    "highlights": "ツツジの寺、十一面観音",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4125079,
+   "lng": 135.7220592
   },
   {
    "name": "石光寺",
@@ -7844,7 +7996,9 @@
     "当麻寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5233827,
+   "lng": 135.6950479
   },
   {
    "name": "久米寺",
@@ -7859,7 +8013,9 @@
     "橿原神宮"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.484233,
+   "lng": 135.7912688
   },
   {
    "name": "称念寺",
@@ -7872,7 +8028,9 @@
    "highlights": "今井町の寺内町の中心、町並み散策",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5060757,
+   "lng": 135.7856068
   },
   {
    "name": "正蓮寺大日堂",
@@ -7902,7 +8060,9 @@
     "金峯山寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.361173,
+   "lng": 135.8632842
   },
   {
    "name": "竹林院",
@@ -7917,7 +8077,9 @@
     "金峯山寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.3602705,
+   "lng": 135.8628548
   },
   {
    "name": "如意輪寺",
@@ -7932,7 +8094,9 @@
     "吉野神宮"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.3647129,
+   "lng": 135.8675653
   },
   {
    "name": "東南院",
@@ -7947,7 +8111,9 @@
     "金峯山寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.365741,
+   "lng": 135.861452
   },
   {
    "name": "龍泉寺",
@@ -7962,7 +8128,9 @@
     "修験道と大峯奥駈道、吉野から熊野へ続く修行の道"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.2697028,
+   "lng": 135.8798747
   },
   {
    "name": "大峯山寺",
@@ -7977,7 +8145,9 @@
     "紀伊山地の霊場と参詣道"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.2532398,
+   "lng": 135.9400286
   },
   {
    "name": "金剛山転法輪寺",
@@ -7990,7 +8160,9 @@
    "highlights": "金剛山山頂の寺、葛城修験の要衝",
    "related": [],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4200792,
+   "lng": 135.6715246
   },
   {
    "name": "秦楽寺",
@@ -8018,7 +8190,9 @@
     "池坐朝霧黄幡比売神社"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5675122,
+   "lng": 135.8097696
   },
   {
    "name": "吉田寺",
@@ -8033,7 +8207,9 @@
     "法隆寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6094473,
+   "lng": 135.7350118
   },
   {
    "name": "千光寺",
@@ -8048,7 +8224,9 @@
     "朝護孫子寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6558764,
+   "lng": 135.6825511
   },
   {
    "name": "達磨寺",
@@ -8064,7 +8242,9 @@
     "松永久秀墓（達磨寺）"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5899792,
+   "lng": 135.7066312
   },
   {
    "name": "百済寺",
@@ -8079,7 +8259,9 @@
     "馬見古墳群"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.54407,
+   "lng": 135.76318
   },
   {
    "name": "世尊寺",
@@ -8108,7 +8290,9 @@
     "高取城跡"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4521947,
+   "lng": 135.7985438
   },
   {
    "name": "前鬼小仲坊",
@@ -8138,7 +8322,9 @@
     "室生寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5834205,
+   "lng": 136.0463387
   },
   {
    "name": "圓證寺",
@@ -8153,7 +8339,9 @@
     "志賀直哉と奈良・高畑"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6929622,
+   "lng": 135.733658
   },
   {
    "name": "洞泉寺",
@@ -8168,7 +8356,9 @@
     "郡山城跡"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6454831,
+   "lng": 135.7851419
   },
   {
    "name": "喜蔵院",
@@ -8183,7 +8373,9 @@
     "金峯山寺"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.3623842,
+   "lng": 135.8634285
   },
   {
    "name": "推古天皇",
@@ -10702,7 +10894,9 @@
     "宇陀松山城下町"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4782984,
+   "lng": 135.9240353
   },
   {
    "name": "八咫烏神社",
@@ -10717,7 +10911,9 @@
     "墨坂神社"
    ],
    "source_name": "",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5028207,
+   "lng": 135.9466384
   },
   {
    "name": "立里荒神社",
@@ -11346,7 +11542,9 @@
     "平城京"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.6900316,
+   "lng": 135.8015609
   },
   {
    "name": "穴栗神社",
@@ -11376,7 +11574,9 @@
     "穴栗神社"
    ],
    "source_name": "奈良県神社庁「奈良県の神社」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja.html",
+   "lat": 34.6635721,
+   "lng": 135.842556
   },
   {
    "name": "夜支布山口神社",
@@ -11392,7 +11592,9 @@
     "柳生"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.7028537,
+   "lng": 135.9294368
   },
   {
    "name": "赤穂神社",
@@ -11408,7 +11610,9 @@
     "新薬師寺"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.6767914,
+   "lng": 135.8425715
   },
   {
    "name": "嶋田神社",
@@ -11423,7 +11627,9 @@
     "平城京"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.6475584,
+   "lng": 135.8456024
   },
   {
    "name": "御前原石立命神社",
@@ -11438,7 +11644,9 @@
     "穴栗神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.6567134,
+   "lng": 135.8409182
   },
   {
    "name": "天石立神社",
@@ -11454,7 +11662,9 @@
     "柳生"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.7269314,
+   "lng": 135.959164
   },
   {
    "name": "佐紀神社",
@@ -11486,7 +11696,9 @@
     "喜光寺"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.6856595,
+   "lng": 135.7784921
   },
   {
    "name": "登彌神社",
@@ -11564,7 +11776,9 @@
     "興福寺"
    ],
    "source_name": "奈良市ホームページ「奈良町の祭礼」",
-   "source_url": "https://www.city.nara.lg.jp/site/naramachi/247536.html"
+   "source_url": "https://www.city.nara.lg.jp/site/naramachi/247536.html",
+   "lat": 34.6818961,
+   "lng": 135.8301993
   },
   {
    "name": "菅田比売神社",
@@ -11579,7 +11793,9 @@
     "筒井城跡"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.6217258,
+   "lng": 135.7842188
   },
   {
    "name": "菅田神社",
@@ -11610,7 +11826,9 @@
     "柳澤吉保"
    ],
    "source_name": "大和郡山市観光協会「柳澤神社」",
-   "source_url": "https://www.yk-kankou.jp/spotDetail2.html"
+   "source_url": "https://www.yk-kankou.jp/spotDetail2.html",
+   "lat": 34.651608,
+   "lng": 135.7793226
   },
   {
    "name": "推古神社",
@@ -11640,7 +11858,9 @@
     "郡山城跡"
    ],
    "source_name": "奈良県神社庁「奈良県の神社」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja03.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja03.html",
+   "lat": 34.6445354,
+   "lng": 135.782509
   },
   {
    "name": "和爾坐赤阪比古神社",
@@ -11686,7 +11906,9 @@
     "奈良豆比古神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.6233039,
+   "lng": 135.8297702
   },
   {
    "name": "水口神社（天理市渋谷町）",
@@ -11747,7 +11969,9 @@
     "大和神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.5618766,
+   "lng": 135.8208317
   },
   {
    "name": "白堤神社",
@@ -11762,7 +11986,9 @@
     "山の辺の道"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.5706762,
+   "lng": 135.827594
   },
   {
    "name": "石上市神社",
@@ -11809,7 +12035,9 @@
     "山の辺の道"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.5383289,
+   "lng": 135.8547131
   },
   {
    "name": "他田坐天照御魂神社",
@@ -11856,7 +12084,9 @@
     "三輪山"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.5308601,
+   "lng": 135.8542954
   },
   {
    "name": "忍坂坐生根神社",
@@ -11888,7 +12118,9 @@
     "初瀬"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.5297505,
+   "lng": 135.9060517
   },
   {
    "name": "等彌神社",
@@ -11904,7 +12136,9 @@
     "神武天皇"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.5062035,
+   "lng": 135.8540974
   },
   {
    "name": "綱越神社",
@@ -12395,7 +12629,9 @@
     "田原本町"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.5614621,
+   "lng": 135.7723338
   },
   {
    "name": "鏡作伊多神社",
@@ -12425,7 +12661,9 @@
     "鏡作坐天照御魂神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.5622171,
+   "lng": 135.7970075
   },
   {
    "name": "多坐弥志理都比古神社",
@@ -12502,7 +12740,9 @@
     "糸井神社"
    ],
    "source_name": "奈良県神社庁「奈良県の神社」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja05.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja05.html",
+   "lat": 34.5946615,
+   "lng": 135.7658132
   },
   {
    "name": "鏡作神社（三宅町石見）",
@@ -12685,7 +12925,9 @@
     "王寺町"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.5800745,
+   "lng": 135.6987313
   },
   {
    "name": "片岡神社（王寺町本町）",
@@ -12700,7 +12942,9 @@
     "片岡坐神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.5895738,
+   "lng": 135.7049812
   },
   {
    "name": "龍田神社",
@@ -12948,7 +13192,9 @@
     "生駒市"
    ],
    "source_name": "奈良県神社庁「奈良県の神社」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja02.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja02.html",
+   "lat": 34.7169033,
+   "lng": 135.7041744
   },
   {
    "name": "天忍穂耳神社",
@@ -12978,7 +13224,9 @@
     "香芝市"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.5609683,
+   "lng": 135.6957541
   },
   {
    "name": "大坂山口神社（香芝市穴虫）",
@@ -12994,7 +13242,9 @@
     "香芝市"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.545297,
+   "lng": 135.6852372
   },
   {
    "name": "鹿島神社（香芝市西下田）",
@@ -13024,7 +13274,9 @@
     "葛木坐火雷神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.5088422,
+   "lng": 135.7104173
   },
   {
    "name": "調田坐一事尼古神社",
@@ -13116,7 +13368,9 @@
     "倭文神社"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.530695,
+   "lng": 135.6890154
   },
   {
    "name": "角刺神社",
@@ -13146,7 +13400,9 @@
     "大和高田市"
    ],
    "source_name": "大和国の式内社一覧（Wikipedia）",
-   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧"
+   "source_url": "http://ja.wikipedia.org/wiki/大和国の式内社一覧",
+   "lat": 34.5079686,
+   "lng": 135.7425712
   },
   {
    "name": "天神社（大和高田市三和町）",
@@ -13176,7 +13432,9 @@
     "春日大社"
    ],
    "source_name": "奈良県神社庁「奈良県の神社」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja10.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja10.html",
+   "lat": 34.5107089,
+   "lng": 135.7417123
   },
   {
    "name": "多太神社",
@@ -13420,7 +13678,9 @@
     "室生寺"
    ],
    "source_name": "奈良県神社庁「宇陀市・宇陀郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja07.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja07.html",
+   "lat": 34.5349683,
+   "lng": 136.0471516
   },
   {
    "name": "都賀那伎神社",
@@ -13751,7 +14011,9 @@
    "highlights": "河原屋の氏神",
    "related": [],
    "source_name": "奈良県神社庁「吉野郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html",
+   "lat": 34.3939746,
+   "lng": 135.8688181
   },
   {
    "name": "鷲尾神社",
@@ -13797,7 +14059,9 @@
     "吉野宮"
    ],
    "source_name": "奈良県神社庁「吉野郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html",
+   "lat": 34.3830338,
+   "lng": 135.9246442
   },
   {
    "name": "國樔八坂神社",
@@ -14228,7 +14492,9 @@
     "天河大弁財天社"
    ],
    "source_name": "奈良県神社庁「吉野郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html",
+   "lat": 34.2448768,
+   "lng": 135.859263
   },
   {
    "name": "伊波多神社",
@@ -14417,7 +14683,9 @@
    "highlights": "玉垣内の氏神",
    "related": [],
    "source_name": "奈良県神社庁「吉野郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html",
+   "lat": 33.9726243,
+   "lng": 135.7363978
   },
   {
    "name": "国常立神社（十津川村小坪瀬）",
@@ -14469,7 +14737,9 @@
    "highlights": "内野の氏神",
    "related": [],
    "source_name": "奈良県神社庁「吉野郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html",
+   "lat": 34.0385225,
+   "lng": 135.704774
   },
   {
    "name": "足谷神社",
@@ -14495,7 +14765,9 @@
    "highlights": "南朝、北山宮、長禄の変",
    "related": [],
    "source_name": "奈良県神社庁「吉野郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html",
+   "lat": 34.1412383,
+   "lng": 136.0112674
   },
   {
    "name": "天ヶ瀬八阪神社",
@@ -14523,7 +14795,9 @@
     "北山宮"
    ],
    "source_name": "奈良県神社庁「吉野郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html",
+   "lat": 34.148574,
+   "lng": 136.0149499
   },
   {
    "name": "八幡神社（上北山村白川）",
@@ -14707,7 +14981,9 @@
    "highlights": "水分信仰、平野の氏神",
    "related": [],
    "source_name": "奈良県神社庁「吉野郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html",
+   "lat": 34.447671,
+   "lng": 136.0644293
   },
   {
    "name": "日之前神社",
@@ -14759,7 +15035,9 @@
    "highlights": "木津の氏神",
    "related": [],
    "source_name": "奈良県神社庁「吉野郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html",
+   "lat": 34.4238379,
+   "lng": 136.0385486
   },
   {
    "name": "蛭子神社（東吉野村鷲家）",
@@ -14798,7 +15076,9 @@
    "highlights": "明神池、役行者伝承、大峯奥駈道",
    "related": [],
    "source_name": "奈良県神社庁「吉野郡」",
-   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html"
+   "source_url": "https://www.naraken-jinjacho.jp/jinja13.html",
+   "lat": 34.0324579,
+   "lng": 135.9567932
   },
   {
    "name": "住吉神社（下北山村寺垣内）",
@@ -14813,7 +15093,9 @@
     "池神社"
    ],
    "source_name": "八百万の神「吉野郡下北山村」",
-   "source_url": "https://yaokami.jp/nara/a29450/"
+   "source_url": "https://yaokami.jp/nara/a29450/",
+   "lat": 34.0106623,
+   "lng": 135.9490705
   },
   {
    "name": "弥山神社",
@@ -14887,7 +15169,9 @@
     "宇智神社"
    ],
    "source_name": "奈良県神社庁「五條市」",
-   "source_url": "https://naraken-jinjacho.jp/jinja12.html"
+   "source_url": "https://naraken-jinjacho.jp/jinja12.html",
+   "lat": 34.3614288,
+   "lng": 135.706908
   },
   {
    "name": "丹生川神社",
@@ -15036,7 +15320,9 @@
     "薬師寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6679125,
+   "lng": 135.8127286
   },
   {
    "name": "芳徳寺",
@@ -15051,7 +15337,9 @@
     "円成寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.7316443,
+   "lng": 135.95388
   },
   {
    "name": "五劫院",
@@ -15067,7 +15355,9 @@
     "興福寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.694545,
+   "lng": 135.8381476
   },
   {
    "name": "誕生寺（奈良市三棟町）",
@@ -15098,7 +15388,9 @@
     "東大寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6922029,
+   "lng": 135.8405994
   },
   {
    "name": "龍松院（東大寺）",
@@ -15128,7 +15420,9 @@
     "東大寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6868929,
+   "lng": 135.8395929
   },
   {
    "name": "持宝院（東大寺）",
@@ -15158,7 +15452,9 @@
     "興福寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6817547,
+   "lng": 135.8335727
   },
   {
    "name": "一之室院（西大寺）",
@@ -15233,7 +15529,9 @@
     "興福寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6846756,
+   "lng": 135.8250088
   },
   {
    "name": "感徳寺（奈良市高畑町）",
@@ -15249,7 +15547,9 @@
     "春日大社"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6768265,
+   "lng": 135.8437354
   },
   {
    "name": "元薬寺（奈良市上深川町）",
@@ -15521,7 +15821,9 @@
     "石上神宮"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6256998,
+   "lng": 135.9004917
   },
   {
    "name": "霊仙寺（天理市森本町）",
@@ -15672,7 +15974,9 @@
     "中宮寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6130767,
+   "lng": 135.7341976
   },
   {
    "name": "中院（法隆寺）",
@@ -15688,7 +15992,9 @@
     "中宮寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6135835,
+   "lng": 135.7330198
   },
   {
    "name": "宝珠院（法隆寺）",
@@ -15704,7 +16010,9 @@
     "中宮寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6139003,
+   "lng": 135.7329504
   },
   {
    "name": "宝光院（法隆寺）",
@@ -15720,7 +16028,9 @@
     "中宮寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6128662,
+   "lng": 135.7347395
   },
   {
    "name": "実相院（法隆寺）",
@@ -15736,7 +16046,9 @@
     "中宮寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.6145461,
+   "lng": 135.7329927
   },
   {
    "name": "普門院（法隆寺）",
@@ -15782,7 +16094,9 @@
     "朝護孫子寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.60951,
+   "lng": 135.6688984
   },
   {
    "name": "信貴山千手院",
@@ -16084,7 +16398,9 @@
     "秦楽寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5851522,
+   "lng": 135.7767328
   },
   {
    "name": "南陽寺（川西町吐田）",
@@ -16324,7 +16640,9 @@
     "当麻寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5107867,
+   "lng": 135.7415461
   },
   {
    "name": "弥勒寺（大和高田市土庫）",
@@ -16369,7 +16687,9 @@
     "当麻寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5158781,
+   "lng": 135.6957033
   },
   {
    "name": "當麻寺奥院",
@@ -16445,7 +16765,9 @@
     "金剛山転法輪寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4222909,
+   "lng": 135.701095
   },
   {
    "name": "極楽寺（御所市極楽寺）",
@@ -16461,7 +16783,9 @@
     "一言主神社"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4227708,
+   "lng": 135.7074637
   },
   {
    "name": "葛城寺（御所市稲宿）",
@@ -16522,7 +16846,9 @@
     "大神神社"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.536686,
+   "lng": 135.855063
   },
   {
    "name": "大念寺（桜井市大福）",
@@ -16567,7 +16893,9 @@
     "長谷寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5329258,
+   "lng": 135.9097449
   },
   {
    "name": "平等寺（桜井市三輪）",
@@ -16582,7 +16910,9 @@
     "大神神社"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5267803,
+   "lng": 135.8542973
   },
   {
    "name": "石位寺（桜井市忍阪）",
@@ -16613,7 +16943,9 @@
     "橿原神宮"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.5028087,
+   "lng": 135.7971052
   },
   {
    "name": "国分寺（橿原市八木町）",
@@ -16843,7 +17175,9 @@
     "壺阪寺"
    ],
    "source_name": "各自治体・観光公式サイト等（URL未確認）",
-   "source_url": ""
+   "source_url": "",
+   "lat": 34.4516934,
+   "lng": 135.796976
   },
   {
    "name": "大願寺",
@@ -16890,7 +17224,9 @@
     "万法寺"
    ],
    "source_name": "お寺メイト 宇陀市寺院一覧",
-   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo212Detail.html"
+   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo212Detail.html",
+   "lat": 34.4848629,
+   "lng": 135.9298418
   },
   {
    "name": "万法寺",
@@ -16978,7 +17314,9 @@
    "highlights": "地域の信仰を伝える寺院",
    "related": [],
    "source_name": "お寺メイト 宇陀市寺院一覧",
-   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo212Detail.html"
+   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo212Detail.html",
+   "lat": 34.531653,
+   "lng": 135.9592063
   },
   {
    "name": "西光寺（宇陀市室生無山）",
@@ -17173,7 +17511,9 @@
    "highlights": "地域の信仰を伝える寺院",
    "related": [],
    "source_name": "全国寺院ドットコム 御杖村寺院一覧",
-   "source_url": "https://jiin.jpn.com/temples/%e5%a5%88%e8%89%af%e7%9c%8c/%e5%be%a1%e6%9d%96%e6%9d%91/"
+   "source_url": "https://jiin.jpn.com/temples/%e5%a5%88%e8%89%af%e7%9c%8c/%e5%be%a1%e6%9d%96%e6%9d%91/",
+   "lat": 34.4904961,
+   "lng": 136.1667525
   },
   {
    "name": "観音寺（御杖村桃俣）",
@@ -17345,7 +17685,9 @@
    "highlights": "地域の信仰を伝える寺院",
    "related": [],
    "source_name": "吉野ビジターズビューロー 観光スポット",
-   "source_url": "https://www.yoshino-kankou.jp/spot/temple/"
+   "source_url": "https://www.yoshino-kankou.jp/spot/temple/",
+   "lat": 34.3709997,
+   "lng": 135.8573413
   },
   {
    "name": "大日寺（吉野町吉野山）",
@@ -17595,7 +17937,9 @@
     "瀧上寺"
    ],
    "source_name": "下市町公式サイト 下市町寺院一覧表",
-   "source_url": "https://www.town.shimoichi.lg.jp/0000000233.html"
+   "source_url": "https://www.town.shimoichi.lg.jp/0000000233.html",
+   "lat": 34.3698741,
+   "lng": 135.7879492
   },
   {
    "name": "瀧上寺",
@@ -17805,7 +18149,9 @@
    "highlights": "地域の信仰を伝える寺院",
    "related": [],
    "source_name": "寺院データブック 天川村寺院一覧",
-   "source_url": "https://tera.tabidb.jp/nara/tenkawa/"
+   "source_url": "https://tera.tabidb.jp/nara/tenkawa/",
+   "lat": 34.196343,
+   "lng": 135.8183041
   },
   {
    "name": "西教寺（天川村塩野）",
@@ -17883,7 +18229,9 @@
    "highlights": "地域の信仰を伝える寺院",
    "related": [],
    "source_name": "寺院データブック 天川村寺院一覧",
-   "source_url": "https://tera.tabidb.jp/nara/tenkawa/"
+   "source_url": "https://tera.tabidb.jp/nara/tenkawa/",
+   "lat": 34.2340452,
+   "lng": 135.8458442
   },
   {
    "name": "吉祥寺（天川村南日裏）",
@@ -18013,7 +18361,9 @@
    "highlights": "地域の信仰を伝える寺院",
    "related": [],
    "source_name": "寺院データブック 下北山村寺院一覧",
-   "source_url": "https://tera.tabidb.jp/nara/shimokitayama/"
+   "source_url": "https://tera.tabidb.jp/nara/shimokitayama/",
+   "lat": 34.0378931,
+   "lng": 135.9628504
   },
   {
    "name": "正法寺（下北山村寺垣内）",
@@ -18026,7 +18376,9 @@
    "highlights": "地域の信仰を伝える寺院",
    "related": [],
    "source_name": "寺院データブック 下北山村寺院一覧",
-   "source_url": "https://tera.tabidb.jp/nara/shimokitayama/"
+   "source_url": "https://tera.tabidb.jp/nara/shimokitayama/",
+   "lat": 34.0051091,
+   "lng": 135.9522668
   },
   {
    "name": "瀧巖寺",
@@ -18039,7 +18391,9 @@
    "highlights": "地域の信仰を伝える寺院",
    "related": [],
    "source_name": "寺院データブック 下北山村寺院一覧",
-   "source_url": "https://tera.tabidb.jp/nara/shimokitayama/"
+   "source_url": "https://tera.tabidb.jp/nara/shimokitayama/",
+   "lat": 34.0143714,
+   "lng": 135.9786947
   },
   {
    "name": "林泉寺（上北山村白川）",
@@ -18078,7 +18432,9 @@
    "highlights": "地域の信仰を伝える寺院",
    "related": [],
    "source_name": "八百万の神 上北山村神社・寺院",
-   "source_url": "https://yaokami.jp/nara/a29451/"
+   "source_url": "https://yaokami.jp/nara/a29451/",
+   "lat": 34.1451164,
+   "lng": 136.0128685
   },
   {
    "name": "寶泉寺（上北山村西原）",
@@ -18213,7 +18569,9 @@
     "龍泉寺（東吉野村鷲家）"
    ],
    "source_name": "お寺メイト 東吉野村寺院一覧",
-   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo453Detail.html"
+   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo453Detail.html",
+   "lat": 34.4024403,
+   "lng": 135.9710589
   },
   {
    "name": "龍泉寺（東吉野村鷲家）",
@@ -18267,7 +18625,9 @@
    "highlights": "地域の信仰を伝える寺院",
    "related": [],
    "source_name": "お寺メイト 東吉野村寺院一覧",
-   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo453Detail.html"
+   "source_url": "https://www.bukkyou.com/TSInfo/T_29/City29CNo453Detail.html",
+   "lat": 34.4628607,
+   "lng": 136.0590595
   },
   {
    "name": "宝城院",
