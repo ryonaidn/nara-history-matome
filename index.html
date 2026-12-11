@@ -438,7 +438,7 @@ html,body{overflow-x:hidden;max-width:100%}*{box-sizing:border-box}img,svg,table
 header{background:linear-gradient(rgba(31,69,41,.82),rgba(31,69,41,.82)),url('og-image.png') center/cover no-repeat}
 .chrono-era-head{margin:22px 0 8px;padding:6px 12px;background:var(--green,#1f4529);color:#fff;border-radius:6px;font-size:17px}
 
-/* ===== v4.4 奈良の柿色 ===== */
+/* ===== v4.5 奈良の柿色 ===== */
 :root{--paper:#fff6e8;--surface:#fffaf0;--surface2:#ffedd6;--line:#f0d9b5;--green:#9a4a12;--green2:#c2611a;--accent:#c24e12;--gold:#e8a33d;--ink:#2b1c10;--muted:#6b4a2f}
 body{background:linear-gradient(180deg,#fff3df,#fffaf0 320px);color:var(--ink)}
 a{color:#9a3f0e}
@@ -2448,7 +2448,7 @@ document.getElementById("mikataBtn").addEventListener("click",()=>{
 </script>
 
 <script>
-/* ===== v4.4 表示切替（パネル排他表示）: 上位メニューと記事カテゴリの階層分離 ===== */
+/* ===== v4.5 表示切替（パネル排他表示）: 上位メニューと記事カテゴリの階層分離 ===== */
 (function(){
   var PANELS=[["aiBtn","aiPanel"],["discussBtn","discussionPanel"],["apiGuideBtn","apiGuidePanel"],
     ["textbookBtn","textbookPanel"],["encyBtn","encyPanel"],["favBtn","favPanel"],
@@ -2528,7 +2528,7 @@ document.getElementById("mikataBtn").addEventListener("click",()=>{
 </script>
 
 <script>
-// 散策コース拡張 v4.4: Googleマップ連携＋自作コース
+// 散策コース拡張 v4.5: Googleマップ連携＋自作コース
 (function(){
 function stopName(s){return typeof s==="string"?s:(s.name||"地点");}
 function gUrl(stops){
@@ -2555,10 +2555,42 @@ function enhance(){
   });
   // 自作コース
   var box=document.createElement("div");box.className="course-card";
-  box.innerHTML="<h3>自分でコースを作る</h3><p>地図のマーカーをタップして「コースに追加」、または地図上の任意の場所をタップして立ち寄り先を選べます。下の入力欄に1行に1つずつ書く方法も使えます（保存はこの端末内）。Googleマップの徒歩ルートで開けます。</p>";
+  box.innerHTML="<h3>自分でコースを作る</h3><p>地図の地点マーカーをタップして「コースに追加」で立ち寄り先を選べます（何もない場所は選択できません）。選んだら「最適ルートにする」で移動距離が短い順に並べ替えます。下の入力欄に1行に1つずつ書く方法も使えます（保存はこの端末内）。Googleマップの徒歩ルートで開けます。</p>";
   var mapDiv=document.createElement("div");mapDiv.id="myCourseMap";mapDiv.style.cssText="height:360px;border-radius:12px;margin:10px 0;z-index:0";
   var selList=document.createElement("ol");selList.style.cssText="margin:10px 0;padding-left:24px";
-  var selected=[], myMap=null, selLayer=null;
+  var selected=[], myMap=null, selLayer=null, originalOrder=null;
+  var routeInfo=document.createElement("p");routeInfo.style.cssText="margin:8px 0;font-weight:700";
+  var optBtn=document.createElement("button");optBtn.type="button";optBtn.textContent="最適ルートにする";
+  optBtn.style.cssText="padding:10px 18px;border-radius:999px;border:none;background:#2166ac;color:#fff;font-weight:700;cursor:pointer;margin-right:8px";
+  var restoreBtn=document.createElement("button");restoreBtn.type="button";restoreBtn.textContent="元の順番に戻す";
+  restoreBtn.style.cssText="padding:10px 18px;border-radius:999px;cursor:pointer;margin-right:8px";
+  var gLink=document.createElement("a");gLink.target="_blank";gLink.rel="noopener";gLink.textContent="Googleマップで開く（この順番）";
+  gLink.style.cssText="display:none;margin:8px 0;font-weight:700";
+  function distKm(a,b){var R=6371,dLa=(b.lat-a.lat)*Math.PI/180,dLo=(b.lng-a.lng)*Math.PI/180;
+    var x=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+    return 2*R*Math.asin(Math.sqrt(x));}
+  function totalKm(arr){var t=0;for(var i=1;i<arr.length;i++)if(typeof arr[i-1].lat==="number"&&typeof arr[i].lat==="number")t+=distKm(arr[i-1],arr[i]);return t;}
+  function optimizeRoute(){
+    var withC=selected.filter(function(s){return typeof s.lat==="number";});
+    var noC=selected.filter(function(s){return typeof s.lat!=="number";});
+    if(withC.length<3){routeInfo.textContent="最適ルートは地点を3つ以上選ぶと作れます。";return;}
+    if(!originalOrder)originalOrder=selected.slice();
+    // 最近傍法（最初に選んだ地点を出発地として固定）
+    var rest=withC.slice(1), route=[withC[0]];
+    while(rest.length){var last=route[route.length-1],bi=0,bd=Infinity;
+      rest.forEach(function(s,i){var d=distKm(last,s);if(d<bd){bd=d;bi=i;}});
+      route.push(rest.splice(bi,1)[0]);}
+    // 2-opt（出発地固定の開いた経路）
+    var improved=true;
+    while(improved){improved=false;
+      for(var i=1;i<route.length-1;i++)for(var j=i+1;j<route.length;j++){
+        var cand=route.slice(0,i).concat(route.slice(i,j+1).reverse(),route.slice(j+1));
+        if(totalKm(cand)<totalKm(route)-1e-9){route=cand;improved=true;}
+      }}
+    selected=route.concat(noC);renderSelected();
+  }
+  optBtn.onclick=optimizeRoute;
+  restoreBtn.onclick=function(){if(originalOrder){selected=originalOrder.slice();originalOrder=null;renderSelected();}};
   function renderSelected(){
     selList.innerHTML="";
     selected.forEach(function(s,i){
@@ -2581,6 +2613,11 @@ function enhance(){
       });
       if(pts.length>1)L.polyline(pts,{color:"#c65a1e",weight:4}).addTo(selLayer);
     }
+    if(selected.length>1){
+      var km=totalKm(selected), mins=Math.round(km/4*60);
+      routeInfo.textContent="総距離の目安：約"+km.toFixed(1)+"km ／ 徒歩時間の目安：約"+Math.floor(mins/60)+"時間"+(mins%60)+"分（直線距離からの目安）";
+      gLink.href=gUrl(selected);gLink.style.display="inline-block";
+    }else{routeInfo.textContent="";gLink.style.display="none";}
   }
   function addStop(s){selected.push(s);renderSelected();}
   function initMyMap(){
@@ -2598,11 +2635,7 @@ function enhance(){
       b.onclick=function(){addStop({name:a.title,lat:a.lat,lng:a.lng});myMap.closePopup();};
       div.appendChild(b);m.bindPopup(div);m.addTo(base);
     });
-    myMap.on("click",function(e){
-      var name=prompt("この地点の名前（空欄でもOK）","");
-      if(name===null)return;
-      addStop({name:name.trim()||"地図で選んだ地点",lat:+e.latlng.lat.toFixed(6),lng:+e.latlng.lng.toFixed(6)});
-    });
+    // 何もない場所をタップしても追加しない（地点マーカーのみ選択可）
     setTimeout(function(){myMap.invalidateSize();},300);
     renderSelected();
   }
@@ -2632,7 +2665,7 @@ function enhance(){
     arr.push({name:nameIn.value.trim()||"マイコース",stops:stops});
     localStorage.setItem("naraMyCoursesV1",JSON.stringify(arr));render();
   };
-  box.append(mapDiv,selList,nameIn,ta,save,list);body.appendChild(box);render();
+  box.append(mapDiv,selList,optBtn,restoreBtn,routeInfo,gLink,nameIn,ta,save,list);body.appendChild(box);render();
 }
 new MutationObserver(enhance).observe(document.body,{childList:true,subtree:true});
 enhance();
