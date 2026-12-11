@@ -124,6 +124,26 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
 .manual-actions button{background:var(--green);color:#fff;border:none;border-radius:6px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer}
 .manual-actions button.sub{background:#fff;color:var(--green);border:1px solid var(--green)}
 .ai-manual-head{font-weight:800;font-size:15px;margin:14px 0 4px}
+.ai-visibility{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px;background:#fffdf7}
+.ai-visibility h3{margin:0 0 4px;font-size:15px}
+.ai-visibility .vis-list{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.ai-visibility label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+.tb-fig{margin:14px 0;text-align:center}
+.tb-fig img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.tb-fig figcaption{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+.tb-table{border-collapse:collapse;margin:12px 0;font-size:14px;width:100%}
+.tb-table th,.tb-table td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.tb-table th{background:#eef4ea;white-space:nowrap}
+.tb-terms{background:#f6f2e7;border:1px solid var(--line);border-radius:8px;padding:12px 16px 12px 34px;font-size:14.5px}
+.textbook h3{font-size:20px;border-bottom:2px solid var(--green);padding-bottom:6px;margin:28px 0 12px}
+.textbook h4{font-size:16.5px;margin:20px 0 8px}
+.textbook p{font-size:15.5px;margin:0 0 12px}
+.tb-nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0;font-size:14px;flex-wrap:wrap}
+.tb-toc{background:#fffdf7;border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.tb-toc ol{margin:6px 0;padding-left:22px}
+.tb-refs{font-size:13px;color:var(--muted)}
+#textbookBtn{background:transparent;color:#fff;border:2px solid #fff;border-radius:6px;padding:7px 16px;font-size:15px;font-weight:700;cursor:pointer}
+#textbookBtn:hover{background:rgba(255,255,255,.15)}
 #aiAddManual{background:#fff;color:var(--green);border:1px solid var(--green);border-radius:6px;padding:7px 14px;font-size:13.5px;font-weight:700;cursor:pointer}
 </style>
 </head>
@@ -138,6 +158,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
       <button id="aiBtn" type="button" aria-expanded="false">AIに聞く</button>
       <button id="discussBtn" type="button" aria-expanded="false">議論場所</button>
       <button id="apiGuideBtn" type="button" aria-expanded="false">APIキーの入手方法</button>
+      <button id="textbookBtn" type="button" aria-expanded="false">歴史教科書</button>
       <span id="updateStatus"></span>
     </div>
   </div>
@@ -147,7 +168,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
   <section class="aipanel" id="aiPanel" hidden>
     <h2>AIに聞く・議論する（自分のAIを持ち込む）</h2>
     <p class="ai-note">お持ちのAIサービスのAPIキーを入力すると、<strong>奈良の話題に限らず、どんなテーマでも</strong>質問や議論ができます。Gemini・OpenAI・Claudeを同時に設定でき、有効化した複数のAIへ並行して問い合わせて回答を見比べたり、AI同士に議論させたりできます。奈良の話題では、このサイトの記事データを参考資料として添付できます（下のトグルで切り替え可能）。APIキーは<strong>このブラウザのlocalStorageにのみ保存</strong>され、サイト運営側のサーバーには送信されません（静的サイトのため、送信先は選んだAI事業者のAPIだけです）。キーの管理・利用料金は自己責任でお願いします。共用端末では使わないでください。議論モードはラウンド数×参加AIの数だけAPIを呼ぶため、通常の質問より利用料金が増えます。</p>
-    <p class="ai-note">無料で使えるのはGemini・Groq・OpenRouter（無料モデル）です。OpenAI・Claudeは有料のため既定では無効にしています。<a href="#apiGuidePanel" id="aiGuideLink">APIキーの入手方法を見る</a></p>
+    <p class="ai-note">無料で使えるのはGemini・Groq・OpenRouter（無料モデル）で、Cohereは無料のトライアルキー（評価用・商用不可）が使えます。OpenAI・Claude・DeepSeek・Qwen・Moonshot（Kimi）は有料のため既定では無効にしています。DeepSeek・Qwen・Moonshotは中国系事業者のサービスで、有効化すると質問内容がその事業者へ送信されます。プロバイダの行は下の「プロバイダの表示設定」で表示／非表示を切り替えられます。<a href="#apiGuidePanel" id="aiGuideLink">APIキーの入手方法を見る</a></p>
+    <div class="ai-visibility" id="aiVisibility"></div>
     <div id="aiProviders"></div>
     <p class="ai-manual-head">手動（コピペ）参加者</p>
     <p class="ai-note">APIキーがなくても、ChatGPTなどの外部AI画面とコピー＆ペーストでやり取りすれば議論に参加させられます（無料）。名前を付けて枠を追加し、有効化してください。その参加者の番になると貼り付け用プロンプトが表示されるので、外部AIに貼って回答をコピーし、このサイトに貼り戻して「登録」を押すと次へ進みます。API参加者と混在できます（例：Geminiは自動＋ChatGPTは手動）。</p>
@@ -179,6 +201,10 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
           <option value="openrouter">OpenRouter</option>
           <option value="openai">OpenAI</option>
           <option value="anthropic">Anthropic Claude</option>
+          <option value="cohere">Cohere</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="qwen">Qwen（Alibaba）</option>
+          <option value="moonshot">Moonshot（Kimi）</option>
         </select>
       </label>
       <label><input type="checkbox" id="aiUseContext" checked> サイト内記事を参考資料に付ける（関連がある場合）</label>
@@ -202,7 +228,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
   </section>
   <section class="aipanel" id="apiGuidePanel" hidden>
     <h2>APIキーの入手方法</h2>
-    <p class="ai-note">このサイトのAI機能は、あなた自身のAPIキーを持ち込む方式です。キーは各AI事業者の公式サイトで発行します。発行したキーは<strong>パスワードと同じ秘密情報</strong>です。他人に渡したり、SNSや公開ページに貼ったりしないでください。漏れたら各公式サイトですぐに削除・再発行してください。このサイトは<strong>無料分だけで使える形</strong>を前提にしています。無料で使えるのはGemini・Groq・OpenRouter（無料モデル）です。OpenAIとClaudeのAPIは基本有料（無料枠なし、チャージ必須）のため、無料で使いたい方は対象外としてください。無料枠には回数・レート制限の上限があり、超えると止まります（課金設定をしなければ請求は発生しません）。上限の数値は変わりうるので、公式ページで確認してください。以下は2026年12月時点の概要で、画面や料金体系は変わることがあるため、最終的には公式ページで確認してください。</p>
+    <p class="ai-note">このサイトのAI機能は、あなた自身のAPIキーを持ち込む方式です。キーは各AI事業者の公式サイトで発行します。発行したキーは<strong>パスワードと同じ秘密情報</strong>です。他人に渡したり、SNSや公開ページに貼ったりしないでください。漏れたら各公式サイトですぐに削除・再発行してください。このサイトは<strong>無料分だけで使える形</strong>を前提にしています。無料で使えるのはGemini・Groq・OpenRouter（無料モデル）で、Cohereは無料トライアルキー（評価用・商用不可）が使えます。OpenAI・Claude・DeepSeek・Qwen・MoonshotのAPIは基本有料のため、無料で使いたい方は対象外としてください。DeepSeek・Qwen・Moonshotは中国系事業者のサービスです。無料枠には回数・レート制限の上限があり、超えると止まります（課金設定をしなければ請求は発生しません）。上限の数値は変わりうるので、公式ページで確認してください。以下は2026年12月時点の概要で、画面や料金体系は変わることがあるため、最終的には公式ページで確認してください。</p>
     <div class="api-guide-grid">
       <div class="api-guide-card">
         <h3>Google Gemini（無料枠あり）</h3>
@@ -259,6 +285,46 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
         <p>料金：<strong>無料では使えません。</strong>キーの作成自体は無料ですが、利用はトークン単位の従量課金で、恒久的な無料枠はありません（新規アカウントに少額のテスト用クレジットが付く場合があります）。無料で使いたい方はGemini・Groq・OpenRouterを使ってください。claude.aiの有料プランとは別料金です。</p>
         <a class="official" href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">Claude Console（公式）で発行</a>
       </div>
+      <div class="api-guide-card">
+        <h3>Cohere（無料トライアル・評価用）</h3>
+        <ol>
+          <li>Cohere Dashboardにアカウント登録する（クレジットカード不要）</li>
+          <li>「API Keys」でトライアルキーを確認・コピーする</li>
+          <li>このサイトの「AIに聞く」パネルのCohere欄に貼り付けて保存し、有効化する</li>
+        </ol>
+        <p>料金：トライアルキーは無料で、Chatは20回/分・月1,000回までの上限があります（2026年12月時点の公式案内）。ただし<strong>評価用で、本番・商用利用は不可</strong>です。上限や条件は変わりうるので公式ページで確認してください。</p>
+        <a class="official" href="https://dashboard.cohere.com/api-keys" target="_blank" rel="noopener">Cohere Dashboard（公式）で発行</a>
+      </div>
+      <div class="api-guide-card">
+        <h3>DeepSeek（有料・中国系）</h3>
+        <ol>
+          <li>DeepSeek Platformにアカウント登録する</li>
+          <li>残高をチャージする（従量課金）</li>
+          <li>「API Keys」でキーを作成し、このサイトのDeepSeek欄に貼り付けて保存する（既定では非表示・無効。「プロバイダの表示設定」で表示に切り替えてください）</li>
+        </ol>
+        <p>料金：<strong>無料枠は実質ありません。</strong>従量課金です。<strong>中国系事業者のサービス</strong>のため、有効化すると質問内容がDeepSeekへ送信されます。その点をご理解のうえで使ってください。</p>
+        <a class="official" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">DeepSeek Platform（公式）で発行</a>
+      </div>
+      <div class="api-guide-card">
+        <h3>Qwen / Alibaba Cloud（有料・中国系）</h3>
+        <ol>
+          <li>Alibaba Cloud Model Studio（国際版）にアカウント登録する</li>
+          <li>APIキーを作成する（このサイトは国際版エンドポイントを使うため、国際版で発行したキーが必要です）</li>
+          <li>このサイトのQwen欄に貼り付けて保存する（既定では非表示・無効。表示設定で表示に切り替えてください）</li>
+        </ol>
+        <p>料金：従量課金が基本で、無料クォータの有無・条件は変わりうるため公式ページで確認してください。<strong>中国系事業者（Alibaba）のサービス</strong>のため、有効化すると質問内容がAlibaba Cloudへ送信されます。</p>
+        <a class="official" href="https://modelstudio.console.alibabacloud.com/" target="_blank" rel="noopener">Alibaba Cloud Model Studio（公式）で発行</a>
+      </div>
+      <div class="api-guide-card">
+        <h3>Moonshot（Kimi）（有料・中国系）</h3>
+        <ol>
+          <li>Moonshot AI（Kimi）Platformにアカウント登録する</li>
+          <li>残高をチャージする（従量課金。一部モデルは最低チャージ額の条件があります）</li>
+          <li>APIキーを作成し、このサイトのMoonshot欄に貼り付けて保存する（既定では非表示・無効。表示設定で表示に切り替えてください）</li>
+        </ol>
+        <p>料金：<strong>無料枠は実質ありません。</strong>従量課金です。<strong>中国系事業者のサービス</strong>のため、有効化すると質問内容がMoonshot AIへ送信されます。</p>
+        <a class="official" href="https://platform.moonshot.ai/console/api-keys" target="_blank" rel="noopener">Moonshot Platform（公式）で発行</a>
+      </div>
 <div class="api-guide-card">
         <h3>手動モード（APIキーなし・無料でChatGPT等を参加させる）</h3>
         <ol>
@@ -271,6 +337,213 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
       </div>
     </div>
     <p class="ai-note" style="margin-top:12px">共通の注意：キーはこのブラウザのlocalStorageにのみ保存され、サイト運営側には送信されません。ただし共用端末や他人のブラウザでは入力しないでください。使い終わったら「AIに聞く」パネルの「キー削除」で消すこともできます。</p>
+  </section>
+  <section class="aipanel textbook" id="textbookPanel" hidden>
+    <h2>奈良の歴史教科書</h2>
+    <p class="ai-note">奈良の歴史を、弥生・古墳時代から近代まで章立てで順に読める教科書形式のまとめです。本文は当サイトの言葉で書き、諸説ある事柄は明記しています。画像はライセンスを確認できたもののみを使い、出典・作者・ライセンスを添えています。</p>
+    <div id="textbookBody"><!-- 奈良歴史まとめ「歴史教科書」タブ用コンテンツ断片。本文は本サイト向けに書き下ろし、画像はWikimedia Commonsでライセンスを確認したもののみ使用。 -->
+<div class="textbook">
+<p>奈良の歴史は、稲作のムラから始まり、大きな古墳、飛鳥の宮、藤原京・平城京という都づくり、そして寺社を中心に栄えた中世、文化財を守る近代へと続いています。この教科書では、その流れを6章に分けてたどります。はっきり分かっていないことは「〜説」と書き、断定しません。</p>
+<nav class="tb-toc" aria-label="歴史教科書の目次">
+<strong>目次</strong>
+<ol>
+<li><a href="#textbook-ch1">第1章　弥生・古墳時代の大和（纒向・箸墓・大王墓）</a></li>
+<li><a href="#textbook-ch2">第2章　飛鳥時代（蘇我氏・大化の改新・壬申の乱）</a></li>
+<li><a href="#textbook-ch3">第3章　藤原京と律令国家</a></li>
+<li><a href="#textbook-ch4">第4章　平城京と奈良時代（聖武天皇・東大寺・正倉院）</a></li>
+<li><a href="#textbook-ch5">第5章　平安〜中世の奈良（南都六宗・興福寺・南都焼討ち）</a></li>
+<li><a href="#textbook-ch6">第6章　近世・近代の奈良（文化財保護・世界遺産）</a></li>
+</ol>
+</nav>
+
+<h3 id="textbook-ch1">第1章　弥生・古墳時代の大和（纒向・箸墓・大王墓）</h3>
+<p>弥生時代の大和（今の奈良盆地）では、川や湧き水の近くに環濠集落が営まれ、稲作を中心に人々が暮らしました。田原本町の唐古・鍵遺跡は、長く続いた大きなムラとして知られます。やがて地域の有力者が力を伸ばし、3世紀ごろ、桜井市の纒向遺跡に、各地から土器が集まる大きな集落が現れます。農具が少なく、祭祀に関わる遺物が多いことなどから、普通のムラとは性格が違うと考えられ、初期ヤマト政権の中心地だったという説や、邪馬台国の所在地をここに求める畿内説があります。ただし邪馬台国の場所は九州説もあり、決着していません。</p>
+<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Makimuku_Site%2C_tatemonogun.jpg/500px-Makimuku_Site%2C_tatemonogun.jpg" alt="纒向遺跡辻地区の建物群跡" loading="lazy"><figcaption>纒向遺跡辻地区の建物群跡（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）</figcaption></figure>
+<p>纒向の近くには、全長約280メートルとされる箸墓古墳があります。3世紀中頃から後半の築造と考えられ、初期の巨大な前方後円墳として、古墳時代の始まりを示す大王墓とみられています。被葬者を卑弥呼とする説もありますが、内部は調査できておらず、確定していません。その後、大和では佐紀・馬見などの古墳群に大王墓級の前方後円墳が築かれ、5世紀には巨大古墳の中心は大阪平野へ移ります。古墳の大きさや副葬品は、王の力と各地の豪族との結びつきを映す鏡といえます。</p>
+<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Hashihaka-kofun_entrance.JPG/500px-Hashihaka-kofun_entrance.JPG" alt="箸墓古墳の入り口" loading="lazy"><figcaption>箸墓古墳の入り口（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）</figcaption></figure>
+<p>古墳時代の大和を学ぶときは、墳丘の形だけでなく、埴輪や鏡、鉄器などの副葬品、周濠や葺石の様子にも目を向けることが大切です。大きな古墳を造るには、土を運ぶ人々、石や木を加工する技術者、工事を進める組織が必要でした。つまり古墳は、亡くなった王の墓であると同時に、その時代の社会がどれだけの人を動かせたかを示す証拠でもあります。大和の古墳群は、後の都づくりへつながる力の土台を物語っています。</p>
+<h4>重要語句</h4>
+<ul class="tb-terms">
+<li><strong>環濠集落</strong>：周囲に溝をめぐらせた弥生時代の集落。</li>
+<li><strong>纒向遺跡</strong>：桜井市にある3世紀ごろの大きな集落跡。初期ヤマト政権の中心地という説がある。</li>
+<li><strong>前方後円墳</strong>：円い後円部と台形の前方部からなる古墳の形。</li>
+<li><strong>大王墓</strong>：ヤマト政権の王（大王）の墓と考えられる大きな古墳。</li>
+</ul>
+<h4>年表</h4>
+<table class="tb-table">
+<tr><th>時期</th><th>できごと</th></tr>
+<tr><td>弥生時代</td><td>唐古・鍵遺跡など、奈良盆地に環濠集落が営まれる</td></tr>
+<tr><td>3世紀ごろ</td><td>纒向遺跡に大きな集落が形成される</td></tr>
+<tr><td>3世紀中頃〜後半（推定）</td><td>箸墓古墳が築かれる</td></tr>
+<tr><td>4〜5世紀</td><td>佐紀・馬見などに大王墓級の前方後円墳が築かれる</td></tr>
+</table>
+<h4>関連記事</h4>
+<ul>
+<li><a href="#article-era-yayoi-yamato" onclick="return jumpToArticle('era-yayoi-yamato')">弥生時代の大和</a></li>
+<li><a href="#article-site-makimuku-iseki" onclick="return jumpToArticle('site-makimuku-iseki')">纒向遺跡｜邪馬台国論争でも注目される初期ヤマト政権の中心地</a></li>
+<li><a href="#article-site-hashihaka-kofun" onclick="return jumpToArticle('site-hashihaka-kofun')">箸墓古墳 全長約278m、最古級の前方後円墳 卑弥呼の墓説も</a></li>
+<li><a href="#article-study-makimuku-yamataikoku" onclick="return jumpToArticle('study-makimuku-yamataikoku')">纒向遺跡と邪馬台国論争、畿内説の有力候補地</a></li>
+</ul>
+<p class="tb-refs">出典：奈良県立橿原考古学研究所附属博物館「纒向遺跡」<a href="https://www.kashikoken.jp/museum/yamatonoiseki/kofun/makimuku.html" target="_blank" rel="noopener">https://www.kashikoken.jp/museum/yamatonoiseki/kofun/makimuku.html</a>／同「ホケノ山古墳と箸墓古墳」<a href="https://www.kashikoken.jp/museum/yamatonoiseki/kofun/hokenoyama-hashika.html" target="_blank" rel="noopener">https://www.kashikoken.jp/museum/yamatonoiseki/kofun/hokenoyama-hashika.html</a>／奈良県「箸墓古墳」<a href="https://www.pref.nara.lg.jp/ikasu-nara/bunkashigen/main10577.html" target="_blank" rel="noopener">https://www.pref.nara.lg.jp/ikasu-nara/bunkashigen/main10577.html</a></p>
+<nav class="tb-nav"><span></span><a href="#textbook-ch2">次の章：第2章　飛鳥時代 →</a></nav>
+
+<h3 id="textbook-ch2">第2章　飛鳥時代（蘇我氏・大化の改新・壬申の乱）</h3>
+<p>6世紀末から7世紀にかけて、天皇の宮は飛鳥（明日香村周辺）に置かれることが多くなりました。渡来系の人々の技術や仏教が伝わり、蘇我馬子は飛鳥寺の造営を進めます。石舞台古墳は巨石の石室で知られ、馬子の墓という説が有力とされますが、断定はできません。推古天皇の時代には厩戸王（聖徳太子）が政治に関わったと伝えられ、斑鳩に法隆寺が営まれました。飛鳥では宮殿・寺院・古墳が近接し、東アジアとの交流の中で国の仕組みが整えられていきました。</p>
+<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Ishibutai-kofun_Asuka_Nara_pref05n4592.jpg/500px-Ishibutai-kofun_Asuka_Nara_pref05n4592.jpg" alt="石舞台古墳の巨石の石室" loading="lazy"><figcaption>石舞台古墳（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）</figcaption></figure>
+<p>645年、中大兄皇子と中臣鎌足らが蘇我入鹿を倒す乙巳の変が起こり、続く改革は大化の改新と呼ばれます。土地と人民を天皇のもとに置く公地公民の方針が示されましたが、改革の実態や詔の内容については、後世の編さんをどう読むかで議論があります。663年の白村江の戦いの敗北後は防衛と国づくりが急がれ、672年には天智天皇の後継をめぐって壬申の乱が起こり、大海人皇子（天武天皇）が勝利しました。天武・持統の時代に、天皇を中心とする国家の形がさらに固まっていきます。</p>
+<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Asukadera%2C_koudou-ato.jpg/500px-Asukadera%2C_koudou-ato.jpg" alt="飛鳥寺講堂跡" loading="lazy"><figcaption>飛鳥寺講堂跡（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）</figcaption></figure>
+<p>飛鳥時代の遺跡は、明日香村の田園の中に宮殿跡、寺院跡、石造物、古墳が点在しているのが特徴です。発掘調査では、水時計の跡や庭園の石組み、工房の跡なども見つかり、記録だけでは分からない暮らしと技術の姿が見えてきました。『日本書紀』などの史料は後世に編さんされたものなので、考古学の成果と照らし合わせながら読むことが大切です。飛鳥は、古代国家が形づくられていく過程を現場で確かめられる場所です。</p>
+<h4>重要語句</h4>
+<ul class="tb-terms">
+<li><strong>蘇我氏</strong>：飛鳥時代に大きな力を持った豪族。馬子・蝦夷・入鹿らが知られる。</li>
+<li><strong>乙巳の変</strong>：645年に蘇我入鹿が倒された政変。</li>
+<li><strong>大化の改新</strong>：乙巳の変の後に進められたとされる政治改革。</li>
+<li><strong>壬申の乱</strong>：672年に皇位継承をめぐって起こった内乱。</li>
+</ul>
+<h4>年表</h4>
+<table class="tb-table">
+<tr><th>年</th><th>できごと</th></tr>
+<tr><td>588年ごろ〜</td><td>飛鳥寺の造営が始まる</td></tr>
+<tr><td>645年</td><td>乙巳の変。大化の改新が始まる</td></tr>
+<tr><td>663年</td><td>白村江の戦いで倭軍が敗れる</td></tr>
+<tr><td>672年</td><td>壬申の乱。大海人皇子が勝利する</td></tr>
+</table>
+<h4>関連記事</h4>
+<ul>
+<li><a href="#article-person-suiko-umako" onclick="return jumpToArticle('person-suiko-umako')">推古天皇と蘇我馬子</a></li>
+<li><a href="#article-person-isshi-coup" onclick="return jumpToArticle('person-isshi-coup')">乙巳の変と大化の改新、蘇我氏本宗家が倒れた645年</a></li>
+<li><a href="#article-person-jinshin-war" onclick="return jumpToArticle('person-jinshin-war')">壬申の乱672年、吉野から挙兵した大海人皇子</a></li>
+<li><a href="#article-site-ishibutai-kofun" onclick="return jumpToArticle('site-ishibutai-kofun')">石舞台古墳 巨石30個の石室は日本最大級 蘇我馬子の墓説も</a></li>
+</ul>
+<p class="tb-refs">出典：奈良文化財研究所 飛鳥資料館「飛鳥資料館について」<a href="https://www.nabunken.go.jp/asuka/about/index.html" target="_blank" rel="noopener">https://www.nabunken.go.jp/asuka/about/index.html</a>／奈良県「なら記紀・万葉 名所図会 ―日本書紀・旅編―」<a href="http://www.pref.nara.jp/miryoku/zue-shoki-tabi/HTML/index14.html" target="_blank" rel="noopener">http://www.pref.nara.jp/miryoku/zue-shoki-tabi/HTML/index14.html</a></p>
+<nav class="tb-nav"><a href="#textbook-ch1">← 前の章：第1章</a><a href="#textbook-ch3">次の章：第3章　藤原京と律令国家 →</a></nav>
+
+<h3 id="textbook-ch3">第3章　藤原京と律令国家</h3>
+<p>694年、持統天皇は都を藤原京（橿原市・明日香村・桜井市にまたがる地域）へ移しました。藤原京は、宮を中央に置き、条坊と呼ばれる碁盤目状の道路で区画した、日本で初めて計画的に造られた本格的な都城とされます。宮殿は瓦葺きで礎石の上に柱を立てる建物となり、大極殿や朝堂院で儀式と政治が行われました。都の範囲については、近年の発掘で従来の想定より広かった可能性が示されており、研究が続いています。人口の推定にも幅があり、数字は目安として読む必要があります。</p>
+<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Fujiwara-kyo_Kashihara_Nara_pref_Japan08s3.jpg/500px-Fujiwara-kyo_Kashihara_Nara_pref_Japan08s3.jpg" alt="藤原京跡" loading="lazy"><figcaption>藤原京跡（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）</figcaption></figure>
+<p>701年には大宝律令が完成し、刑罰の律と行政の令からなる法典のもと、役所の組織や税・戸籍の仕組みが整えられました。こうした法と官僚制で国を治める体制を律令国家といいます。藤原不比等らが編さんや政治に大きな役割を果たしたと伝えられます。京内には大官大寺や薬師寺などの大寺院が置かれ、薬師寺はのちに平城京へ移りました。藤原京の時代は約16年と短いものの、飛鳥の宮から平城京へつながる、国家の骨格が固まった時期でした。</p>
+<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Yakushi-ji%2C_kondou-3.jpg/500px-Yakushi-ji%2C_kondou-3.jpg" alt="薬師寺金堂" loading="lazy"><figcaption>薬師寺金堂。薬師寺は藤原京から平城京へ移ったとされる（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）</figcaption></figure>
+<p>律令国家の仕組みは、戸籍に人々を登録し、税を集め、役人を任命して地方へ派遣することで成り立っていました。そのため、文書や木簡が大量に作られ、情報の管理が政治の要になりました。藤原京の発掘では道路や宅地、井戸、木簡などが見つかり、都の暮らしの実像が少しずつ明らかになっています。都の大きさや人口のように、調査の進展で見方が変わる点も多く、藤原京研究は今も発展途上です。</p>
+<h4>重要語句</h4>
+<ul class="tb-terms">
+<li><strong>藤原京</strong>：694年に遷都した、計画的に造られた本格的な都城。</li>
+<li><strong>条坊</strong>：都を碁盤目状に区切る道路と区画の仕組み。</li>
+<li><strong>大宝律令</strong>：701年に完成した律と令からなる法典。</li>
+<li><strong>律令国家</strong>：律令という法と官僚制によって治められる国家。</li>
+</ul>
+<h4>年表</h4>
+<table class="tb-table">
+<tr><th>年</th><th>できごと</th></tr>
+<tr><td>694年</td><td>藤原京へ遷都する</td></tr>
+<tr><td>701年</td><td>大宝律令が完成する</td></tr>
+<tr><td>708年</td><td>和同開珎が発行される</td></tr>
+<tr><td>710年</td><td>平城京へ遷都する</td></tr>
+</table>
+<h4>関連記事</h4>
+<ul>
+<li><a href="#article-site-fujiwara-kyuseki" onclick="return jumpToArticle('site-fujiwara-kyuseki')">藤原宮跡 日本初の本格的都城「藤原京」の中枢</a></li>
+<li><a href="#article-person-jito-fujiwarakyo" onclick="return jumpToArticle('person-jito-fujiwarakyo')">持統天皇と藤原京</a></li>
+<li><a href="#article-person-fujiwara-fuhito" onclick="return jumpToArticle('person-fujiwara-fuhito')">藤原不比等</a></li>
+<li><a href="#article-site-motoyakushiji-ato" onclick="return jumpToArticle('site-motoyakushiji-ato')">本薬師寺跡｜天武天皇発願、薬師寺の前身となった双塔の官寺</a></li>
+</ul>
+<p class="tb-refs">出典：奈良文化財研究所「藤原宮跡資料室」<a href="https://www.nabunken.go.jp/fujiwara/" target="_blank" rel="noopener">https://www.nabunken.go.jp/fujiwara/</a>／橿原市「藤原京と大宝律令」<a href="https://www.city.kashihara.nara.jp/shiseijoho/koho/4/10309.html" target="_blank" rel="noopener">https://www.city.kashihara.nara.jp/shiseijoho/koho/4/10309.html</a></p>
+<nav class="tb-nav"><a href="#textbook-ch2">← 前の章：第2章</a><a href="#textbook-ch4">次の章：第4章　平城京と奈良時代 →</a></nav>
+
+<h3 id="textbook-ch4">第4章　平城京と奈良時代（聖武天皇・東大寺・正倉院）</h3>
+<p>710年、都は平城京（奈良市）へ移りました。朱雀大路を軸に条坊が広がり、北側の平城宮で政治が行われました。貴族や役人、寺院、市場が集まる国際色豊かな都で、遣唐使を通じて唐の制度や文化が取り入れられました。一方で、税や労役の負担、疫病や飢饉など、民衆の暮らしは厳しい面もありました。長屋王の変や藤原仲麻呂の乱など、政権をめぐる争いも起こります。木簡や正倉院文書からは、都の役所や人々の日常が具体的に読み取れます。</p>
+<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Heijokyo_Suzakumon_05.JPG/500px-Heijokyo_Suzakumon_05.JPG" alt="復原された平城宮朱雀門" loading="lazy"><figcaption>平城宮朱雀門（復原）（出典: Wikimedia Commons、KENPEI、CC BY-SA 3.0）</figcaption></figure>
+<p>聖武天皇は仏教の力で国を守ろうとし、国分寺・国分尼寺の建立を命じ、東大寺の大仏（盧舎那仏）の造立を進めました。752年には大仏の開眼供養が行われました。聖武天皇の死後、光明皇后が天皇の遺愛品などを大仏に献じ、それらが正倉院に伝わったことが、正倉院宝物の始まりとされます。宝物には大陸や西アジアとの交流を示す品も含まれ、奈良時代の工芸と国際交流を知る貴重な資料です。784年に長岡京へ移るまで、平城京は日本の中心でした。</p>
+<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Todaiji07s3200.jpg/500px-Todaiji07s3200.jpg" alt="東大寺大仏殿" loading="lazy"><figcaption>東大寺（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）</figcaption></figure>
+<p>奈良時代の文化は、唐だけでなく朝鮮半島や西アジアなどとの交流の中で育ちました。正倉院宝物や寺院の仏像、万葉集の歌は、その豊かさを示しています。一方で、地方では重い税に耐えかねて逃げる人々もいたと記録され、都の繁栄と地方の負担は表裏一体でした。平城宮跡では朱雀門や大極殿が復原され、発掘で分かった都の姿を体感できます。華やかさと負担の両面を見ることが、奈良時代を理解する鍵です。</p>
+<h4>重要語句</h4>
+<ul class="tb-terms">
+<li><strong>平城京</strong>：710年から784年ごろまで都が置かれた地。現在の奈良市。</li>
+<li><strong>聖武天皇</strong>：国分寺建立や東大寺大仏造立を進めた天皇。</li>
+<li><strong>東大寺</strong>：大仏を本尊とする、鎮護国家の大寺。</li>
+<li><strong>正倉院</strong>：東大寺に付属した宝庫。宝物は現在、宮内庁が管理する。</li>
+</ul>
+<h4>年表</h4>
+<table class="tb-table">
+<tr><th>年</th><th>できごと</th></tr>
+<tr><td>710年</td><td>平城京へ遷都する</td></tr>
+<tr><td>741年</td><td>国分寺・国分尼寺建立の詔が出される</td></tr>
+<tr><td>752年</td><td>東大寺大仏の開眼供養が行われる</td></tr>
+<tr><td>756年</td><td>光明皇后が聖武天皇の遺愛品などを献納する</td></tr>
+<tr><td>784年</td><td>長岡京へ遷都する</td></tr>
+</table>
+<h4>関連記事</h4>
+<ul>
+<li><a href="#article-site-heijo-kyuseki" onclick="return jumpToArticle('site-heijo-kyuseki')">平城宮跡 奈良時代の都の中枢 朱雀門と第一次大極殿が復原</a></li>
+<li><a href="#article-person-shomu-daibutsu" onclick="return jumpToArticle('person-shomu-daibutsu')">聖武天皇と大仏建立、東大寺盧舎那仏の発願</a></li>
+<li><a href="#article-study-shosoin-treasures" onclick="return jumpToArticle('study-shosoin-treasures')">正倉院宝物の研究、蘭奢待の香りと年代を科学分析</a></li>
+<li><a href="#article-person-daibutsu-kaigen-752" onclick="return jumpToArticle('person-daibutsu-kaigen-752')">東大寺大仏開眼供養（752年）</a></li>
+</ul>
+<p class="tb-refs">出典：宮内庁「正倉院」<a href="https://www.kunaicho.go.jp/kids/shisetsu/shosoin.html" target="_blank" rel="noopener">https://www.kunaicho.go.jp/kids/shisetsu/shosoin.html</a>／文化庁「日本の世界遺産一覧」<a href="https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/" target="_blank" rel="noopener">https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/</a></p>
+<nav class="tb-nav"><a href="#textbook-ch3">← 前の章：第3章</a><a href="#textbook-ch5">次の章：第5章　平安〜中世の奈良 →</a></nav>
+
+<h3 id="textbook-ch5">第5章　平安〜中世の奈良（南都六宗・興福寺・南都焼討ち）</h3>
+<p>都が京都へ移った後も、奈良（南都）の大寺院は仏教の学問の中心であり続けました。奈良時代に栄えた三論・成実・法相・倶舎・華厳・律の六つの宗派は南都六宗と呼ばれます。興福寺は藤原氏の氏寺として栄え、春日大社は藤原氏の氏神を祀る社として結びつきました。寺院は荘園を持ち、僧兵と呼ばれる武装した人々も現れて、朝廷や武士政権と対立することがありました。奈良は政治の都ではなくなっても、宗教と文化の重みを持ち続けたのです。</p>
+<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Kofuku-ji%2C_gaikan-2.jpg/500px-Kofuku-ji%2C_gaikan-2.jpg" alt="興福寺東金堂と五重塔" loading="lazy"><figcaption>興福寺東金堂・五重塔（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）</figcaption></figure>
+<p>1180年、平重衡の軍が奈良を攻め、東大寺と興福寺の多くが焼失しました。これを南都焼討ちといいます。火がどのように広がったかについては記録や物語で見方が分かれる部分もあります。その後、僧の重源らの勧進や武士政権の支援で大仏殿などが再建され、興福寺も復興しました。中世の奈良では、寺社の祭礼や市が人々を集め、吉野では南朝が開かれるなど、政治と宗教が絡み合う歴史が続きました。</p>
+<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Kasuga-taisha%2C_chumon-3.jpg/500px-Kasuga-taisha%2C_chumon-3.jpg" alt="春日大社中門" loading="lazy"><figcaption>春日大社中門（出典: Wikimedia Commons、Saigen Jiro、CC0 1.0）</figcaption></figure>
+<p>中世の奈良では、興福寺や東大寺、春日大社が祭礼や法会を通じて人々を集め、門前には市や職人の町が広がりました。僧侶は学問だけでなく、勧進による募金や土木工事、地域の仲裁などにも関わりました。南都焼討ちからの復興は、焼けた寺を建て直すだけでなく、奈良の宗教的な権威を取り戻す営みでもありました。平安から中世の奈良は、都が移ってもなお、日本の信仰と文化の中心の一つであり続けました。鹿が神使として大切にされる春日野の風景も、こうした寺社の歴史と深く結びついています。</p>
+<h4>重要語句</h4>
+<ul class="tb-terms">
+<li><strong>南都六宗</strong>：奈良の大寺院で学ばれた六つの仏教宗派の総称。</li>
+<li><strong>興福寺</strong>：藤原氏の氏寺。法相宗の大本山。</li>
+<li><strong>僧兵</strong>：武装した寺院の人々。強訴や合戦に関わった。</li>
+<li><strong>南都焼討ち</strong>：1180年に平重衡の軍の攻撃で東大寺・興福寺などが焼けた事件。</li>
+</ul>
+<h4>年表</h4>
+<table class="tb-table">
+<tr><th>年</th><th>できごと</th></tr>
+<tr><td>768年</td><td>春日大社の社殿が整えられたと伝えられる</td></tr>
+<tr><td>794年</td><td>平安京へ遷都。奈良は南都として寺社が栄える</td></tr>
+<tr><td>1180年</td><td>南都焼討ちで東大寺・興福寺などが焼失する</td></tr>
+<tr><td>1336年</td><td>後醍醐天皇が吉野へ入り、南朝が開かれる</td></tr>
+</table>
+<h4>関連記事</h4>
+<ul>
+<li><a href="#article-site-kofukuji" onclick="return jumpToArticle('site-kofukuji')">興福寺｜藤原氏の氏寺と五重塔の寺</a></li>
+<li><a href="#article-site-kasuga-taisha" onclick="return jumpToArticle('site-kasuga-taisha')">春日大社｜藤原氏の氏神と鹿の神使の社</a></li>
+<li><a href="#article-person-nanto-yakiuchi-1180" onclick="return jumpToArticle('person-nanto-yakiuchi-1180')">南都焼討ち（1180年）</a></li>
+<li><a href="#article-era-medieval-nara" onclick="return jumpToArticle('era-medieval-nara')">中世の奈良と僧兵</a></li>
+</ul>
+<p class="tb-refs">出典：文化庁「日本の世界遺産一覧」（古都奈良の文化財）<a href="https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/" target="_blank" rel="noopener">https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/</a>／奈良県「飛鳥・藤原の宮都 世界文化遺産登録決定！」<a href="https://www.pref.nara.lg.jp/n002/p151340.html" target="_blank" rel="noopener">https://www.pref.nara.lg.jp/n002/p151340.html</a></p>
+<nav class="tb-nav"><a href="#textbook-ch4">← 前の章：第4章</a><a href="#textbook-ch6">次の章：第6章　近世・近代の奈良 →</a></nav>
+
+<h3 id="textbook-ch6">第6章　近世・近代の奈良（文化財保護・世界遺産）</h3>
+<p>近世の奈良では、寺社参詣や奈良晒などの産業、町人文化が育ちました。明治時代に入ると、神仏分離や廃仏毀釈の影響で寺院や仏像が失われる危機もありましたが、古い建物や宝物を守ろうとする動きも強まります。1897年には古社寺保存法が制定され、1950年には文化財保護法ができて、国宝や重要文化財、史跡などの保護の仕組みが整いました。奈良の寺社は、信仰の場であると同時に、歴史を伝える文化財として守られるようになっていきます。</p>
+<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Horyu-ji10s3200.jpg/500px-Horyu-ji10s3200.jpg" alt="法隆寺中門と五重塔" loading="lazy"><figcaption>法隆寺中門と五重塔（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）</figcaption></figure>
+<p>1993年に「法隆寺地域の仏教建造物」、1998年に「古都奈良の文化財」が世界文化遺産に登録され、2004年には奈良県南部を含む「紀伊山地の霊場と参詣道」も登録されました。さらに2026年には、宮殿・寺院・墳墓など19の構成資産からなる「飛鳥・藤原の宮都」が世界文化遺産に登録されました。世界遺産は、守るべき価値を世界で共有する仕組みです。発掘調査や修理、まちづくりとどう両立させるかが、今の奈良の課題であり続けています。</p>
+<figure class="tb-fig"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Yakushiji_Nara19n4470.jpg/500px-Yakushiji_Nara19n4470.jpg" alt="薬師寺" loading="lazy"><figcaption>薬師寺（出典: Wikimedia Commons、663highland、CC BY-SA 3.0）</figcaption></figure>
+<p>文化財を守ることは、古いものをそのまま残すだけではありません。修理の技術者を育て、発掘調査で記録を残し、地域の人々が価値を共有することも含まれます。世界遺産に登録されると注目は集まりますが、観光と保存のバランス、災害への備えなど課題も増えます。奈良の歴史を学ぶことは、過去を知るだけでなく、これから何をどう受け継ぐかを考えることでもあります。その意味で、奈良は今も歴史が続いている場所です。</p>
+<h4>重要語句</h4>
+<ul class="tb-terms">
+<li><strong>古社寺保存法</strong>：1897年に制定された、古社寺の建造物や宝物を守る法律。</li>
+<li><strong>文化財保護法</strong>：1950年に制定された、文化財全般を守る基本の法律。</li>
+<li><strong>世界文化遺産</strong>：ユネスコの世界遺産一覧に登録された文化遺産。</li>
+<li><strong>構成資産</strong>：世界遺産を形づくる個々の遺跡や建造物。</li>
+</ul>
+<h4>年表</h4>
+<table class="tb-table">
+<tr><th>年</th><th>できごと</th></tr>
+<tr><td>1897年</td><td>古社寺保存法が制定される</td></tr>
+<tr><td>1950年</td><td>文化財保護法が制定される</td></tr>
+<tr><td>1993年／1998年</td><td>法隆寺地域の仏教建造物／古都奈良の文化財が世界遺産に登録される</td></tr>
+<tr><td>2026年</td><td>飛鳥・藤原の宮都が世界文化遺産に登録される</td></tr>
+</table>
+<h4>関連記事</h4>
+<ul>
+<li><a href="#article-era-kindai-tanada" onclick="return jumpToArticle('era-kindai-tanada')">近代の文化財保護と棚田嘉十郎</a></li>
+<li><a href="#article-2026-07-26-asuka-fujiwara-world-heritage" onclick="return jumpToArticle('2026-07-26-asuka-fujiwara-world-heritage')">「飛鳥・藤原の宮都」が世界文化遺産に登録決定 構成資産は19件</a></li>
+<li><a href="#article-site-horyuji" onclick="return jumpToArticle('site-horyuji')">法隆寺｜世界最古の木造建築群が残る斑鳩の寺</a></li>
+<li><a href="#article-study-asuka-fujiwara-wh" onclick="return jumpToArticle('study-asuka-fujiwara-wh')">飛鳥・藤原の世界遺産登録、古代国家成立を示す19資産</a></li>
+</ul>
+<p class="tb-refs">出典：文化庁「日本の世界遺産一覧」<a href="https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/" target="_blank" rel="noopener">https://www.bunka.go.jp/seisaku/bunkazai/shokai/sekai_isan/ichiran/</a>／奈良県「飛鳥・藤原の宮都 世界文化遺産登録決定！」<a href="https://www.pref.nara.lg.jp/n002/p151340.html" target="_blank" rel="noopener">https://www.pref.nara.lg.jp/n002/p151340.html</a>／福井県「文化財保護の歴史」<a href="http://bunkazai.pref.fukui.lg.jp/protect-history/" target="_blank" rel="noopener">http://bunkazai.pref.fukui.lg.jp/protect-history/</a></p>
+<nav class="tb-nav"><a href="#textbook-ch5">← 前の章：第5章</a><a href="#textbook-ch1">目次（第1章）へ戻る ↑</a></nav>
+</div>
+</div>
   </section>
   <section class="mapbox" id="mapSection">
     <h2>どこに何があるかマップ</h2>
@@ -292,7 +565,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v1.4</div>
+    <div>奈良歴史まとめ バージョン v1.5</div>
   </div>
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -429,12 +702,43 @@ document.getElementById("updateBtn").addEventListener("click",()=>loadData(true)
 
 /* ===== AIに聞く（BYOK: 自分のAPIキーを持ち込む方式・複数AI同時利用） ===== */
 const AI_PROVIDERS=[
-  {id:"gemini",label:"Google Gemini（無料枠）",defaultModel:"gemini-2.5-flash",defaultEnabled:true},
-  {id:"groq",label:"Groq（無料枠）",defaultModel:"openai/gpt-oss-120b",defaultEnabled:true},
-  {id:"openrouter",label:"OpenRouter（無料モデル）",defaultModel:"openrouter/free",defaultEnabled:true},
-  {id:"openai",label:"OpenAI（有料）",defaultModel:"gpt-4o-mini",defaultEnabled:false},
-  {id:"anthropic",label:"Anthropic Claude（有料）",defaultModel:"claude-sonnet-4-5",defaultEnabled:false}
+  {id:"gemini",label:"Google Gemini（無料枠）",defaultModel:"gemini-2.5-flash",defaultEnabled:true,defaultVisible:true},
+  {id:"groq",label:"Groq（無料枠）",defaultModel:"openai/gpt-oss-120b",defaultEnabled:true,defaultVisible:true},
+  {id:"openrouter",label:"OpenRouter（無料モデル）",defaultModel:"openrouter/free",defaultEnabled:true,defaultVisible:true},
+  {id:"cohere",label:"Cohere（無料トライアル・評価用）",defaultModel:"command-a-plus-05-2026",defaultEnabled:false,defaultVisible:true},
+  {id:"openai",label:"OpenAI（有料）",defaultModel:"gpt-4o-mini",defaultEnabled:false,defaultVisible:false},
+  {id:"anthropic",label:"Anthropic Claude（有料）",defaultModel:"claude-sonnet-4-5",defaultEnabled:false,defaultVisible:false},
+  {id:"deepseek",label:"DeepSeek（有料・中国系）",defaultModel:"deepseek-chat",defaultEnabled:false,defaultVisible:false},
+  {id:"qwen",label:"Qwen / Alibaba（有料・中国系）",defaultModel:"qwen-plus",defaultEnabled:false,defaultVisible:false},
+  {id:"moonshot",label:"Moonshot Kimi（有料・中国系）",defaultModel:"kimi-k2.6",defaultEnabled:false,defaultVisible:false}
 ];
+function aiProviderVisible(p){
+  const v=localStorage.getItem(AI_LS_PREFIX+"visible-"+p.id);
+  return v==null?p.defaultVisible!==false:v!=="0";
+}
+function aiRenderVisibility(){
+  const box=document.getElementById("aiVisibility");
+  if(!box)return;
+  box.innerHTML="";
+  const h=document.createElement("h3");h.textContent="プロバイダの表示設定";box.appendChild(h);
+  const note=document.createElement("p");note.className="ai-note";
+  note.textContent="設定欄に表示するプロバイダを選べます。非表示にしてもキー・モデル・有効化の設定は保持されますが、問い合わせの対象からは外れます（意図しない送信を防ぐため）。";
+  box.appendChild(note);
+  const list=document.createElement("div");list.className="vis-list";
+  AI_PROVIDERS.forEach(p=>{
+    const lab=document.createElement("label");
+    const chk=document.createElement("input");chk.type="checkbox";chk.checked=aiProviderVisible(p);
+    chk.setAttribute("aria-label",p.label+"を表示");
+    chk.addEventListener("change",()=>{
+      localStorage.setItem(AI_LS_PREFIX+"visible-"+p.id,chk.checked?"1":"0");
+      aiRenderProviderRows();
+    });
+    lab.appendChild(chk);
+    lab.appendChild(document.createTextNode(p.label));
+    list.appendChild(lab);
+  });
+  box.appendChild(list);
+}
 const AI_LS_PREFIX="nara-history-ai-";
 let aiHistoryByProvider={}; // provider -> [{role,text}] メモリ内のみ
 
@@ -574,9 +878,10 @@ function aiManualAnswer(target,promptText){
 }
 
 function aiRenderProviderRows(){
+  aiRenderVisibility();
   const box=document.getElementById("aiProviders");
   box.innerHTML="";
-  AI_PROVIDERS.forEach(p=>{
+  AI_PROVIDERS.filter(p=>aiProviderVisible(p)).forEach(p=>{
     const row=document.createElement("div");
     row.className="ai-provider-row";
     const hasKey=!!localStorage.getItem(AI_LS_PREFIX+"key-"+p.id);
@@ -628,9 +933,13 @@ document.getElementById("aiBtn").addEventListener("click",()=>{
 });
 document.getElementById("aiSaveKey").addEventListener("click",()=>{
   AI_PROVIDERS.forEach(p=>{
-    const model=document.getElementById("aiModel-"+p.id).value.trim();
-    const key=document.getElementById("aiKey-"+p.id).value.trim();
-    const enabled=document.getElementById("aiEnabled-"+p.id).checked;
+    const modelEl=document.getElementById("aiModel-"+p.id);
+    const keyEl=document.getElementById("aiKey-"+p.id);
+    const enabledEl=document.getElementById("aiEnabled-"+p.id);
+    if(!modelEl||!keyEl||!enabledEl)return; // 非表示プロバイダの設定は保持する
+    const model=modelEl.value.trim();
+    const key=keyEl.value.trim();
+    const enabled=enabledEl.checked;
     if(model)localStorage.setItem(AI_LS_PREFIX+"model-"+p.id,model);
     if(key)localStorage.setItem(AI_LS_PREFIX+"key-"+p.id,key);
     localStorage.setItem(AI_LS_PREFIX+"enabled-"+p.id,enabled?"1":"0");
@@ -708,8 +1017,8 @@ async function aiCall(provider,model,key,system,history){
     if(!parts)throw new Error("回答を取得できませんでした");
     return parts.map(p=>p.text||"").join("");
   }
-  if(provider==="openai"||provider==="groq"||provider==="openrouter"){
-    const endpoint={openai:"https://api.openai.com/v1/chat/completions",groq:"https://api.groq.com/openai/v1/chat/completions",openrouter:"https://openrouter.ai/api/v1/chat/completions"}[provider];
+  if(["openai","groq","openrouter","cohere","deepseek","qwen","moonshot"].includes(provider)){
+    const endpoint={openai:"https://api.openai.com/v1/chat/completions",groq:"https://api.groq.com/openai/v1/chat/completions",openrouter:"https://openrouter.ai/api/v1/chat/completions",cohere:"https://api.cohere.ai/compatibility/v1/chat/completions",deepseek:"https://api.deepseek.com/chat/completions",qwen:"https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",moonshot:"https://api.moonshot.ai/v1/chat/completions"}[provider];
     const res=await fetch(endpoint,{
       method:"POST",
       headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
@@ -739,7 +1048,7 @@ let aiAbort=false;
 let aiLastSession=null;
 
 function aiTargets(){
-return AI_PROVIDERS.map(p=>{
+return AI_PROVIDERS.filter(p=>aiProviderVisible(p)).map(p=>{
 const enabledEl=document.getElementById("aiEnabled-"+p.id);
 const enabled=enabledEl?enabledEl.checked:(localStorage.getItem(AI_LS_PREFIX+"enabled-"+p.id)==null?p.defaultEnabled:localStorage.getItem(AI_LS_PREFIX+"enabled-"+p.id)!=="0");
 const modelEl=document.getElementById("aiModel-"+p.id);
@@ -778,7 +1087,7 @@ const question=qEl.value.trim();
 if(!question)return;
 const targets=aiTargets();
 if(!targets.length){
-aiAppendMsg("error","有効な参加者がありません。APIを使う場合はAIにチェックを入れAPIキーを入力して「設定を保存」を押してください。APIキーなしの場合は「手動（コピペ）参加者」を追加して有効化してください。無料で使えるAPIはGemini・Groq・OpenRouter（無料モデル）です。入手方法は上の「APIキーの入手方法」ボタンから確認できます。");
+aiAppendMsg("error","有効な参加者がありません。APIを使う場合はAIにチェックを入れAPIキーを入力して「設定を保存」を押してください。APIキーなしの場合は「手動（コピペ）参加者」を追加して有効化してください。無料で使えるAPIはGemini・Groq・OpenRouter（無料モデル）とCohere（無料トライアル・評価用）です。表示設定で隠れているプロバイダは対象外です。入手方法は上の「APIキーの入手方法」ボタンから確認できます。");
 return;
 }
 const mode=document.getElementById("aiMode").value;
@@ -1007,6 +1316,12 @@ document.getElementById("aiQuestion").addEventListener("keydown",e=>{
   if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();aiAsk();}
 });
 
+document.getElementById("textbookBtn").addEventListener("click",()=>{
+const panel=document.getElementById("textbookPanel");
+panel.hidden=!panel.hidden;
+document.getElementById("textbookBtn").setAttribute("aria-expanded",String(!panel.hidden));
+if(!panel.hidden)panel.scrollIntoView({behavior:"smooth",block:"start"});
+});
 document.getElementById("searchBox").addEventListener("input",e=>{query=e.target.value;render();});
 loadData(false);
 </script>

@@ -125,3 +125,38 @@ GitHub Pages で公開し、URLを知っている人だけが見る運用（宣�
 - 議論場所への保存に手動参加者の発言も含まれる。回答表示はtextContent描画（XSS対策維持）。
 - APIキーの入手方法セクションに手動モードの使い方を追記
   （無料でChatGPT等を参加させる方法、メールを与えても自動参加できない旨）。
+
+## 2026-12-11 v1.5 プロバイダ追加・表示切替・データ201件・歴史教科書タブ
+
+- AIプロバイダ追加（2026-12-11調査・CORS実測に基づく）:
+  - Cohere: トライアルキー無料・カード不要、Chat 20回/分・月1,000回まで。
+    評価用・商用不可を画面と説明に明記。OpenAI互換
+    `https://api.cohere.ai/compatibility/v1`、既定 `command-a-plus-05-2026`。
+    既定は表示するが無効から開始。
+  - DeepSeek・Qwen（Alibaba DashScope国際版）・Moonshot（Kimi）: 中国系事業者、
+    従量課金で無料枠実質なし。有料扱い・既定無効・初期非表示とし、
+    送信先が中国系事業者である旨を設定画面と説明に明記。
+    エンドポイント: DeepSeek `https://api.deepseek.com/chat/completions`（既定 `deepseek-chat`）、
+    Qwen `https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions`（既定 `qwen-plus`）、
+    Moonshot `https://api.moonshot.ai/v1/chat/completions`（既定 `kimi-k2.6`）。
+  - 追加しなかったもの: Hugging Face（無料クレジット廃止）、
+    GitHub Models / SambaNova / NVIDIA NIM / Zhipu（ブラウザからCORSで直接呼べない）、
+    Together AI / Fireworks（無料枠なし）、Cerebras / Mistral（前回調査どおり）、
+    Cloudflare Workers AI（アカウントID＋トークンの2要素が必要）。
+- プロバイダの表示／非表示切替: AI設定パネル上部の「プロバイダの表示設定」で
+  各プロバイダの表示チェックを切り替え可能（localStorage保存）。
+  既定表示: Gemini・Groq・OpenRouter・Cohere。
+  既定非表示: OpenAI・Claude・DeepSeek・Qwen・Moonshot。
+  非表示でもキー・モデル・有効化設定は保持され、非表示プロバイダは問い合わせ対象から外れる。
+- APIキーの入手方法セクションに追加プロバイダ分（Cohere・DeepSeek・Qwen・Moonshot）の
+  手順・公式リンク・注意を追記。
+- データを157件から201件へ拡充（batch-d1/d2をマージ、マーカー137件）。
+  カテゴリ別: 寺院・神社53／古墳38／学術・研究25／人物・事件24／遺跡・集落22／
+  宮跡・都城15／年表・時代解説15／世界遺産5／発掘・木簡3／最新ニュース1。
+- 歴史教科書タブ: ヘッダーの「歴史教科書」ボタンで開閉する教科書形式セクション。
+  目次＋6章（第1章 弥生・古墳時代の大和、第2章 飛鳥時代、第3章 藤原京と律令国家、
+  第4章 平城京と奈良時代、第5章 平安〜中世の奈良、第6章 近世・近代の奈良）。
+  各章に本文・重要語句・年表小表・関連記事リンク（計24件）・章末出典・前後章移動。
+  画像は各章2枚・計12枚、Wikimedia Commonsでライセンス確認済みのもののみ
+  （CC0 / CC BY-SA 3.0、作者・ライセンスをfigcaptionに明記、500pxサムネイル、
+  alt・loading=lazy付き。読み込み失敗でも本文は読める）。
