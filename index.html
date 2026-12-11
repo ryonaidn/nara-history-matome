@@ -320,7 +320,7 @@ footer{padding:22px 0 32px;line-height:1.9}
 .ency-detail img{max-width:100%;border-radius:12px}
 .ency-meta{font-size:14px;background:rgba(0,0,0,.04);border-radius:12px;padding:12px;margin:12px 0}
 
-/* ===== v2.1 文字色コントラスト調整 ===== */
+/* ===== v2.2 文字色コントラスト調整 ===== */
 :root{--ink:#1f1d18;--muted:#57503f;--green:#1f4529;--accent:#8f3f1c}
 body{color:var(--ink)}
 a{color:#1f4529}
@@ -373,6 +373,17 @@ a{color:#1f4529}
 .tb-read-check{margin-left:10px;font-size:13px;font-weight:700}
 @media(max-width:640px){.chrono-item{flex-direction:column;gap:2px}.chrono-date{flex:none}}
 .rel-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fffdf7;border:1px solid var(--line);border-radius:12px}.rel-tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.rel-tools select,.rel-tools button{min-height:44px;font-size:15px}
+
+.rel-modal{position:fixed;inset:0;background:rgba(20,25,20,.55);z-index:9999;display:flex;align-items:flex-end;justify-content:center}
+.rel-sheet{background:var(--surface,#fffdf7);color:var(--text,#1f1d18);width:min(640px,100%);max-height:86vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px 20px 28px;box-shadow:0 -8px 32px rgba(0,0,0,.25)}
+.rel-sheet h3{margin:0 44px 4px 0;font-size:24px}
+.rel-sheet .yomi{color:var(--muted,#57503f);margin:0 0 12px}
+.rel-sheet dl{display:grid;grid-template-columns:92px 1fr;gap:8px 12px;margin:12px 0}
+.rel-sheet dt{font-weight:700;color:var(--muted,#57503f)}
+.rel-sheet dd{margin:0}
+.rel-close{float:right;min-width:44px;min-height:44px;font-size:20px;border-radius:999px}
+.rel-sheet button,.rel-sheet a.rel-link{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;margin:6px 6px 0 0;border-radius:999px;border:1px solid var(--line,#ccc);background:var(--surface,#fff);color:inherit;text-decoration:none;cursor:pointer;font-size:15px}
+@media(min-width:700px){.rel-modal{align-items:center}.rel-sheet{border-radius:18px}}
 </style>
 </head>
 <body>
@@ -658,7 +669,7 @@ a{color:#1f4529}
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v2.1</div>
+    <div>奈良歴史まとめ バージョン v2.2</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -1985,7 +1996,7 @@ async function loadCourses(){
     });
   }catch(e){body.innerHTML="<p>散策コースの読み込みに失敗しました。</p>";}
 }
-// 家系図レンダラー（v2.1）: 伝統的な縦型家系図形式
+// 家系図レンダラー（v2.2）: 伝統的な縦型家系図形式
 // データ形式: relations.json {groups:[{id,title,name,era,crest,note,people:[{id,name,gen,col,relation,years,note,parents:[],spouse}]}]}
 // 既存の loadRelations() を置き換える。百科事典ジャンプ（loadEncy/showEncy/encyItems）は既存関数を利用。
 let relData=null, relZoom=1;
@@ -2029,6 +2040,36 @@ function relVerticalText(NS,text,x,y,size,weight,fill,anchorTop){
   });
   return t;
 }
+
+function relPersonDetail(g,p){
+  const old=document.querySelector(".rel-modal");if(old)old.remove();
+  const byId={};g.people.forEach(x=>byId[x.id]=x);
+  const names=ids=>(ids||[]).map(id=>byId[id]?byId[id].name:id).filter(Boolean).join("、")||"―";
+  const children=g.people.filter(x=>(x.parents||[]).includes(p.id)).map(x=>x.name).join("、")||"―";
+  const related=(relData.groups||[]).filter(gr=>gr.id!==g.id&&gr.people.some(x=>x.name===p.name));
+  const modal=document.createElement("div");modal.className="rel-modal";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");
+  const sheet=document.createElement("div");sheet.className="rel-sheet";
+  const close=document.createElement("button");close.className="rel-close";close.type="button";close.textContent="×";close.setAttribute("aria-label","閉じる");
+  close.onclick=()=>modal.remove();sheet.appendChild(close);
+  const h3=document.createElement("h3");h3.textContent=p.name;sheet.appendChild(h3);
+  if(p.yomi){const y=document.createElement("p");y.className="yomi";y.textContent=p.yomi;sheet.appendChild(y);}
+  const dl=document.createElement("dl");
+  [["生没年・在位",p.years||"―"],["続柄",p.relation||"―"],["父母",names(p.parents)],["配偶者",p.spouse&&byId[p.spouse]?byId[p.spouse].name:"―"],["子",children],["主な事績・注記",p.note||"―"],["掲載図",g.title]].forEach(([k,v])=>{
+    const dt=document.createElement("dt");dt.textContent=k;const dd=document.createElement("dd");dd.textContent=v;dl.append(dt,dd);
+  });
+  sheet.appendChild(dl);
+  related.forEach(gr=>{
+    const b=document.createElement("button");b.type="button";b.textContent="「"+gr.title+"」でも見る";
+    b.onclick=()=>{modal.remove();const sel=document.querySelector(".rel-tools select");if(sel){sel.value=(relData.groups||[]).indexOf(gr);sel.dispatchEvent(new Event("change"));}};
+    sheet.appendChild(b);
+  });
+  const enc=document.createElement("button");enc.type="button";enc.textContent="百科事典で見る";
+  enc.onclick=async()=>{modal.remove();const panel=document.getElementById("encyPanel");panel.hidden=false;document.getElementById("encyBtn").setAttribute("aria-expanded","true");await loadEncy();const e=encyItems.find(x=>x.name===p.name);if(e)showEncy(e);else{document.getElementById("encySearch").value=p.name;renderEncy();panel.scrollIntoView({behavior:"smooth"});}};
+  sheet.appendChild(enc);
+  modal.appendChild(sheet);
+  modal.addEventListener("click",e=>{if(e.target===modal)modal.remove();});
+  document.body.appendChild(modal);close.focus();
+}
 function renderRelations(){
   const body=document.getElementById("relBody");body.innerHTML="";
   const tools=document.createElement("div");tools.className="rel-tools";
@@ -2055,7 +2096,19 @@ function renderRelations(){
     const scroll=document.createElement("div");scroll.className="rel-scroll";
     const NS="http://www.w3.org/2000/svg";
     const colW=92,rowH=210,padX=70,padTop=150;
-    const maxCol=Math.max(...g.people.map(p=>p.col||0),0);
+    // 自動配置: 世代ごとに親の位置順に並べて重なりを避ける
+    const byId0={};g.people.forEach(p=>byId0[p.id]=p);
+    const gens={};g.people.forEach(p=>{(gens[p.gen||0]=gens[p.gen||0]||[]).push(p);});
+    Object.keys(gens).map(Number).sort((a,b)=>a-b).forEach(gen=>{
+      const arr=gens[gen];
+      arr.sort((a,b)=>{
+        const ka=Math.min(...(a.parents||[]).map(id=>byId0[id]&&byId0[id]._col!=null?byId0[id]._col:999),999);
+        const kb=Math.min(...(b.parents||[]).map(id=>byId0[id]&&byId0[id]._col!=null?byId0[id]._col:999),999);
+        return ka-kb||(a.col||0)-(b.col||0);
+      });
+      arr.forEach((p,i)=>p._col=i);
+    });
+    const maxCol=Math.max(...g.people.map(p=>p._col||0),0);
     const maxGen=Math.max(...g.people.map(p=>p.gen||0),0);
     const W=padX*2+(maxCol+1)*colW+90, H=padTop+(maxGen+1)*rowH+40;
     const svg=document.createElementNS(NS,"svg");
@@ -2075,7 +2128,7 @@ function renderRelations(){
     svg.appendChild(titleBox);
     svg.appendChild(relVerticalText(NS,g.title,W-44,52,22,"700","#1f1d18"));
     const byId={};g.people.forEach(p=>byId[p.id]=p);
-    const px=p=>padX+(p.col||0)*colW+colW/2;
+    const px=p=>padX+(p._col!=null?p._col:(p.col||0))*colW+colW/2;
     const py=p=>padTop+(p.gen||0)*rowH;
     const RED="#b03a2e";
     function line(x1,y1,x2,y2){
@@ -2120,12 +2173,7 @@ function renderRelations(){
       const title=document.createElementNS(NS,"title");
       title.textContent=p.name+(p.years?"（"+p.years+"）":"")+(p.note?"："+p.note:"");
       grp.appendChild(title);
-      grp.addEventListener("click",async()=>{
-        const panel=document.getElementById("encyPanel");panel.hidden=false;
-        document.getElementById("encyBtn").setAttribute("aria-expanded","true");
-        await loadEncy();const e=encyItems.find(x=>x.name===p.name);
-        if(e)showEncy(e);else{document.getElementById("encySearch").value=p.name;renderEncy();panel.scrollIntoView({behavior:"smooth"});}
-      });
+      grp.addEventListener("click",()=>relPersonDetail(g,p));
       svg.appendChild(grp);
       if(p.note){
         const noteEl=relVerticalText(NS,p.note.length>26?p.note.slice(0,26)+"…":p.note,px(p)-40,py(p)+16,9,"","#8a7a5a");
