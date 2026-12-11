@@ -434,6 +434,7 @@ nav.main-menu button,nav.main-menu button#aiBtn,nav.main-menu button#discussBtn,
 nav.main-menu button:hover{background:rgba(255,255,255,.12)}
 nav.main-menu button.active{background:#fff;color:#17351f;border-bottom-color:var(--gold)}
 html,body{overflow-x:hidden;max-width:100%}*{box-sizing:border-box}img,svg,table{max-width:100%}.rel-scroll svg{max-width:none}#backToTop{display:block!important}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -453,6 +454,12 @@ html,body{overflow-x:hidden;max-width:100%}*{box-sizing:border-box}img,svg,table
 <nav class="cats" id="catBar" aria-label="記事カテゴリ"><div class="wrap cats-head"><span class="cats-label">記事カテゴリで絞り込む</span></div><div class="wrap" id="catNav"></div></nav>
 <div class="wrap">
   <div id="todayBox" hidden></div>
+<section class="mapbox" id="mapSection" hidden>
+    <h2>どこに何があるかマップ</h2>
+    <p class="map-note">奈良県内の遺跡・史跡・古墳・寺院神社などの場所をマーカーで表示します。「まとめ」のカテゴリ・検索で絞り込んだ状態がマーカーにも反映されます。マーカーをタップすると説明と記事へのリンクが出ます。範囲の広い遺跡・古墳群は代表点に置いています。地図タイルはOpenStreetMapを利用しています。</p>
+    <div id="map" role="application" aria-label="奈良の遺跡・史跡マップ"></div>
+    <div class="map-legend" id="mapLegend"></div>
+  </section>
   <section class="aipanel" id="aiPanel" hidden>
     <h2>AIに聞く・議論する（自分のAIを持ち込む）</h2>
     <p class="ai-note">お持ちのAIサービスのAPIキーを入力すると、<strong>奈良の話題に限らず、どんなテーマでも</strong>質問や議論ができます。Gemini・OpenAI・Claudeを同時に設定でき、有効化した複数のAIへ並行して問い合わせて回答を見比べたり、AI同士に議論させたりできます。奈良の話題では、このサイトの記事データを参考資料として添付できます（下のトグルで切り替え可能）。APIキーは<strong>このブラウザのlocalStorageにのみ保存</strong>され、サイト運営側のサーバーには送信されません（静的サイトのため、送信先は選んだAI事業者のAPIだけです）。キーの管理・利用料金は自己責任でお願いします。共用端末では使わないでください。議論モードはラウンド数×参加AIの数だけAPIを呼ぶため、通常の質問より利用料金が増えます。</p>
@@ -710,18 +717,10 @@ html,body{overflow-x:hidden;max-width:100%}*{box-sizing:border-box}img,svg,table
     </div>
   </aside>
 </main>
-<div class="wrap">
-  <section class="mapbox" id="mapSection" hidden>
-    <h2>どこに何があるかマップ</h2>
-    <p class="map-note">奈良県内の遺跡・史跡・古墳・寺院神社などの場所をマーカーで表示します。「まとめ」のカテゴリ・検索で絞り込んだ状態がマーカーにも反映されます。マーカーをタップすると説明と記事へのリンクが出ます。範囲の広い遺跡・古墳群は代表点に置いています。地図タイルはOpenStreetMapを利用しています。</p>
-    <div id="map" role="application" aria-label="奈良の遺跡・史跡マップ"></div>
-    <div class="map-legend" id="mapLegend"></div>
-  </section>
-</div>
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v3.9</div>
+    <div>奈良歴史まとめ バージョン v3.10</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -750,6 +749,7 @@ function initMap(){
 }
 
 function renderMap(){
+  if(document.getElementById("mapSection").hidden)return;
   initMap();
   if(!map)return;
   markerLayer.clearLayers();
@@ -2436,7 +2436,7 @@ document.getElementById("mikataBtn").addEventListener("click",()=>{
       var on=(isMatome&&b.id==="homeBtn")||(isMap&&b.id==="mapBtn")||(view==="panel"&&b.id===open);
       b.classList.toggle("active",!!on);
     });
-    if((isMap||isMatome)&&typeof map!=="undefined"&&map)setTimeout(function(){map.invalidateSize();},60);
+    if(isMap){requestAnimationFrame(function(){if(typeof renderMap==="function")renderMap();if(typeof map!=="undefined"&&map){map.invalidateSize();setTimeout(function(){map.invalidateSize();},200);setTimeout(function(){map.invalidateSize();},600);}});}
   }
   function closePanels(){
     PANELS.forEach(function(pair){var p=el(pair[1]);if(p)p.hidden=true;
