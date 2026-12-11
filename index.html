@@ -887,7 +887,7 @@ nav.main-menu button.active{background:#f4f8e3;color:#3d5a14;border-bottom-color
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v5.7</div>
+    <div>奈良歴史まとめ バージョン v5.8</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -2265,7 +2265,12 @@ function relPersonDetail(g,p){
   const old=document.querySelector(".rel-modal");if(old)old.remove();
   const byId={};g.people.forEach(x=>byId[x.id]=x);
   const names=ids=>(ids||[]).map(id=>byId[id]?byId[id].name:id).filter(Boolean).join("、")||"―";
-  const children=g.people.filter(x=>(x.parents||[]).includes(p.id)).map(x=>x.name).join("、")||"―";
+  const spouseIds=[...new Set([p.spouse,...g.people.filter(x=>x.spouse===p.id).map(x=>x.id)].filter(id=>id&&byId[id]))];
+  const spouseNames=spouseIds.map(id=>byId[id].name).join("、")||"―";
+  const children=g.people.filter(x=>(x.parents||[]).includes(p.id)).map(x=>{
+    const other=(x.parents||[]).filter(id=>id!==p.id&&byId[id]).map(id=>byId[id].name);
+    return x.name+(other.length?"（"+other.join("・")+"との子）":"");
+  }).join("、")||"―";
   const related=(relData.groups||[]).filter(gr=>gr.id!==g.id&&gr.people.some(x=>x.name===p.name));
   const modal=document.createElement("div");modal.className="rel-modal";modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");
   const sheet=document.createElement("div");sheet.className="rel-sheet";
@@ -2280,7 +2285,7 @@ function relPersonDetail(g,p){
   const achP=document.createElement("p");achP.textContent=p.note||"記録が少なく、実績は不明です。";ach.appendChild(achP);
   sheet.appendChild(ach);
   const dl=document.createElement("dl");
-  [["年齢",ageText],["生没年・在位",p.years||"不明"],["続柄",p.relation||"―"],["父母",names(p.parents)],["配偶者",p.spouse&&byId[p.spouse]?byId[p.spouse].name:"―"],["子",children],["掲載図",g.title]].forEach(([k,v])=>{
+  [["年齢",ageText],["生没年・在位",p.years||"不明"],["続柄",p.relation||"―"],["父母",names(p.parents)],["配偶者",spouseNames],["子",children],["掲載図",g.title]].forEach(([k,v])=>{
     const dt=document.createElement("dt");dt.textContent=k;const dd=document.createElement("dd");dd.textContent=v;dl.append(dt,dd);
   });
   sheet.appendChild(dl);
@@ -2317,22 +2322,45 @@ function renderRelations(){
     holder.innerHTML="";
     const g=(relData.groups||[])[+sel.value];if(!g)return;
     const note=document.createElement("p");note.className="ai-note";
-    note.textContent="凡例：塗りは金＝天皇、薄金＝皇子・皇女・皇后などの皇族、濃茶＝外部の家系。縁は深緑＝男性、臙脂＝女性、灰＝不明。名前の下の丸数字＝天皇の代数（南＝南朝、北＝北朝）、結婚＝二重線。 "+(g.era?g.era+" ／ ":"")+g.people.length+"人"+(g.note?" ― "+g.note:"")+" 横にスクロールできます。人物名を押すと百科事典の項目へ飛びます（項目がある場合）。";
+    note.textContent="凡例：塗りは金＝天皇、薄金＝皇子・皇女・皇后などの皇族、濃茶＝外部の家系。縁は深緑＝男性、臙脂＝女性、灰＝不明。名前の下の丸数字＝天皇の代数（南＝南朝、北＝北朝）、婚姻＝名前の箱の下を通る臙脂色の二重線（中点の丸から子へつながる）、親子＝茶色の実線。配偶者はなるべく隣に並べています。 "+(g.era?g.era+" ／ ":"")+g.people.length+"人"+(g.note?" ― "+g.note:"")+" 横にスクロールできます。人物名を押すと百科事典の項目へ飛びます（項目がある場合）。";
     holder.appendChild(note);
     const scroll=document.createElement("div");scroll.className="rel-scroll";
     const NS="http://www.w3.org/2000/svg";
-    const colW=172,rowH=350,padX=90,padTop=170;
+    const colW=172,rowH=430,padX=90,padTop=170;
     // 自動配置: 世代ごとに親の位置順に並べて重なりを避ける
     const byId0={};g.people.forEach(p=>byId0[p.id]=p);
     const gens={};g.people.forEach(p=>{(gens[p.gen||0]=gens[p.gen||0]||[]).push(p);});
     Object.keys(gens).map(Number).sort((a,b)=>a-b).forEach(gen=>{
       const arr=gens[gen];
-      arr.sort((a,b)=>{
-        const ka=Math.min(...(a.parents||[]).map(id=>byId0[id]&&byId0[id]._col!=null?byId0[id]._col:999),999);
-        const kb=Math.min(...(b.parents||[]).map(id=>byId0[id]&&byId0[id]._col!=null?byId0[id]._col:999),999);
-        return ka-kb||(a.col||0)-(b.col||0);
+      const inGen=new Set(arr.map(p=>p.id));
+      const adj={};arr.forEach(p=>adj[p.id]=new Set());
+      arr.forEach(p=>{
+        if(p.spouse&&inGen.has(p.spouse)){adj[p.id].add(p.spouse);adj[p.spouse].add(p.id);}
       });
-      arr.forEach((p,i)=>p._col=i);
+      const parentKey=p=>Math.min(...(p.parents||[]).map(id=>byId0[id]&&byId0[id]._col!=null?byId0[id]._col:999),999);
+      const seen=new Set(),components=[];
+      arr.forEach(p=>{
+        if(seen.has(p.id))return;
+        const comp=[],stack=[p];seen.add(p.id);
+        while(stack.length){const cur=stack.pop();comp.push(cur);
+          adj[cur.id].forEach(id=>{if(!seen.has(id)){seen.add(id);stack.push(byId0[id]);}});}
+        components.push(comp);
+      });
+      components.sort((A,B)=>{
+        const ka=Math.min(...A.map(parentKey)),kb=Math.min(...B.map(parentKey));
+        const ca=Math.min(...A.map(p=>p.col||0)),cb=Math.min(...B.map(p=>p.col||0));
+        return ka-kb||ca-cb;
+      });
+      let col=0;
+      components.forEach(comp=>{
+        // 配偶者が多い人物を真ん中に、配偶者を左右に並べる
+        const hub=comp.slice().sort((a,b)=>adj[b.id].size-adj[a.id].size||(a.col||0)-(b.col||0))[0];
+        const partners=[...adj[hub.id]].map(id=>byId0[id]).sort((a,b)=>(a.col||0)-(b.col||0));
+        const rest=comp.filter(p=>p!==hub&&!partners.includes(p)).sort((a,b)=>parentKey(a)-parentKey(b)||(a.col||0)-(b.col||0));
+        const half=Math.ceil(partners.length/2);
+        const ordered=[...partners.slice(0,half),hub,...partners.slice(half),...rest];
+        ordered.forEach(p=>p._col=col++);
+      });
     });
     const maxCol=Math.max(...g.people.map(p=>p._col||0),0);
     const maxGen=Math.max(...g.people.map(p=>p.gen||0),0);
@@ -2363,19 +2391,56 @@ function renderRelations(){
     const px=p=>padX+(p._col!=null?p._col:(p.col||0))*colW+colW/2;
     const py=p=>padTop+(p.gen||0)*rowH;
     const RED="#b03a2e";
-    function line(x1,y1,x2,y2){
+    function line(x1,y1,x2,y2,color,width){
       const l=document.createElementNS(NS,"line");
       l.setAttribute("x1",x1);l.setAttribute("y1",y1);l.setAttribute("x2",x2);l.setAttribute("y2",y2);
-      l.setAttribute("stroke",RED);l.setAttribute("stroke-width","1.8");svg.appendChild(l);
+      l.setAttribute("stroke",color||RED);l.setAttribute("stroke-width",width||"1.8");
+      l.setAttribute("stroke-linecap","round");svg.appendChild(l);
     }
-    // 夫婦の横線
-    const drawnSpouse=new Set();
+    // 婚姻線: 名前の箱の下のレーンに臙脂色の二重線。重なる区間はレーンを分ける
+    const MARRIAGE="#c2185b",CHILD_LINE="#8a5a2b";
+    const marriagePairs=[],seenPair=new Set();
     g.people.forEach(p=>{
-      if(p.spouse&&byId[p.spouse]&&!drawnSpouse.has(p.id)){
-        const s=byId[p.spouse];drawnSpouse.add(p.id);drawnSpouse.add(s.id);
-        line(px(p),py(p)+30,px(s),py(s)+30);
-        line(px(p),py(p)+38,px(s),py(s)+38);
+      if(p.spouse&&byId[p.spouse]){
+        const key=[p.id,p.spouse].sort().join("+");
+        if(!seenPair.has(key)){seenPair.add(key);marriagePairs.push([p,byId[p.spouse]]);}
       }
+    });
+    // 人物ごとに婚姻線の付け根をずらして重なりを避ける
+    const stubOffset={};
+    g.people.forEach(p=>{
+      const mine=marriagePairs.filter(([a,b])=>a===p||b===p)
+        .sort((m1,m2)=>px(m1[0]===p?m1[1]:m1[0])-px(m2[0]===p?m2[1]:m2[0]));
+      mine.forEach((m,i)=>{stubOffset[[m[0].id,m[1].id].sort().join("+")+"@"+p.id]=(i-(mine.length-1)/2)*14;});
+    });
+    const marriageMid={};
+    const byBaseGen={};
+    marriagePairs.forEach(pair=>{
+      const baseGen=Math.max(pair[0].gen||0,pair[1].gen||0);
+      (byBaseGen[baseGen]=byBaseGen[baseGen]||[]).push(pair);
+    });
+    Object.entries(byBaseGen).forEach(([baseGen,pairs])=>{
+      const lanes=[]; // 各レーンの右端
+      pairs.map(pair=>{
+        const key=[pair[0].id,pair[1].id].sort().join("+");
+        const x1=px(pair[0])+(stubOffset[key+"@"+pair[0].id]||0);
+        const x2=px(pair[1])+(stubOffset[key+"@"+pair[1].id]||0);
+        return {pair,key,x1,x2,lo:Math.min(x1,x2),hi:Math.max(x1,x2)};
+      }).sort((a,b)=>a.lo-b.lo||a.hi-b.hi).forEach(m=>{
+        let lane=lanes.findIndex(hi=>hi<m.lo-6);
+        if(lane<0){lane=lanes.length;lanes.push(m.hi);}else lanes[lane]=m.hi;
+        const laneY=padTop+(+baseGen)*rowH+318+lane*13;
+        const [a,b]=m.pair;
+        line(m.x1,py(a)+254,m.x1,laneY,MARRIAGE,"2");
+        line(m.x2,py(b)+254,m.x2,laneY,MARRIAGE,"2");
+        line(m.x1,laneY,m.x2,laneY,MARRIAGE,"2.4");
+        line(m.x1,laneY+6,m.x2,laneY+6,MARRIAGE,"2.4");
+        const midX=(m.x1+m.x2)/2;
+        const dot=document.createElementNS(NS,"circle");
+        dot.setAttribute("cx",midX);dot.setAttribute("cy",laneY+3);dot.setAttribute("r","5");
+        dot.setAttribute("fill",MARRIAGE);svg.appendChild(dot);
+        marriageMid[m.key]={midX,laneY:laneY+3};
+      });
     });
     // 親子線: 親（夫婦なら中点）から下へ、子の世代で横バス、子へ縦線
     const families={};
@@ -2386,16 +2451,23 @@ function renderRelations(){
       (families[key]=families[key]||{parents:ps,children:[]}).children.push(p);
     });
     Object.values(families).forEach(f=>{
+      const key=f.parents.slice().sort().join("+");
+      const mm=marriageMid[key];
       const parentXs=f.parents.map(id=>px(byId[id]));
-      const midX=parentXs.reduce((a,b)=>a+b,0)/parentXs.length;
-      const parentY=Math.max(...f.parents.map(id=>py(byId[id])))+34; // 両親の間の結婚線の中点から子へ
+      const midX=mm?mm.midX:parentXs.reduce((a,b)=>a+b,0)/parentXs.length;
+      const parentY=mm?mm.laneY:Math.max(...f.parents.map(id=>py(byId[id])))+318;
       const childY=Math.min(...f.children.map(c=>py(c)));
-      const busY=childY-46;
-      line(midX,parentY,midX,busY);
+      const busY=childY-42;
+      line(midX,parentY,midX,busY,CHILD_LINE,"2");
       const childXs=f.children.map(c=>px(c));
       const lo=Math.min(midX,...childXs),hi=Math.max(midX,...childXs);
-      if(hi>lo)line(lo,busY,hi,busY);
-      f.children.forEach(c=>line(px(c),busY,px(c),py(c)-8));
+      if(hi>lo)line(lo,busY,hi,busY,CHILD_LINE,"2");
+      f.children.forEach(c=>{
+        line(px(c),busY,px(c),py(c)-10,CHILD_LINE,"2");
+        const dot=document.createElementNS(NS,"circle");
+        dot.setAttribute("cx",px(c));dot.setAttribute("cy",busY);dot.setAttribute("r","3.5");
+        dot.setAttribute("fill",CHILD_LINE);svg.appendChild(dot);
+      });
     });
     // 天皇の代数（丸数字バッジ用）: 全図から名前→代数を引く（再掲の天皇にも付ける）
     const daiMap={};
