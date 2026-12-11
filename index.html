@@ -350,6 +350,7 @@ a{color:#1f4529}
 
 #favBtn{background:transparent;color:#fff;border:1.5px solid #fff;border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:46px}
 #favBtn[aria-expanded=true]{background:#fff;color:#1f4529}
+.article-back{display:inline-block;margin:0 0 14px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font-weight:700;cursor:pointer;min-height:44px}
 .fav-star{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;min-height:36px;padding:4px 12px;cursor:pointer;font-size:14px;font-weight:700}
 .fav-star.on{color:#8f3f1c;border-color:#8f3f1c;background:#fdf3e3}
 .fav-item{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;margin-bottom:10px}
@@ -903,7 +904,7 @@ body>.wrap,footer .wrap{zoom:var(--fontScale,1)}
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v6.2</div>
+    <div>奈良歴史まとめ バージョン v6.3</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -912,6 +913,7 @@ body>.wrap,footer .wrap{zoom:var(--fontScale,1)}
 const CATEGORIES = ["すべて","最新ニュース","発掘・木簡","宮跡・都城","古墳","遺跡・集落","寺院・神社","世界遺産","学術・研究","人物・事件","年表・時代解説"];
 const CAT_COLORS = {"最新ニュース":"#c0392b","発掘・木簡":"#b5532a","宮跡・都城":"#7d3c98","古墳":"#8a6d1f","遺跡・集落":"#1e8449","寺院・神社":"#b03a5b","世界遺産":"#2166ac","学術・研究":"#117a8b","人物・事件":"#555555","年表・時代解説":"#2f5d3a"};
 let articles = [], updatedAt = null, activeCat = "すべて", query = "", knownIds = new Set();
+let singleArticleId = null, listScrollY = 0;
 let map = null, markerLayer = null;
 
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -947,18 +949,23 @@ function renderMap(){
   });
 }
 
-function jumpToArticle(id){
+function openArticle(id){
   const a=articles.find(x=>x.id===id);
-  if(a&&(activeCat!=="すべて"&&a.category!==activeCat)){activeCat="すべて";query="";document.getElementById("searchBox").value="";render();}
-  const el=document.getElementById("article-"+id);
-  if(el){
-    el.scrollIntoView({behavior:"smooth",block:"start"});
-    el.classList.add("highlight");
-    setTimeout(()=>el.classList.remove("highlight"),2500);
-  }
+  if(!a)return false;
+  if(!singleArticleId)listScrollY=window.scrollY;
+  singleArticleId=id;
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
   if(map)map.closePopup();
   return false;
 }
+function closeArticle(){
+  singleArticleId=null;
+  render();
+  window.scrollTo({top:listScrollY,behavior:"smooth"});
+  return false;
+}
+function jumpToArticle(id){return openArticle(id);}
 
 function showOnMap(id){
   const a=articles.find(x=>x.id===id);
@@ -980,33 +987,40 @@ function showOnMap(id){
 function renderCats(){
   document.getElementById("catNav").innerHTML = CATEGORIES.map(c=>
     `<button type="button" class="cat-btn${c===activeCat?" active":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
-  document.querySelectorAll(".cat-btn").forEach(b=>b.addEventListener("click",()=>{activeCat=b.dataset.cat;render();}));
+  document.querySelectorAll(".cat-btn").forEach(b=>b.addEventListener("click",()=>{singleArticleId=null;activeCat=b.dataset.cat;render();}));
   document.getElementById("catList").innerHTML = CATEGORIES.slice(1).map(c=>{
     const n=articles.filter(a=>a.category===c).length;
     return `<li><a href="#" data-cat="${esc(c)}">${esc(c)}</a><span>${n}件</span></li>`}).join("");
-  document.querySelectorAll("#catList a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();activeCat=a.dataset.cat;render();window.scrollTo({top:0,behavior:"smooth"});}));
+  document.querySelectorAll("#catList a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();singleArticleId=null;activeCat=a.dataset.cat;render();window.scrollTo({top:0,behavior:"smooth"});}));
 }
 
-function render(){
-  renderCats();
-  renderMap();
-  const q=query.trim().toLowerCase();
-  const list=articles.filter(a=>(activeCat==="すべて"||a.category===activeCat)&&
-    (!q||[a.title,a.summary,a.category,(a.tags||[]).join(" ")].join(" ").toLowerCase().includes(q)))
-    .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-  document.getElementById("articleList").innerHTML = list.length ? list.map(a=>`
+function articleCardHTML(a){
+  return `
     <article class="card" id="article-${esc(a.id)}">
       <div class="meta"><span class="badge">${esc(a.category)}</span><span>${fmtDate(a.date)}</span>${a.isNew?'<span class="newmark">NEW</span>':""}<button type="button" class="fav-star" data-fav-type="article" data-fav-id="${esc(a.id)}" aria-label="お気に入り">☆</button></div>
-      <h2 class="headline"><a href="${esc(a.source_url)}" target="_blank" rel="noopener">${esc(a.title)}</a></h2>
+      <h2 class="headline"><a href="#article-${esc(a.id)}" onclick="return openArticle('${esc(a.id)}')">${esc(a.title)}</a></h2>
       <p class="summary">${esc(a.summary)}</p>
       <div class="source">出典：<a href="${esc(a.source_url)}" target="_blank" rel="noopener">${esc(a.source_name)}</a></div>
       ${hasCoord(a)?`<div class="maplink"><a href="#mapSection" onclick="return showOnMap('${esc(a.id)}')">マップで場所を見る</a></div>`:""}
       ${(a.tags&&a.tags.length)?`<div class="tags">${a.tags.map(t=>"#"+esc(t)).join(" ")}</div>`:""}
-    </article>`).join("")
+    </article>`;
+}
+function render(){
+  renderCats();
+  renderMap();
+  const single=singleArticleId?articles.find(a=>a.id===singleArticleId):null;
+  if(singleArticleId&&!single)singleArticleId=null;
+  const q=query.trim().toLowerCase();
+  const list=articles.filter(a=>(activeCat==="すべて"||a.category===activeCat)&&
+    (!q||[a.title,a.summary,a.category,(a.tags||[]).join(" ")].join(" ").toLowerCase().includes(q)))
+    .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  document.getElementById("articleList").innerHTML = single
+    ? `<button type="button" class="article-back" onclick="return closeArticle()">← 記事一覧に戻る</button>`+articleCardHTML(single)
+    : list.length ? list.map(articleCardHTML).join("")
     : `<div class="empty">条件に合う記事がありません。検索語やカテゴリを変えてみてください。</div>`;
   const ranked=[...articles].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,7);
   document.getElementById("rankList").innerHTML=ranked.map(a=>
-    `<li><a href="${esc(a.source_url)}" target="_blank" rel="noopener">${esc(a.title)}</a></li>`).join("");
+    `<li><a href="#article-${esc(a.id)}" onclick="return openArticle('${esc(a.id)}')">${esc(a.title)}</a></li>`).join("");
   const markerCount=articles.filter(hasCoord).length;
   document.getElementById("lastUpdated").textContent = updatedAt ? `データ最終更新：${fmtDateTime(updatedAt)}（全${articles.length}件・マップ表示${markerCount}件）` : "";
 }
@@ -1038,6 +1052,7 @@ async function loadData(isUpdate){
 }
 
 document.getElementById("updateBtn").addEventListener("click",()=>loadData(true));
+document.getElementById("homeBtn").addEventListener("click",()=>{singleArticleId=null;render();});
 
 /* ===== AIに聞く（BYOK: 自分のAPIキーを持ち込む方式・複数AI同時利用） ===== */
 const AI_PROVIDERS=[
@@ -2009,7 +2024,7 @@ panel.hidden=!panel.hidden;
 document.getElementById("textbookBtn").setAttribute("aria-expanded",String(!panel.hidden));
 if(!panel.hidden){tbEnsureLoaded();}
 });
-document.getElementById("searchBox").addEventListener("input",e=>{query=e.target.value;render();});
+document.getElementById("searchBox").addEventListener("input",e=>{singleArticleId=null;query=e.target.value;render();});
 loadData(false);
 
 // ===== 百科事典 =====
