@@ -320,7 +320,7 @@ footer{padding:22px 0 32px;line-height:1.9}
 .ency-detail img{max-width:100%;border-radius:12px}
 .ency-meta{font-size:14px;background:rgba(0,0,0,.04);border-radius:12px;padding:12px;margin:12px 0}
 
-/* ===== v2.7 文字色コントラスト調整 ===== */
+/* ===== v2.8 文字色コントラスト調整 ===== */
 :root{--ink:#1f1d18;--muted:#57503f;--green:#1f4529;--accent:#8f3f1c}
 body{color:var(--ink)}
 a{color:#1f4529}
@@ -671,7 +671,7 @@ a{color:#1f4529}
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v2.7</div>
+    <div>奈良歴史まとめ バージョン v2.8</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -1998,7 +1998,7 @@ async function loadCourses(){
     });
   }catch(e){body.innerHTML="<p>散策コースの読み込みに失敗しました。</p>";}
 }
-// 家系図レンダラー（v2.7）: 伝統的な縦型家系図形式
+// 家系図レンダラー（v2.8）: 伝統的な縦型家系図形式
 // データ形式: relations.json {groups:[{id,title,name,era,crest,note,people:[{id,name,gen,col,relation,years,note,parents:[],spouse}]}]}
 // 既存の loadRelations() を置き換える。百科事典ジャンプ（loadEncy/showEncy/encyItems）は既存関数を利用。
 let relData=null, relZoom=1.2;
@@ -2099,7 +2099,7 @@ function renderRelations(){
     holder.innerHTML="";
     const g=(relData.groups||[])[+sel.value];if(!g)return;
     const note=document.createElement("p");note.className="ai-note";
-    note.textContent=(g.era?g.era+" ／ ":"")+g.people.length+"人"+(g.note?" ― "+g.note:"")+" 横にスクロールできます。人物名を押すと百科事典の項目へ飛びます（項目がある場合）。";
+    note.textContent="凡例：緑＝男性、臙脂＝女性、灰茶＝不明、金枠＝天皇、結婚＝二重線。 "+(g.era?g.era+" ／ ":"")+g.people.length+"人"+(g.note?" ― "+g.note:"")+" 横にスクロールできます。人物名を押すと百科事典の項目へ飛びます（項目がある場合）。";
     holder.appendChild(note);
     const scroll=document.createElement("div");scroll.className="rel-scroll";
     const NS="http://www.w3.org/2000/svg";
@@ -2185,9 +2185,13 @@ function renderRelations(){
       const isEmperor=/天皇|上皇|法皇/.test(p.name)||/天皇/.test(p.relation||"");
       const box=document.createElementNS(NS,"rect");
       box.setAttribute("x",px(p)-34);box.setAttribute("y",py(p)-8);box.setAttribute("width",68);box.setAttribute("height",262);
-      box.setAttribute("rx","14");box.setAttribute("fill",isEmperor?"#b03a2e":"#4a3520");
-      box.setAttribute("stroke",isEmperor?"#7c241a":"#2e2013");
-      box.setAttribute("stroke-width","2.5");
+      const femaleEmperors=["推古天皇","皇極天皇","斉明天皇","持統天皇","元明天皇","元正天皇","孝謙天皇","称徳天皇","明正天皇","後桜町天皇"];
+      const relStr=(p.relation||"")+" "+p.name;
+      const isFemale=femaleEmperors.includes(p.name)||/皇后|中宮|女御|更衣|皇女|内親王|女王|女子|妻|夫人|姫|媛|娘|母|后|妃|女官|斎宮|斎院|尼/.test(relStr);
+      const isMale=!isFemale&&(/天皇|上皇|法皇|皇子|男子|長男|次男|三男|四男|五男|僧|大王|将軍|大臣|男/.test(relStr)||p.spouse);
+      box.setAttribute("rx","14");box.setAttribute("fill",isFemale?"#9b2c4a":isMale?"#1f4529":"#6b5d4f");
+      box.setAttribute("stroke",isEmperor?"#c9a227":"#2e2013");
+      box.setAttribute("stroke-width",isEmperor?"4.5":"2.5");
       grp.appendChild(box);
       grp.appendChild(relVerticalText(NS,p.name,px(p),py(p)+24,28,"700","#ffffff"));
       if(p.relation)grp.appendChild(relVerticalText(NS,p.relation,px(p)+54,py(p)+24,14,"",dark?"#c9c2ae":"#57503f"));
