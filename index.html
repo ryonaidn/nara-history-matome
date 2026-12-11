@@ -438,7 +438,7 @@ html,body{overflow-x:hidden;max-width:100%}*{box-sizing:border-box}img,svg,table
 header{background:linear-gradient(rgba(31,69,41,.82),rgba(31,69,41,.82)),url('og-image.png') center/cover no-repeat}
 .chrono-era-head{margin:22px 0 8px;padding:6px 12px;background:var(--green,#1f4529);color:#fff;border-radius:6px;font-size:17px}
 
-/* ===== v4.3 奈良の柿色 ===== */
+/* ===== v4.4 奈良の柿色 ===== */
 :root{--paper:#fff6e8;--surface:#fffaf0;--surface2:#ffedd6;--line:#f0d9b5;--green:#9a4a12;--green2:#c2611a;--accent:#c24e12;--gold:#e8a33d;--ink:#2b1c10;--muted:#6b4a2f}
 body{background:linear-gradient(180deg,#fff3df,#fffaf0 320px);color:var(--ink)}
 a{color:#9a3f0e}
@@ -2448,7 +2448,7 @@ document.getElementById("mikataBtn").addEventListener("click",()=>{
 </script>
 
 <script>
-/* ===== v4.3 表示切替（パネル排他表示）: 上位メニューと記事カテゴリの階層分離 ===== */
+/* ===== v4.4 表示切替（パネル排他表示）: 上位メニューと記事カテゴリの階層分離 ===== */
 (function(){
   var PANELS=[["aiBtn","aiPanel"],["discussBtn","discussionPanel"],["apiGuideBtn","apiGuidePanel"],
     ["textbookBtn","textbookPanel"],["encyBtn","encyPanel"],["favBtn","favPanel"],
@@ -2528,7 +2528,7 @@ document.getElementById("mikataBtn").addEventListener("click",()=>{
 </script>
 
 <script>
-// 散策コース拡張 v4.3: Googleマップ連携＋自作コース
+// 散策コース拡張 v4.4: Googleマップ連携＋自作コース
 (function(){
 function stopName(s){return typeof s==="string"?s:(s.name||"地点");}
 function gUrl(stops){
@@ -2577,7 +2577,7 @@ function enhance(){
       var pts=selected.filter(function(s){return typeof s.lat==="number";}).map(function(s){return [s.lat,s.lng];});
       selected.forEach(function(s,i){
         if(typeof s.lat!=="number")return;
-        L.marker([s.lat,s.lng],{icon:L.divIcon({className:"",html:'<div style="background:#c65a1e;color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;line-height:24px;text-align:center;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.4)">'+(i+1)+'</div>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(selLayer);
+        L.marker([s.lat,s.lng],{icon:L.divIcon({className:"",html:'<div style="background:#c65a1e;color:#fff;border:2px solid #fff;border-radius:50%;width:40px;height:40px;line-height:36px;font-size:18px;text-align:center;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.4)">'+(i+1)+'</div>',iconSize:[40,40],iconAnchor:[20,20]})}).addTo(selLayer);
       });
       if(pts.length>1)L.polyline(pts,{color:"#c65a1e",weight:4}).addTo(selLayer);
     }
@@ -2590,7 +2590,7 @@ function enhance(){
     var base=L.layerGroup().addTo(myMap);selLayer=L.layerGroup().addTo(myMap);
     var pts=(typeof articles!=="undefined"?articles:[]).filter(function(a){return typeof a.lat==="number"&&typeof a.lng==="number";});
     pts.forEach(function(a){
-      var m=L.circleMarker([a.lat,a.lng],{radius:8,color:"#fff",weight:2,fillColor:"#2166ac",fillOpacity:0.92});
+      var m=L.circleMarker([a.lat,a.lng],{radius:14,color:"#fff",weight:3,fillColor:"#2166ac",fillOpacity:0.92});
       var div=document.createElement("div");
       var t=document.createElement("strong");t.textContent=a.title;div.appendChild(t);
       var b=document.createElement("button");b.type="button";b.textContent="コースに追加";
