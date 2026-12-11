@@ -904,7 +904,7 @@ body>.wrap,footer .wrap{zoom:var(--fontScale,1)}
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v6.3</div>
+    <div>奈良歴史まとめ バージョン v6.4</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -2343,7 +2343,7 @@ function renderRelations(){
   tools.appendChild(sel);
   [["拡大",1.2],["縮小",1/1.2],["等倍",0]].forEach(([label,f])=>{
     const b=document.createElement("button");b.type="button";b.textContent=label;
-    b.onclick=()=>{relZoom=f===0?1.2:Math.min(2.5,Math.max(0.4,relZoom*f));draw();};
+    b.onclick=()=>{relZoom=f===0?1.2:Math.min(2.5,Math.max(0.28,relZoom*f));draw();};
     tools.appendChild(b);
   });
   body.appendChild(tools);
