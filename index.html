@@ -398,7 +398,7 @@ a{color:#1f4529}
 .mikata-img{max-width:100%;border-radius:10px}
 #backToTop{position:fixed;right:16px;bottom:16px;z-index:1200;min-width:52px;min-height:52px;border-radius:999px;border:2px solid #1f4529;background:#1f4529;color:#fff;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);display:none}#backToTop.show{display:block}
 
-/* ===== v3.6 ナビ整理・まとめサイト形式 ===== */
+/* ===== v3.7 ナビ整理・まとめサイト形式 ===== */
 header{padding-bottom:16px}
 .toolbar{margin-top:14px}
 nav.main-menu{position:sticky;top:0;z-index:700;background:#17351f;border-bottom:3px solid var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.18)}
@@ -721,7 +721,7 @@ html,body{overflow-x:hidden;max-width:100%}*{box-sizing:border-box}img,svg,table
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v3.6</div>
+    <div>奈良歴史まとめ バージョン v3.7</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -1452,7 +1452,7 @@ document.getElementById("discussBtn").addEventListener("click",()=>{
 const panel=document.getElementById("discussionPanel");
 panel.hidden=!panel.hidden;
 document.getElementById("discussBtn").setAttribute("aria-expanded",String(!panel.hidden));
-if(!panel.hidden){renderDiscussions();panel.scrollIntoView({behavior:"smooth",block:"start"});}
+if(!panel.hidden){renderDiscussions();}
 });
 document.getElementById("discussionSearch").addEventListener("input",renderDiscussions);
 document.getElementById("aiGuideLink").addEventListener("click",e=>{
@@ -1460,13 +1460,13 @@ document.getElementById("aiGuideLink").addEventListener("click",e=>{
   const panel=document.getElementById("apiGuidePanel");
   panel.hidden=false;
   document.getElementById("apiGuideBtn").setAttribute("aria-expanded","true");
-  panel.scrollIntoView({behavior:"smooth",block:"start"});
+  
 });
 document.getElementById("apiGuideBtn").addEventListener("click",()=>{
 const panel=document.getElementById("apiGuidePanel");
 panel.hidden=!panel.hidden;
 document.getElementById("apiGuideBtn").setAttribute("aria-expanded",String(!panel.hidden));
-if(!panel.hidden)panel.scrollIntoView({behavior:"smooth",block:"start"});
+if(!panel.hidden)
 });
 document.getElementById("aiSend").addEventListener("click",aiAsk);
 document.getElementById("aiQuestion").addEventListener("keydown",e=>{
@@ -1826,7 +1826,7 @@ document.getElementById("textbookBtn").addEventListener("click",()=>{
 const panel=document.getElementById("textbookPanel");
 panel.hidden=!panel.hidden;
 document.getElementById("textbookBtn").setAttribute("aria-expanded",String(!panel.hidden));
-if(!panel.hidden){panel.scrollIntoView({behavior:"smooth",block:"start"});tbEnsureLoaded();}
+if(!panel.hidden){tbEnsureLoaded();}
 });
 document.getElementById("searchBox").addEventListener("input",e=>{query=e.target.value;render();});
 loadData(false);
@@ -1947,7 +1947,7 @@ function renderFav(){
     jump.onclick=async()=>{
       if(f.type==="article")jumpToArticle(f.id);
       else if(f.type==="textbook")tbJumpTo(f.id);
-      else if(f.type==="mikata"){const panel=document.getElementById("mikataPanel");panel.hidden=false;document.getElementById("mikataBtn").setAttribute("aria-expanded","true");if(f.id.startsWith("guide:"))mikataGuideId=f.id.slice(6);await loadMikata();panel.scrollIntoView({behavior:"smooth",block:"start"});}
+      else if(f.type==="mikata"){const panel=document.getElementById("mikataPanel");panel.hidden=false;document.getElementById("mikataBtn").setAttribute("aria-expanded","true");if(f.id.startsWith("guide:"))mikataGuideId=f.id.slice(6);await loadMikata();}
       else{const panel=document.getElementById("encyPanel");panel.hidden=false;document.getElementById("encyBtn").setAttribute("aria-expanded","true");await loadEncy();const e=encyItems.find(x=>x.name===f.id);if(e)showEncy(e);}
     };
     div.appendChild(jump);
@@ -1960,7 +1960,7 @@ function renderFav(){
 document.getElementById("favBtn").addEventListener("click",()=>{
   const panel=document.getElementById("favPanel");panel.hidden=!panel.hidden;
   document.getElementById("favBtn").setAttribute("aria-expanded",String(!panel.hidden));
-  if(!panel.hidden){renderFav();panel.scrollIntoView({behavior:"smooth",block:"start"});}
+  if(!panel.hidden){renderFav();}
 });
 document.getElementById("favSearch").addEventListener("input",renderFav);
 document.getElementById("favType").addEventListener("change",renderFav);
@@ -2123,7 +2123,7 @@ function relPersonDetail(g,p){
     sheet.appendChild(b);
   });
   const enc=document.createElement("button");enc.type="button";enc.textContent="百科事典で見る";
-  enc.onclick=async()=>{modal.remove();const panel=document.getElementById("encyPanel");panel.hidden=false;document.getElementById("encyBtn").setAttribute("aria-expanded","true");await loadEncy();const e=encyItems.find(x=>x.name===p.name);if(e)showEncy(e);else{document.getElementById("encySearch").value=p.name;renderEncy();panel.scrollIntoView({behavior:"smooth"});}};
+  enc.onclick=async()=>{modal.remove();const panel=document.getElementById("encyPanel");panel.hidden=false;document.getElementById("encyBtn").setAttribute("aria-expanded","true");await loadEncy();const e=encyItems.find(x=>x.name===p.name);if(e)showEncy(e);else{document.getElementById("encySearch").value=p.name;renderEncy();}};
   sheet.appendChild(enc);
   modal.appendChild(sheet);
   modal.addEventListener("click",e=>{if(e.target===modal)modal.remove();});
@@ -2292,7 +2292,7 @@ function renderRelations(){
   document.getElementById(btnId).addEventListener("click",()=>{
     const panel=document.getElementById(panelId);panel.hidden=!panel.hidden;
     document.getElementById(btnId).setAttribute("aria-expanded",String(!panel.hidden));
-    if(!panel.hidden){loader();panel.scrollIntoView({behavior:"smooth",block:"start"});}
+    if(!panel.hidden){loader();}
   });
 });
 // 読書進捗
@@ -2342,7 +2342,7 @@ async function loadMikata(){
 }
 function mikataEncyLink(name){
   const a=document.createElement("a");a.href="#";a.textContent="百科事典："+name;
-  a.onclick=async ev=>{ev.preventDefault();const panel=document.getElementById("encyPanel");panel.hidden=false;document.getElementById("encyBtn").setAttribute("aria-expanded","true");panel.scrollIntoView({behavior:"smooth",block:"start"});await loadEncy();const t=encyItems.find(x=>x.name===name);if(t)showEncy(t);else{document.getElementById("encySearch").value=name;renderEncy();}};
+  a.onclick=async ev=>{ev.preventDefault();const panel=document.getElementById("encyPanel");panel.hidden=false;document.getElementById("encyBtn").setAttribute("aria-expanded","true");await loadEncy();const t=encyItems.find(x=>x.name===name);if(t)showEncy(t);else{document.getElementById("encySearch").value=name;renderEncy();}};
   return a;
 }
 function renderMikata(){
@@ -2409,13 +2409,13 @@ document.getElementById("mikataSearch").addEventListener("input",renderMikata);
 document.getElementById("mikataBtn").addEventListener("click",()=>{
   const panel=document.getElementById("mikataPanel");panel.hidden=!panel.hidden;
   document.getElementById("mikataBtn").setAttribute("aria-expanded",String(!panel.hidden));
-  if(!panel.hidden){loadMikata();panel.scrollIntoView({behavior:"smooth",block:"start"});}
+  if(!panel.hidden){loadMikata();}
 });
 
 </script>
 
 <script>
-/* ===== v3.6 表示切替（パネル排他表示）: 上位メニューと記事カテゴリの階層分離 ===== */
+/* ===== v3.7 表示切替（パネル排他表示）: 上位メニューと記事カテゴリの階層分離 ===== */
 (function(){
   var PANELS=[["aiBtn","aiPanel"],["discussBtn","discussionPanel"],["apiGuideBtn","apiGuidePanel"],
     ["textbookBtn","textbookPanel"],["encyBtn","encyPanel"],["favBtn","favPanel"],
