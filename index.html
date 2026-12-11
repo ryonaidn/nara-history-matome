@@ -320,7 +320,7 @@ footer{padding:22px 0 32px;line-height:1.9}
 .ency-detail img{max-width:100%;border-radius:12px}
 .ency-meta{font-size:14px;background:rgba(0,0,0,.04);border-radius:12px;padding:12px;margin:12px 0}
 
-/* ===== v2.5 文字色コントラスト調整 ===== */
+/* ===== v2.6 文字色コントラスト調整 ===== */
 :root{--ink:#1f1d18;--muted:#57503f;--green:#1f4529;--accent:#8f3f1c}
 body{color:var(--ink)}
 a{color:#1f4529}
@@ -385,6 +385,7 @@ a{color:#1f4529}
 .rel-sheet button,.rel-sheet a.rel-link{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;margin:6px 6px 0 0;border-radius:999px;border:1px solid var(--line,#ccc);background:#fff;color:#1f4529;text-decoration:none;cursor:pointer;font-size:15px}
 @media(min-width:700px){.rel-modal{align-items:center}.rel-sheet{border-radius:18px}}
 @media(prefers-color-scheme:dark){.rel-sheet{background:#243129;color:#f2eee2}.rel-sheet .yomi,.rel-sheet dt{color:#c9c2ae}.rel-sheet dd{color:#f2eee2}.rel-sheet button{background:#1c2420;color:#a8d8b9}}
+.rel-ach{background:#f6f2e7;border-left:5px solid #b03a2e;border-radius:8px;padding:12px 14px;margin:12px 0}.rel-ach h4{margin:0 0 6px;font-size:17px;color:#8f3f1c}.rel-ach p{margin:0;font-size:16.5px;line-height:1.7;color:#1f1d18}@media(prefers-color-scheme:dark){.rel-ach{background:#1c2420}.rel-ach h4{color:#e8a37c}.rel-ach p{color:#f2eee2}}
 </style>
 </head>
 <body>
@@ -670,7 +671,7 @@ a{color:#1f4529}
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v2.5</div>
+    <div>奈良歴史まとめ バージョン v2.6</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -1997,10 +1998,10 @@ async function loadCourses(){
     });
   }catch(e){body.innerHTML="<p>散策コースの読み込みに失敗しました。</p>";}
 }
-// 家系図レンダラー（v2.5）: 伝統的な縦型家系図形式
+// 家系図レンダラー（v2.6）: 伝統的な縦型家系図形式
 // データ形式: relations.json {groups:[{id,title,name,era,crest,note,people:[{id,name,gen,col,relation,years,note,parents:[],spouse}]}]}
 // 既存の loadRelations() を置き換える。百科事典ジャンプ（loadEncy/showEncy/encyItems）は既存関数を利用。
-let relData=null, relZoom=1;
+let relData=null, relZoom=1.2;
 async function loadRelations(){
   if(relData){renderRelations();return;}
   const body=document.getElementById("relBody");
@@ -2054,8 +2055,14 @@ function relPersonDetail(g,p){
   close.onclick=()=>modal.remove();sheet.appendChild(close);
   const h3=document.createElement("h3");h3.textContent=p.name;sheet.appendChild(h3);
   if(p.yomi){const y=document.createElement("p");y.className="yomi";y.textContent=p.yomi;sheet.appendChild(y);}
+  // 年齢（享年）と在位期間を計算
+  const ageText=(()=>{const s=String(p.years||"");const m=s.match(/(前)?(\d{1,4})\s*[〜~\-]\s*(前)?(\d{1,4})/);if(!m)return "不明";let a=+m[2]*(m[1]?-1:1),b=+m[4]*(m[3]?-1:1);const diff=b-a;if(diff<0||diff>130&&!/在位/.test(s))return "不明";if(/在位/.test(s))return "享年不明（在位 約"+diff+"年）";return "享年 約"+diff+"歳";})();
+  const ach=document.createElement("div");ach.className="rel-ach";
+  const achH=document.createElement("h4");achH.textContent="実績";ach.appendChild(achH);
+  const achP=document.createElement("p");achP.textContent=p.note||"記録が少なく、実績は不明です。";ach.appendChild(achP);
+  sheet.appendChild(ach);
   const dl=document.createElement("dl");
-  [["生没年・在位",p.years||"―"],["続柄",p.relation||"―"],["父母",names(p.parents)],["配偶者",p.spouse&&byId[p.spouse]?byId[p.spouse].name:"―"],["子",children],["主な事績・注記",p.note||"―"],["掲載図",g.title]].forEach(([k,v])=>{
+  [["年齢",ageText],["生没年・在位",p.years||"不明"],["続柄",p.relation||"―"],["父母",names(p.parents)],["配偶者",p.spouse&&byId[p.spouse]?byId[p.spouse].name:"―"],["子",children],["掲載図",g.title]].forEach(([k,v])=>{
     const dt=document.createElement("dt");dt.textContent=k;const dd=document.createElement("dd");dd.textContent=v;dl.append(dt,dd);
   });
   sheet.appendChild(dl);
@@ -2082,7 +2089,7 @@ function renderRelations(){
   tools.appendChild(sel);
   [["拡大",1.2],["縮小",1/1.2],["等倍",0]].forEach(([label,f])=>{
     const b=document.createElement("button");b.type="button";b.textContent=label;
-    b.onclick=()=>{relZoom=f===0?1:Math.min(2.5,Math.max(0.4,relZoom*f));draw();};
+    b.onclick=()=>{relZoom=f===0?1.2:Math.min(2.5,Math.max(0.4,relZoom*f));draw();};
     tools.appendChild(b);
   });
   body.appendChild(tools);
@@ -2096,7 +2103,7 @@ function renderRelations(){
     holder.appendChild(note);
     const scroll=document.createElement("div");scroll.className="rel-scroll";
     const NS="http://www.w3.org/2000/svg";
-    const colW=132,rowH=270,padX=80,padTop=160;
+    const colW=172,rowH=350,padX=90,padTop=170;
     // 自動配置: 世代ごとに親の位置順に並べて重なりを避ける
     const byId0={};g.people.forEach(p=>byId0[p.id]=p);
     const gens={};g.people.forEach(p=>{(gens[p.gen||0]=gens[p.gen||0]||[]).push(p);});
@@ -2177,21 +2184,21 @@ function renderRelations(){
       const grp=document.createElementNS(NS,"g");grp.style.cursor="pointer";
       const isEmperor=/天皇|上皇|法皇/.test(p.name)||/天皇/.test(p.relation||"");
       const box=document.createElementNS(NS,"rect");
-      box.setAttribute("x",px(p)-56);box.setAttribute("y",py(p)-6);box.setAttribute("width",112);box.setAttribute("height",196);
+      box.setAttribute("x",px(p)-74);box.setAttribute("y",py(p)-8);box.setAttribute("width",148);box.setAttribute("height",262);
       box.setAttribute("rx","8");box.setAttribute("fill",dark?"#243129":"#fffaf0");
       box.setAttribute("stroke",isEmperor?"#b03a2e":(dark?"#7fb98d":"#1f4529"));
       box.setAttribute("stroke-width",isEmperor?"3":"1.6");
       grp.appendChild(box);
-      grp.appendChild(relVerticalText(NS,p.name,px(p),py(p)+20,22,"700",dark?"#f2eee2":"#1f1d18"));
-      if(p.relation)grp.appendChild(relVerticalText(NS,p.relation,px(p)+32,py(p)+20,12,"",dark?"#c9c2ae":"#57503f"));
-      if(p.years)grp.appendChild(relVerticalText(NS,p.years,px(p)-34,py(p)+20,11,"",dark?"#c9c2ae":"#57503f"));
+      grp.appendChild(relVerticalText(NS,p.name,px(p),py(p)+24,28,"700",dark?"#f2eee2":"#1f1d18"));
+      if(p.relation)grp.appendChild(relVerticalText(NS,p.relation,px(p)+42,py(p)+24,14,"",dark?"#c9c2ae":"#57503f"));
+      if(p.years)grp.appendChild(relVerticalText(NS,p.years,px(p)-44,py(p)+24,13,"",dark?"#c9c2ae":"#57503f"));
       const title=document.createElementNS(NS,"title");
       title.textContent=p.name+(p.years?"（"+p.years+"）":"")+(p.note?"："+p.note:"");
       grp.appendChild(title);
       grp.addEventListener("click",()=>relPersonDetail(g,p));
       svg.appendChild(grp);
       if(p.note){
-        const noteEl=relVerticalText(NS,p.note.length>18?p.note.slice(0,18)+"…":p.note,px(p)-48,py(p)+20,10,"",dark?"#c9c2ae":"#6b5d3f");
+        const noteEl=relVerticalText(NS,p.note.length>20?p.note.slice(0,20)+"…":p.note,px(p)-64,py(p)+24,12,"",dark?"#c9c2ae":"#6b5d3f");
         svg.appendChild(noteEl);
       }
     });
