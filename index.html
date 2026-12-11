@@ -711,9 +711,9 @@ html,body{overflow-x:hidden;max-width:100%}*{box-sizing:border-box}img,svg,table
   </aside>
 </main>
 <div class="wrap">
-  <section class="mapbox" id="mapSection">
+  <section class="mapbox" id="mapSection" hidden>
     <h2>どこに何があるかマップ</h2>
-    <p class="map-note">奈良県内の遺跡・史跡・古墳・寺院神社などの場所をマーカーで表示します。カテゴリを選ぶとマーカーも絞り込まれます。マーカーをタップすると説明と記事へのリンクが出ます。範囲の広い遺跡・古墳群は代表点に置いています。地図タイルはOpenStreetMapを利用しています。</p>
+    <p class="map-note">奈良県内の遺跡・史跡・古墳・寺院神社などの場所をマーカーで表示します。「まとめ」のカテゴリ・検索で絞り込んだ状態がマーカーにも反映されます。マーカーをタップすると説明と記事へのリンクが出ます。範囲の広い遺跡・古墳群は代表点に置いています。地図タイルはOpenStreetMapを利用しています。</p>
     <div id="map" role="application" aria-label="奈良の遺跡・史跡マップ"></div>
     <div class="map-legend" id="mapLegend"></div>
   </section>
@@ -721,7 +721,7 @@ html,body{overflow-x:hidden;max-width:100%}*{box-sizing:border-box}img,svg,table
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v3.8</div>
+    <div>奈良歴史まとめ バージョン v3.9</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -781,7 +781,6 @@ function showOnMap(id){
   const a=articles.find(x=>x.id===id);
   if(!a||!hasCoord(a))return false;
   initMap();
-  document.getElementById("mapSection").scrollIntoView({behavior:"smooth",block:"start"});
   if(map){
     setTimeout(()=>{
       map.invalidateSize();
@@ -2414,7 +2413,7 @@ document.getElementById("mikataBtn").addEventListener("click",()=>{
 </script>
 
 <script>
-/* ===== v3.8 表示切替（パネル排他表示）: 上位メニューと記事カテゴリの階層分離 ===== */
+/* ===== v3.9 表示切替（パネル排他表示）: 上位メニューと記事カテゴリの階層分離 ===== */
 (function(){
   var PANELS=[["aiBtn","aiPanel"],["discussBtn","discussionPanel"],["apiGuideBtn","apiGuidePanel"],
     ["textbookBtn","textbookPanel"],["encyBtn","encyPanel"],["favBtn","favPanel"],
@@ -2432,7 +2431,7 @@ document.getElementById("mikataBtn").addEventListener("click",()=>{
     el("catBar").hidden=!isMatome;
     el("articleLayout").hidden=!isMatome;
     var today=el("todayBox"); if(today&&today.innerHTML&&today.hidden===isMatome)today.hidden=!isMatome;
-    el("mapSection").hidden=!(isMatome||isMap);
+    el("mapSection").hidden=!isMap;
     document.querySelectorAll("#mainMenu button").forEach(function(b){
       var on=(isMatome&&b.id==="homeBtn")||(isMap&&b.id==="mapBtn")||(view==="panel"&&b.id===open);
       b.classList.toggle("active",!!on);
@@ -2444,8 +2443,7 @@ document.getElementById("mikataBtn").addEventListener("click",()=>{
       var b=el(pair[0]);if(b)b.setAttribute("aria-expanded","false");});
   }
   el("homeBtn").addEventListener("click",function(){closePanels();view="matome";sync();window.scrollTo({top:0,behavior:"smooth"});});
-  el("mapBtn").addEventListener("click",function(){closePanels();view="map";sync();
-    el("mapSection").scrollIntoView({behavior:"smooth",block:"start"});});
+  el("mapBtn").addEventListener("click",function(){closePanels();view="map";sync();});
   // 排他表示: 新しいパネルを開いたら前のパネルは閉じる
   var lastOpenedBtn=null;
   function closeOthers(keepPanelId){
