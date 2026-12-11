@@ -493,6 +493,39 @@ nav.main-menu button.active{background:#fff6e8;color:#8a3608;border-bottom-color
 .oldmap-card img{width:100%;height:200px;object-fit:cover;border-radius:8px}
 .oldmap-card h4{margin:8px 0 4px;font-size:16px}
 .oldmap-meta{font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* ===== v5.6 若草山の淡い緑 ===== */
+:root{--paper:#f4f8e3;--surface:#fdfef7;--surface2:#e9f1d2;--line:#cfdcab;--green:#4a6b1f;--green2:#6b8e23;--accent:#5a7d1e;--gold:#a8c256;--ink:#243014;--muted:#55613f;--shadow:0 1px 3px rgba(74,107,31,.10),0 6px 18px rgba(74,107,31,.06)}
+body{background:linear-gradient(180deg,#eef5d8,#fdfef7 320px);color:var(--ink)}
+a{color:#46661c}
+::selection{background:#d9e8b0}
+:focus-visible{outline-color:rgba(107,142,35,.65)}
+header{background:linear-gradient(160deg,#8fb14a 0%,#a8c256 55%,#c3d86b 100%);border-bottom:4px solid #6b8e23;color:#1e2e0e}
+header .site-sub{color:#2c4212}
+#updateBtn{background:#fdfef7;color:#46661c}
+nav.main-menu{background:#5a7d1e;border-bottom:3px solid #c3d86b}
+nav.main-menu button{color:#f4f8e3}
+nav.main-menu button.active{background:#f4f8e3;color:#3d5a14;border-bottom-color:#a8c256}
+.cat-btn.active,.ency-chip.on,.ency-kana button.on{background:#5a7d1e;color:#fff;border-color:#5a7d1e}
+.badge{background:#5a7d1e;color:#fff}
+#backToTop{background:#5a7d1e;border-color:#46661c;color:#fff}
+.chrono-era-head{background:#5a7d1e;color:#fff}
+.kind-btn.on{background:#5a7d1e;color:#fff}
+.lit-quote{background:rgba(107,142,35,.09)}
+.fav-star.on{color:#46661c;border-color:#6b8e23;background:#eef5d8}
+@media (prefers-color-scheme:dark){
+ :root{--paper:#1a2410;--surface:#26331a;--surface2:#30401f;--line:#4a5c33;--green:#c3d86b;--green2:#d9e8b0;--accent:#c3d86b;--gold:#a8c256;--ink:#f0f5dd;--muted:#c9d6a8}
+ body{background:linear-gradient(180deg,#222f14,#1a2410 320px);color:var(--ink)}
+ a{color:#c3d86b}
+ header{background:linear-gradient(160deg,#3d5218 0%,#4a6b1f 55%,#5a7d1e 100%);color:#f4f8e3}
+ header .site-sub{color:#e9f1d2}
+ #updateBtn{background:#30401f;color:#f0f5dd}
+ nav.main-menu{background:#2c4212}
+ nav.main-menu button.active{background:#f4f8e3;color:#2c4212}
+ .cat-btn.active,.ency-chip.on,.ency-kana button.on{background:#6b8e23;color:#fff}
+ .badge{background:#6b8e23;color:#fff}
+ .fav-star.on{background:#30401f;color:#c3d86b;border-color:#a8c256}
+}
 </style>
 <meta property="og:title" content="奈良歴史まとめ | 遺跡・史跡・発掘ニュース・マップ">
 <meta property="og:description" content="奈良の歴史的ニュース、遺跡・史跡・古墳・木簡・学術研究の情報を集めるまとめサイト">
@@ -824,7 +857,7 @@ nav.main-menu button.active{background:#fff6e8;color:#8a3608;border-bottom-color
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v5.5</div>
+    <div>奈良歴史まとめ バージョン v5.6</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
