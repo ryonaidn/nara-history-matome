@@ -903,7 +903,7 @@ body>.wrap,footer .wrap{zoom:var(--fontScale,1)}
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v6.1</div>
+    <div>奈良歴史まとめ バージョン v6.2</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -3168,7 +3168,7 @@ makeTab({btn:"yakuBtn",panel:"yakuPanel",body:"yakuBody",search:"yakuSearch",cat
 <script>
 /* v6.0 用語タップ／ホバー解説（ホバーは2秒停滞で表示・小項目内は初出のみ） */
 (function(){
-let enabled=true, dict=null, matcher=null, observer=null, timer=null, popup=null, building=null, hoverTimer=null, hoverEl=null;
+let enabled=true, dict=null, matcher=null, observer=null, timer=null, popup=null, building=null, hoverTimer=null, hoverEl=null, popupPinned=false, popupHoverEl=null, popupCloseTimer=null;
 const processedText=new WeakSet();
 const EXCLUDE=new Set(["奈良","日本","時代","天皇","神社","寺院","古墳","遺跡","史跡","人物","用語","都","国","山","川","寺","宮","歴史","文化","社会","政治","経済","宗教","現在","当時","以後","以前","周辺","中心","各地","全国","地方","地域","関係","研究","調査","保存","公開","展示","発掘","修理","指定","重要","特別","一般","有名","代表","最初","最後","東西","南北","左右","上下","大小","高低","長短","新旧","古今","内外","前後","年月","日付","名前","場所","位置","範囲","規模","形式","方法","内容","意味","役割","制度","組織","集団","勢力","権力","支配","統治","行政","軍事","外交","貿易","交流","技術","工芸","美術","文学","思想","信仰","祭祀","儀礼","行事","生活","暮らし","農業","商業","工業","交通","道路","河川","地形","気候","自然","環境","景観","建築","建物","施設","構造","材料","道具","武器","装飾","文様","色彩","形状","寸法","年代","世紀","年間","年度","時期","段階","過程","結果","影響","変化","発展","衰退","成立","創建","建立","造営","修復","復元","移転","廃止","開始","終了","完成","発見","出土","確認","推定","可能性","問題","課題","論争","学説","伝承","伝説","記録","資料","史料","文献","文書","絵画","彫刻","工芸品","宝物","文化財","国宝級","世界","東アジア","朝鮮半島","中国大陸","日本列島","畿内","大和","山城","河内","和泉","摂津","近江","伊賀","伊勢","紀伊","吉野地方","奈良県","奈良市内","市内","県内","国内","国外","海外","朝廷","幕府側","寺社","神仏","仏像","石造物","木造","銅造","鉄製","石製","土製","木製","金銅","青銅","鉄器","石器","土器","陶磁器","瓦","鏡","剣","矛","盾","甲","冑","馬具","装身具","貨幣","銭貨","文書木簡","荷札木簡","削屑木簡","地震","火災","洪水","飢饉","疫病","戦争","合戦","一揆","遷都","即位","崩御","誕生","死去","黄金","法王","土倉","国人","官位","皇位継承","天平文化","空襲","疎開","鉄道","街道","藩","城","寺","神社","宮跡","遺跡","古墳群","博物館","資料館","図書館","美術館","記念館","研究所","大学","学校","病院","駅","公園","庭園","街道筋","宿場","港","橋","川","山","池","湖","島","半島","平野","盆地","高原","丘陵","谷","峠","森","林","田","畑","村","町","市","郡","県","府","道","州","国","地方","地域","地区","区域","範囲","周辺","近郊","中心部","東部","西部","南部","北部","中部","沿岸","内陸","山間","平地","低地","高地"]);
 const GENERIC_TAGS=new Set(["最新ニュース","神社・寺イベント","教育委員会","世界遺産","展示","発掘","博物館","文化財指定","国宝","文化財課","公開","特別展","現地説明会","遺構","発掘調査","修理","保存","文化財","重要文化財","国指定史跡","史跡指定","登録","認定","調査結果","研究成果","講演会","シンポジウム","ワークショップ","イベント","祭り","行事","拝観","参拝","見学","散策","観光","旅行","グルメ","名物","特産品","土産","宿泊","交通機関","鉄道","バス","道路整備","防災","環境保全","景観保全","まちづくり","地域振興","教育","学校","大学","図書館","資料館","美術館","文学館","記念館","研究所","委員会","協議会","保存会","研究会","学会","協会","財団","法人","団体","組織運営","行政施策","補助金","予算","計画","事業","工事","整備","活用","連携","交流事業","国際交流","地域交流","文化交流","学術交流","人物紹介","作品紹介","資料紹介","新着情報","お知らせ","募集","参加者","来場者","観覧者","参拝者","観光客","地元住民","市民","県民","国民","外国人","留学生","研究者","専門家","学芸員","職員","担当者","関係者","主催者","共催者","後援者","協力者","支援者","寄贈者","所有者","管理者","保存団体","調査団","発掘団","研究班","調査班","作業班","保存修理","復元整備","環境整備","施設整備","展示整備","公開活用","調査研究","保存活用","文化財保護","歴史文化","伝統文化","民俗文化","生活文化","食文化","茶文化","酒文化","祭礼文化","信仰文化","芸能文化","工芸文化","建築文化","庭園文化","都市文化","農村文化","山村文化","漁村文化","商人文化","武家文化","公家文化","寺院文化","神社文化","仏教文化","神道文化","修験文化","陰陽道","風水","占い","暦","時刻","方位","地名","人名","氏名","苗字","家系","系譜","血統","婚姻","親子","兄弟","姉妹","夫婦","家族","一族","氏族","豪族連合","地方豪族","中央豪族","有力豪族","新興豪族","旧豪族","渡来系","在来系","土着系","外来系","大陸系","半島系","列島系","畿内系","大和系","山城系","河内系","和泉系","摂津系","近江系","伊賀系","伊勢系","紀伊系"]);
@@ -3680,7 +3680,9 @@ if(!enabled)return;
 document.querySelectorAll(".aipanel:not([hidden]),#articleList,#todayBox,#mapSection:not([hidden])").forEach(processRoot);
 }
 function schedule(){clearTimeout(timer);timer=setTimeout(processVisible,350);}
-function closePopup(){if(popup){popup.remove();popup=null;}}
+function cancelPopupClose(){if(popupCloseTimer){clearTimeout(popupCloseTimer);popupCloseTimer=null;}}
+function schedulePopupClose(){if(popupPinned)return;cancelPopupClose();popupCloseTimer=setTimeout(()=>{popupCloseTimer=null;if(!popupPinned)closePopup();},350);}
+function closePopup(){cancelPopupClose();popupPinned=false;popupHoverEl=null;if(popup){popup.remove();popup=null;}}
 const LINK_MAP={
 ency:["encyBtn","encyPanel","encySearch","百科事典で見る"],
 yaku:["yakuBtn","yakuPanel","yakuSearch","役職タブで見る"],
@@ -3695,9 +3697,9 @@ map:["mapBtn","mapSection",null,"マップで見る"],
 textbook:["textbookBtn","textbookPanel",null,"教科書で見る"],
 article:["homeBtn",null,"searchBox","記事で見る"]
 };
-function showPopup(term){
+function showPopup(term,pinned,el){
 const e=dict&&dict.get(term);if(!e)return;
-closePopup();
+closePopup();popupPinned=!!pinned;popupHoverEl=el||null;
 popup=document.createElement("div");popup.id="glossPopup";popup.setAttribute("role","dialog");popup.setAttribute("aria-label",term+"の解説");
 const close=document.createElement("button");close.type="button";close.className="gloss-close";close.textContent="×";close.setAttribute("aria-label","閉じる");
 close.onclick=ev=>{ev.stopPropagation();closePopup();};popup.appendChild(close);
@@ -3732,27 +3734,35 @@ document.body.appendChild(popup);
 function cancelHover(){if(hoverTimer){clearTimeout(hoverTimer);hoverTimer=null;}hoverEl=null;}
 document.addEventListener("click",ev=>{
 const t=ev.target.closest?ev.target.closest(".gloss-term"):null;
-if(t){cancelHover();ev.stopPropagation();showPopup(t.dataset.term);return;}
-if(popup&&!ev.target.closest("#glossPopup"))closePopup();
+if(t){cancelHover();ev.stopPropagation();const touch=!window.matchMedia("(hover:hover)").matches;showPopup(t.dataset.term,touch,t);return;}
+if(popup&&!popupPinned&&!ev.target.closest("#glossPopup"))closePopup();
 });
 document.addEventListener("mouseover",ev=>{
 if(!window.matchMedia("(hover:hover)").matches)return;
+if(ev.target.closest&&ev.target.closest("#glossPopup")){cancelPopupClose();return;}
 const t=ev.target.closest?ev.target.closest(".gloss-term"):null;
 if(!t||t===hoverEl)return;
-cancelHover();
+cancelHover();cancelPopupClose();
 hoverEl=t;
-hoverTimer=setTimeout(()=>{hoverTimer=null;if(enabled&&hoverEl===t&&t.isConnected)showPopup(t.dataset.term);},2000);
+hoverTimer=setTimeout(()=>{hoverTimer=null;if(enabled&&hoverEl===t&&t.isConnected)showPopup(t.dataset.term,false,t);},2000);
 });
 document.addEventListener("mouseout",ev=>{
+if(popup&&ev.target.closest&&ev.target.closest("#glossPopup")){
+if(ev.relatedTarget&&popup.contains(ev.relatedTarget))return;
+if(ev.relatedTarget&&popupHoverEl&&popupHoverEl.contains(ev.relatedTarget))return;
+schedulePopupClose();return;}
 const t=ev.target.closest?ev.target.closest(".gloss-term"):null;
-if(!t||t!==hoverEl)return;
+if(!t)return;
 if(ev.relatedTarget&&t.contains(ev.relatedTarget))return;
-cancelHover();
+if(t===hoverEl)cancelHover();
+if(popup&&popupHoverEl===t&&!popupPinned){
+if(ev.relatedTarget&&popup.contains(ev.relatedTarget))return;
+schedulePopupClose();}
 });
 document.addEventListener("keydown",ev=>{
 if(ev.key==="Escape")closePopup();
 const t=ev.target.closest?ev.target.closest(".gloss-term"):null;
-if(t&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();showPopup(t.dataset.term);}
+if(t&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();showPopup(t.dataset.term,true,t);}
 });
 function unwrap(){
 document.querySelectorAll(".gloss-term").forEach(sp=>{
