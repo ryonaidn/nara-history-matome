@@ -887,7 +887,7 @@ nav.main-menu button.active{background:#f4f8e3;color:#3d5a14;border-bottom-color
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v5.8</div>
+    <div>奈良歴史まとめ バージョン v5.9</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -3150,137 +3150,604 @@ makeTab({btn:"yakuBtn",panel:"yakuPanel",body:"yakuBody",search:"yakuSearch",cat
 </script>
 
 <script>
-/* v5.7 用語タップ／ホバー解説 */
+/* v5.9 用語タップ／ホバー解説（辞書拡充・小項目内は初出のみ） */
 (function(){
-let enabled=true, dict=null, regex=null, observer=null, timer=null, popup=null;
-const EXCLUDE=new Set(["奈良","日本","時代","天皇","神社","寺院","古墳","遺跡","史跡","人物","用語","都","国","山","川","寺","宮"]);
+let enabled=true, dict=null, matcher=null, observer=null, timer=null, popup=null, building=null;
+const processedText=new WeakSet();
+const EXCLUDE=new Set(["奈良","日本","時代","天皇","神社","寺院","古墳","遺跡","史跡","人物","用語","都","国","山","川","寺","宮","歴史","文化","社会","政治","経済","宗教","現在","当時","以後","以前","周辺","中心","各地","全国","地方","地域","関係","研究","調査","保存","公開","展示","発掘","修理","指定","重要","特別","一般","有名","代表","最初","最後","東西","南北","左右","上下","大小","高低","長短","新旧","古今","内外","前後","年月","日付","名前","場所","位置","範囲","規模","形式","方法","内容","意味","役割","制度","組織","集団","勢力","権力","支配","統治","行政","軍事","外交","貿易","交流","技術","工芸","美術","文学","思想","信仰","祭祀","儀礼","行事","生活","暮らし","農業","商業","工業","交通","道路","河川","地形","気候","自然","環境","景観","建築","建物","施設","構造","材料","道具","武器","装飾","文様","色彩","形状","寸法","年代","世紀","年間","年度","時期","段階","過程","結果","影響","変化","発展","衰退","成立","創建","建立","造営","修復","復元","移転","廃止","開始","終了","完成","発見","出土","確認","推定","可能性","問題","課題","論争","学説","伝承","伝説","記録","資料","史料","文献","文書","絵画","彫刻","工芸品","宝物","文化財","国宝級","世界","東アジア","朝鮮半島","中国大陸","日本列島","畿内","大和","山城","河内","和泉","摂津","近江","伊賀","伊勢","紀伊","吉野地方","奈良県","奈良市内","市内","県内","国内","国外","海外","朝廷","幕府側","寺社","神仏","仏像","石造物","木造","銅造","鉄製","石製","土製","木製","金銅","青銅","鉄器","石器","土器","陶磁器","瓦","鏡","剣","矛","盾","甲","冑","馬具","装身具","貨幣","銭貨","文書木簡","荷札木簡","削屑木簡","地震","火災","洪水","飢饉","疫病","戦争","合戦","一揆","遷都","即位","崩御","誕生","死去","黄金","法王","土倉","国人","官位","皇位継承","天平文化","空襲","疎開","鉄道","街道","藩","城","寺","神社","宮跡","遺跡","古墳群","博物館","資料館","図書館","美術館","記念館","研究所","大学","学校","病院","駅","公園","庭園","街道筋","宿場","港","橋","川","山","池","湖","島","半島","平野","盆地","高原","丘陵","谷","峠","森","林","田","畑","村","町","市","郡","県","府","道","州","国","地方","地域","地区","区域","範囲","周辺","近郊","中心部","東部","西部","南部","北部","中部","沿岸","内陸","山間","平地","低地","高地"]);
+const GENERIC_TAGS=new Set(["最新ニュース","神社・寺イベント","教育委員会","世界遺産","展示","発掘","博物館","文化財指定","国宝","文化財課","公開","特別展","現地説明会","遺構","発掘調査","修理","保存","文化財","重要文化財","国指定史跡","史跡指定","登録","認定","調査結果","研究成果","講演会","シンポジウム","ワークショップ","イベント","祭り","行事","拝観","参拝","見学","散策","観光","旅行","グルメ","名物","特産品","土産","宿泊","交通機関","鉄道","バス","道路整備","防災","環境保全","景観保全","まちづくり","地域振興","教育","学校","大学","図書館","資料館","美術館","文学館","記念館","研究所","委員会","協議会","保存会","研究会","学会","協会","財団","法人","団体","組織運営","行政施策","補助金","予算","計画","事業","工事","整備","活用","連携","交流事業","国際交流","地域交流","文化交流","学術交流","人物紹介","作品紹介","資料紹介","新着情報","お知らせ","募集","参加者","来場者","観覧者","参拝者","観光客","地元住民","市民","県民","国民","外国人","留学生","研究者","専門家","学芸員","職員","担当者","関係者","主催者","共催者","後援者","協力者","支援者","寄贈者","所有者","管理者","保存団体","調査団","発掘団","研究班","調査班","作業班","保存修理","復元整備","環境整備","施設整備","展示整備","公開活用","調査研究","保存活用","文化財保護","歴史文化","伝統文化","民俗文化","生活文化","食文化","茶文化","酒文化","祭礼文化","信仰文化","芸能文化","工芸文化","建築文化","庭園文化","都市文化","農村文化","山村文化","漁村文化","商人文化","武家文化","公家文化","寺院文化","神社文化","仏教文化","神道文化","修験文化","陰陽道","風水","占い","暦","時刻","方位","地名","人名","氏名","苗字","家系","系譜","血統","婚姻","親子","兄弟","姉妹","夫婦","家族","一族","氏族","豪族連合","地方豪族","中央豪族","有力豪族","新興豪族","旧豪族","渡来系","在来系","土着系","外来系","大陸系","半島系","列島系","畿内系","大和系","山城系","河内系","和泉系","摂津系","近江系","伊賀系","伊勢系","紀伊系"]);
 function trunc(t,n){t=String(t||"").replace(/\s+/g," ").trim();return t.length>n?t.slice(0,n)+"…":t;}
+function cleanName(raw){
+let n=String(raw||"").trim().replace(/^[\s「『]+$/,"");
+n=n.replace(/^(?:世界遺産|国宝|重要文化財|特別史跡|史跡|名勝|天然記念物)[「『](.+)[」』]$/,"$1");
+return n;
+}
+function aliases(raw){
+const out=new Set();let n=cleanName(raw);if(!n)return [];
+const add=x=>{x=cleanName(x);if(x)out.add(x);};
+const paren=n.match(/^(.+?)[（(]([^（）()]+)[）)]$/);
+const quote=n.match(/[「『]([^「」『』]+)[」』]/);
+if(paren){
+add(paren[1]);
+if(paren[2].length<=14&&!/[、。]/.test(paren[2]))add(paren[2]);
+n=paren[1];
+}else if(quote){
+add(quote[1]);
+add(n.slice(0,n.indexOf(quote[0])).replace(/[・、。\s]+$/,""));
+}else if(n.includes("、")){
+add(n.split("、")[0]);n=n.split("、")[0];
+}else{
+add(n);
+}
+const cleaned=n.replace(/(?:と奈良|と大和|と飛鳥|と南都|と邪馬台国論争|と奈良関係|（奈良関係）|（大和関係）)$/,"");
+if(cleaned!==n){out.delete(n);add(cleaned);n=cleaned;}
+if(/[・／/]/.test(n)){
+const parts=n.split(/[・／/]/).map(s=>s.trim()).filter(Boolean);
+if(parts.length>=2&&parts.length<=4){
+parts.forEach(p=>{if(p.length>=2)add(p);});
+if(!/^[ァ-ヶー・]+$/.test(n))out.delete(n);
+}
+}
+if(/\s/.test(n)){
+n.split(/\s+/).forEach(p=>{if(p.length>=3)add(p);});
+}
+const guide=n.match(/^(.+?)の見方$/);if(guide)add(guide[1]);
+return [...out];
+}
+function validTerm(n,minLen){
+n=cleanName(n);
+if(n.length<(minLen||2)||n.length>20||EXCLUDE.has(n))return false;
+if(/[0-9０-９]/.test(n)||/[、。！？!?：:；;]/.test(n))return false;
+if(/^(?:について|とは|のこと|その|この|あの|どの|これ|それ|あれ|ここ|そこ|あそこ|どこ|いつ|だれ|何|なぜ|どう|いくら|いくつ|すべて|その他|など|ほか|以上|以下|未満|以内|以外|以前|以後|以降|以前から|以後から)$/.test(n))return false;
+if(/(?:について|とは何か|の見方|の読み方|の歩み|の歴史|の文化|の社会|の政治|の経済|の宗教|の信仰|の祭祀|の儀礼|の生活|の暮らし|の建築|の美術|の工芸|の文学|の思想|の技術|の交通|の農業|の商業|の工業|の外交|の軍事|の行政|の制度|の組織|の集団|の勢力|の権力|の支配|の統治)$/.test(n)&&n.length>8)return false;
+return true;
+}
+function addEntry(name,reading,category,summary,kind,target,minLen){
+aliases(name).forEach(n=>{
+if(!validTerm(n,minLen)||dict.has(n))return;
+dict.set(n,{name:n,reading:reading||"",category:category||"",summary:trunc(summary,260),kind:kind||"ency",target:target||cleanName(name)});
+});
+}
+async function fetchJSON(file){
+try{const r=await fetch(file+"?t="+Date.now());if(!r.ok)return null;return await r.json();}catch(e){return null;}
+}
+const SUPPLEMENT=[
+["縄文時代","じょうもんじだい","時代","日本列島で縄文土器が使われた時代。狩猟・採集・漁労を中心とし、定住集落も発達した。","ency"],
+["弥生時代","やよいじだい","時代","水稲耕作や金属器が広がった時代。大和では唐古・鍵遺跡などの環濠集落が発達した。","ency"],
+["古墳時代","こふんじだい","時代","前方後円墳など大型古墳が築かれた時代。大和を中心とするヤマト政権が形成された。","ency"],
+["飛鳥時代","あすかじだい","時代","飛鳥に宮が置かれた時代。仏教受容、蘇我氏の台頭、大化の改新、壬申の乱などがあった。","ency"],
+["奈良時代","ならじだい","時代","平城京に都があった時代。律令国家の制度が整い、東大寺大仏や万葉集が生まれた。","ency"],
+["平安時代","へいあんじだい","時代","平安京に都があった時代。奈良は南都と呼ばれ、大寺院が力を持ち続けた。","ency"],
+["鎌倉時代","かまくらじだい","時代","鎌倉幕府が成立した時代。南都焼討ち後の東大寺・興福寺復興も進んだ。","ency"],
+["室町時代","むろまちじだい","時代","室町幕府の時代。奈良では興福寺や大和の国人・武士勢力が大きな力を持った。","ency"],
+["安土桃山時代","あづちももやまじだい","時代","織田信長・豊臣秀吉が全国統一を進めた時代。松永久秀や筒井順慶らが大和で活動した。","ency"],
+["江戸時代","えどじだい","時代","江戸幕府の時代。奈良町は幕府直轄地として奈良奉行が治め、奈良晒などの産業が栄えた。","ency"],
+["明治時代","めいじじだい","時代","明治政府による近代化の時代。神仏分離や廃仏毀釈の後、文化財保護も始まった。","ency"],
+["大正時代","たいしょうじだい","時代","大正天皇の時代。奈良では文化財調査や観光、鉄道整備が進んだ。","ency"],
+["昭和時代","しょうわじだい","時代","昭和天皇の時代。戦争と戦後の復興を経て、平城宮跡の保存運動や発掘が進んだ。","ency"],
+["平成時代","へいせいじだい","時代","平成の時代。古都奈良の文化財が世界遺産に登録され、平城遷都1300年祭も行われた。","ency"],
+["令和時代","れいわじだい","時代","令和の時代。飛鳥・藤原の宮都の世界遺産登録を目指す動きなどが続いている。","ency"],
+["大和盆地","やまとぼんち","地名","奈良県北西部に広がる盆地。古代の都や古墳、寺社が集中する奈良歴史の中心舞台。","ency"],
+["奈良盆地","ならぼんち","地名","大和盆地の別称。平城京・藤原京・飛鳥など古代の都が置かれた地域。","ency"],
+["大和国","やまとのくに","地名","現在の奈良県にほぼ相当する旧国名。古代国家の中心地だった。","ency"],
+["山城国","やましろのくに","地名","現在の京都府南部に当たる旧国名。平安京が置かれた。","ency"],
+["河内国","かわちのくに","地名","現在の大阪府東部に当たる旧国名。大和と難波を結ぶ交通の要地。","ency"],
+["和泉国","いずみのくに","地名","現在の大阪府南西部に当たる旧国名。","ency"],
+["摂津国","せっつのくに","地名","現在の大阪府北部・兵庫県南東部に当たる旧国名。難波宮や港があった。","ency"],
+["近江国","おうみのくに","地名","現在の滋賀県に当たる旧国名。近江大津宮が置かれた時期がある。","ency"],
+["伊賀国","いがのくに","地名","現在の三重県北西部に当たる旧国名。奈良の東に接する。","ency"],
+["伊勢国","いせのくに","地名","現在の三重県中部・南部に当たる旧国名。伊勢神宮がある。","ency"],
+["紀伊国","きいのくに","地名","現在の和歌山県と三重県南部に当たる旧国名。吉野や熊野と関係が深い。","ency"],
+["平城京","へいじょうきょう","都城","和銅3年（710年）に遷都した奈良時代の都。条坊制による碁盤目状の都市だった。","ency"],
+["藤原京","ふじわらきょう","都城","持統8年（694年）に遷都した日本初の本格的都城。当時は新益京と呼ばれた。","ency"],
+["難波京","なにわきょう","都城","現在の大阪市域に置かれた古代の都。副都的な役割も担った。","ency"],
+["長岡京","ながおかきょう","都城","延暦3年（784年）に桓武天皇が遷都した都。平安京遷都の前段階となった。","ency"],
+["平安京","へいあんきょう","都城","延暦13年（794年）に遷都した都。現在の京都市中心部に当たる。","ency"],
+["恭仁京","くにきょう","都城","聖武天皇が天平12年（740年）から営んだ都。現在の京都府木津川市域。","ency"],
+["紫香楽宮","しがらきのみや","都城","聖武天皇が営んだ宮。現在の滋賀県甲賀市信楽地域に当たる。","ency"],
+["近江大津宮","おうみおおつのみや","都城","天智天皇が遷都した宮。現在の滋賀県大津市域にあったとされる。","ency"],
+["橿原宮","かしはらのみや","都城","神武天皇が即位したと伝わる宮。現在の橿原市域に比定される。","ency"],
+["大和三山","やまとさんざん","地名","香具山・畝傍山・耳成山の総称。藤原京や飛鳥の景観を形づくる。","ency"],
+["香具山","かぐやま","地名","大和三山の一つ。万葉集にも詠まれた天香具山。","ency"],
+["畝傍山","うねびやま","地名","大和三山の一つ。橿原神宮の近くにある。","ency"],
+["耳成山","みみなしやま","地名","大和三山の一つ。藤原京跡からよく見える。","ency"],
+["若草山","わかくさやま","地名","奈良公園東側の山。山焼きで知られ、淡い緑の斜面が奈良らしい景観を作る。","ency"],
+["春日山","かすがやま","地名","春日大社の神域として守られてきた山。原始林が残る。","ency"],
+["律令制","りつりょうせい","制度","律と令に基づいて国家を運営する制度。奈良時代の政治・行政の基本となった。","ency"],
+["公地公民","こうちこうみん","制度","土地と人民を国家が直接支配するという古代国家の理念。大化の改新の基本方針とされる。","ency"],
+["班田収授","はんでんしゅうじゅ","制度","戸籍に基づいて口分田を分け与え、死後に返させる制度。","ency"],
+["租庸調","そようちょう","制度","古代の基本税制。租は田租、庸は労役の代納、調は特産物などの納付。","ency"],
+["雑徭","ぞうよう","制度","古代に課された労役の一つ。地方の土木工事などに従事させられた。","ency"],
+["戸籍","こせき","制度","人民を戸ごとに登録した帳簿。班田や税の基礎となった。","ency"],
+["計帳","けいちょう","制度","課税対象者を把握するために毎年作られた帳簿。","ency"],
+["正税帳","しょうぜいちょう","制度","国ごとの税収や支出を記録した帳簿。地方財政を知る史料。","ency"],
+["口分田","くぶんでん","制度","班田収授で人民に分け与えられた田地。","ency"],
+["墾田永年私財法","こんでんえいねんしざいほう","制度","天平15年（743年）に開墾地の永久私有を認めた法令。荘園成立の契機となった。","ency"],
+["荘園","しょうえん","制度","貴族・寺社などが持つ私的な土地支配の仕組み。中世の社会経済の基盤となった。","ency"],
+["太政官","だじょうかん","制度","律令国家の最高行政機関。太政大臣・左大臣・右大臣らが中心となった。","yaku"],
+["神祇官","じんぎかん","制度","神祇祭祀を司った官庁。太政官と並ぶ二官の一つ。","yaku"],
+["八省","はっしょう","制度","中務・式部・治部・民部・兵部・刑部・大蔵・宮内の八つの省の総称。","yaku"],
+["二官八省","にかんはっしょう","制度","神祇官・太政官と八省からなる律令国家の中央官制。","yaku"],
+["弾正台","だんじょうだい","制度","官人の監察や風紀取締りを担った官庁。","yaku"],
+["京職","きょうしき","制度","都の行政・警察・裁判などを担った官庁。左京職と右京職があった。","yaku"],
+["大宰府","だざいふ","制度","九州を統括し、外交・防衛も担った地方官庁。","yaku"],
+["衛門府","えもんふ","制度","宮門の警備や開閉を担った軍事・警備機関。","yaku"],
+["近衛府","このえふ","制度","天皇の警護を担った機関。左右近衛府があった。","yaku"],
+["蔵人所","くろうどどころ","制度","天皇の側近として文書や宮中事務を担った機関。平安時代に重要性が高まった。","yaku"],
+["検非違使","けびいし","制度","都の警察・裁判を担った令外官。平安時代に発達した。","yaku"],
+["摂関政治","せっかんせいじ","制度","摂政・関白が天皇を補佐して政治を主導した平安時代の政治形態。","ency"],
+["院政","いんせい","制度","上皇・法皇が院庁を通じて政治を行った平安時代後期以降の政治形態。","ency"],
+["守護","しゅご","制度","鎌倉・室町時代に国ごとの軍事・警察を担った役職。","yaku"],
+["地頭","じとう","制度","荘園や公領の管理・徴税・治安を担った武士の役職。","yaku"],
+["仏教","ぶっきょう","宗教","釈迦の教えに基づく宗教。6世紀に日本へ伝わり、奈良の寺院文化を育んだ。","mikata"],
+["神道","しんとう","宗教","神々への信仰を中心とする日本の宗教・信仰体系。神社祭祀が中心となる。","mikata"],
+["神仏習合","しんぶつしゅうごう","宗教","神道と仏教が結びついて信仰されたあり方。奈良の寺社にも多く見られる。","mikata"],
+["本地垂迹","ほんじすいじゃく","宗教","仏・菩薩が神の姿で現れるとする考え方。神仏習合の理論的基盤となった。","mikata"],
+["権現","ごんげん","宗教","仏・菩薩が神として姿を現した存在を指す呼称。熊野権現などが知られる。","mikata"],
+["曼荼羅","まんだら","仏教美術","仏の世界を図に表したもの。中心から外側へ読むのが基本。","mikata"],
+["胎蔵界","たいぞうかい","仏教美術","密教の両部曼荼羅の一つ。大日如来の慈悲の世界を表すとされる。","mikata"],
+["金剛界","こんごうかい","仏教美術","密教の両部曼荼羅の一つ。大日如来の智慧の世界を表すとされる。","mikata"],
+["両部曼荼羅","りょうぶまんだら","仏教美術","胎蔵界曼荼羅と金剛界曼荼羅を一対とする密教の曼荼羅。","mikata"],
+["浄土曼荼羅","じょうどまんだら","仏教美術","阿弥陀如来の極楽浄土を描いた曼荼羅。當麻曼荼羅が代表例。","mikata"],
+["垂迹曼荼羅","すいじゃくまんだら","仏教美術","神社の神域や祭神を描く曼荼羅。春日曼荼羅などが知られる。","mikata"],
+["大日如来","だいにちにょらい","仏像","密教の中心仏。宇宙の真理そのものを表すとされる。","mikata"],
+["阿弥陀如来","あみだにょらい","仏像","西方極楽浄土の仏。浄土信仰の中心となった。","mikata"],
+["盧舎那仏","るしゃなぶつ","仏像","華厳経に説かれる仏。東大寺大仏の本尊。","mikata"],
+["釈迦如来","しゃかにょらい","仏像","歴史上の仏陀を表す如来像。","mikata"],
+["薬師如来","やくしにょらい","仏像","病気を癒し、人々を救うとされる仏。薬師寺の本尊として知られる。","mikata"],
+["観音菩薩","かんのんぼさつ","仏像","人々の苦しみを救う菩薩。十一面観音・千手観音など多様な姿がある。","mikata"],
+["地蔵菩薩","じぞうぼさつ","仏像","六道の衆生を救うとされる菩薩。道端の石仏としても親しまれる。","mikata"],
+["弥勒菩薩","みろくぼさつ","仏像","未来に仏となって人々を救うとされる菩薩。","mikata"],
+["文殊菩薩","もんじゅぼさつ","仏像","智慧を象徴する菩薩。安倍文殊院などで知られる。","mikata"],
+["普賢菩薩","ふげんぼさつ","仏像","慈悲と実践を象徴する菩薩。象に乗る姿で表されることが多い。","mikata"],
+["不動明王","ふどうみょうおう","仏像","密教の明王の一つ。煩悩を断ち切る強い姿で表される。","mikata"],
+["四天王","してんのう","仏像","仏法と世界を守る四体の天部像。持国天・増長天・広目天・多聞天。","mikata"],
+["仁王","におう","仏像","寺院の山門などに置かれる金剛力士像の通称。阿形と吽形が一対になる。","mikata"],
+["羅漢","らかん","仏像","悟りを開いた聖者を表す像。十六羅漢・五百羅漢などがある。","mikata"],
+["舎利","しゃり","仏教","仏や聖者の遺骨・遺灰。仏塔に納められることが多い。","mikata"],
+["戒壇","かいだん","仏教","僧侶が戒を受けるための壇・施設。東大寺戒壇院が知られる。","mikata"],
+["受戒","じゅかい","仏教","戒律を受けること。正式な僧侶になるための重要な儀礼。","mikata"],
+["僧兵","そうへい","仏教","武装した寺院の僧侶やその配下。興福寺・延暦寺などが強訴で知られる。","ency"],
+["強訴","ごうそ","仏教","寺社勢力が神輿などを担いで朝廷へ訴えを押し通そうとした行動。","ency"],
+["修験道","しゅげんどう","宗教","山岳修行を通じて悟りや霊力を得ようとする信仰。大峯山が中心地の一つ。","ency"],
+["山伏","やまぶし","宗教","修験道の行者。山中修行を行う。","ency"],
+["南都六宗","なんとろくしゅう","仏教","奈良の寺院で学ばれた三論・成実・法相・倶舎・華厳・律の六宗派の総称。","mikata"],
+["三論宗","さんろんしゅう","仏教","中観思想を学ぶ宗派。南都六宗の一つ。","mikata"],
+["成実宗","じょうじつしゅう","仏教","成実論を学ぶ宗派。南都六宗の一つで付属学の性格が強い。","mikata"],
+["法相宗","ほっそうしゅう","仏教","唯識思想を学ぶ宗派。興福寺・薬師寺が中心。","mikata"],
+["倶舎宗","くしゃしゅう","仏教","倶舎論を学ぶ宗派。南都六宗の一つで付属学の性格が強い。","mikata"],
+["華厳宗","けごんしゅう","仏教","華厳経を根本経典とする宗派。東大寺が中心。","mikata"],
+["律宗","りっしゅう","仏教","戒律を重んじる宗派。唐招提寺が中心。","mikata"],
+["天台宗","てんだいしゅう","仏教","最澄が日本に伝えた宗派。比叡山延暦寺が中心。","mikata"],
+["真言宗","しんごんしゅう","仏教","空海が日本に伝えた密教の宗派。高野山金剛峯寺が中心。","mikata"],
+["浄土宗","じょうどしゅう","仏教","法然が開いた宗派。阿弥陀仏への念仏を重んじる。","mikata"],
+["浄土真宗","じょうどしんしゅう","仏教","親鸞の教えに基づく宗派。阿弥陀仏の本願への信心を重んじる。","mikata"],
+["禅宗","ぜんしゅう","仏教","座禅による悟りを重んじる仏教の流れ。臨済宗・曹洞宗などがある。","mikata"],
+["日蓮宗","にちれんしゅう","仏教","日蓮の教えに基づく宗派。法華経を根本経典とする。","mikata"],
+["伽藍","がらん","寺院建築","寺院の建物群や境内全体を指す言葉。金堂・塔・講堂などの配置を伽藍配置という。","mikata"],
+["金堂","こんどう","寺院建築","寺院の本尊を安置する中心堂宇。","mikata"],
+["講堂","こうどう","寺院建築","僧侶が集まって講義や法要を行う堂宇。","mikata"],
+["五重塔","ごじゅうのとう","寺院建築","五層の仏塔。法隆寺・興福寺などで知られる。","mikata"],
+["三重塔","さんじゅうのとう","寺院建築","三層の仏塔。薬師寺東塔や當麻寺の塔などが知られる。","mikata"],
+["多宝塔","たほうとう","寺院建築","円形の上層と方形の下層を組み合わせた仏塔。","mikata"],
+["相輪","そうりん","寺院建築","塔の最上部にある金属製の装飾・標識部分。","mikata"],
+["心柱","しんばしら","寺院建築","仏塔の中心を貫く柱。塔の構造と信仰の中心となる。","mikata"],
+["礎石","そせき","寺院建築","柱を受ける石。古代寺院跡では建物の位置や規模を知る手がかりになる。","mikata"],
+["斗栱","ときょう","寺院建築","柱と屋根の間にある組み物。荷重を分散し、装飾にもなる。","mikata"],
+["組物","くみもの","寺院建築","斗や肘木を組み合わせた木造建築の部材。斗栱とも関係する。","mikata"],
+["入母屋造","いりもやづくり","寺院建築","上部が切妻、下部が寄棟になる屋根形式。","mikata"],
+["寄棟造","よせむねづくり","寺院建築","四方向へ屋根面が下る屋根形式。","mikata"],
+["切妻造","きりづまづくり","寺院建築","二方向へ屋根面が下る屋根形式。妻側に三角形の壁面ができる。","mikata"],
+["檜皮葺","ひわだぶき","寺院建築","檜の皮を用いて葺く屋根。神社や寺院の伝統的屋根材。","mikata"],
+["瓦葺","かわらぶき","寺院建築","瓦を用いて葺く屋根。古代寺院や都城建築で発達した。","mikata"],
+["校倉造","あぜくらづくり","建築","三角材を井桁に組む倉庫の造り。正倉院宝庫で知られる。","mikata"],
+["回廊","かいろう","寺院建築","堂宇を囲む廊下状の建物。伽藍の区画を作る。","mikata"],
+["中門","ちゅうもん","寺院建築","伽藍の中心部へ入る門。回廊と接続することが多い。","mikata"],
+["南大門","なんだいもん","寺院建築","寺院南側の大きな門。東大寺南大門が代表例。","mikata"],
+["拝殿","はいでん","神社建築","神社で参拝者が拝礼する建物。本殿の前に置かれることが多い。","mikata"],
+["本殿","ほんでん","神社建築","祭神を祀る神社の中心建物。","mikata"],
+["鳥居","とりい","神社建築","神社の入口や神域の境界を示す門状の構造物。","mikata"],
+["参道","さんどう","神社建築","神社や寺院へ参拝者が進む道。","mikata"],
+["手水舎","てみずしゃ","神社建築","参拝前に手や口を清めるための施設。","mikata"],
+["神楽殿","かぐらでん","神社建築","神楽を奉納・上演するための建物。","mikata"],
+["式内社","しきないしゃ","神社","延喜式の神名帳に載る神社。古代の官社制度を知る手がかりになる。","mikata"],
+["官幣社","かんぺいしゃ","神社","近代の社格制度で官幣を受けた神社。","mikata"],
+["一宮","いちのみや","神社","旧国ごとに最も格式が高いとされた神社。大和国一宮は大神神社。","mikata"],
+["祭神","さいじん","神社","神社に祀られている神。","mikata"],
+["神籬","ひもろぎ","神社","神が降りる依り代とされる木や場所。","mikata"],
+["磐座","いわくら","神社","神が宿るとされる岩。古代祭祀の場と考えられることが多い。","mikata"],
+["神奈備","かんなび","神社","神が宿る山や森などを指す言葉。三輪山などが知られる。","mikata"],
+["前方後円墳","ぜんぽうこうえんふん","古墳","前方部が方形、後円部が円形の古墳。古墳時代を代表する墳形。","mikata"],
+["前方後方墳","ぜんぽうこうほうふん","古墳","前方部と後方部がともに方形の古墳。","mikata"],
+["円墳","えんぷん","古墳","平面形が円形の古墳。","mikata"],
+["方墳","ほうふん","古墳","平面形が方形の古墳。","mikata"],
+["八角墳","はっかくふん","古墳","平面形が八角形の古墳。天皇陵などに採用された例がある。","mikata"],
+["横穴式石室","よこあなしきせきしつ","古墳","横から出入りできる石室。追葬が可能な埋葬施設。","mikata"],
+["竪穴式石室","たてあなしきせきしつ","古墳","上から棺を納める石室。古墳時代前期に多い。","mikata"],
+["石棺","せっかん","古墳","石で作られた棺。古墳の埋葬施設に納められた。","mikata"],
+["木棺","もっかん","古墳","木で作られた棺。腐朽して痕跡だけ残ることも多い。","mikata"],
+["墳丘","ふんきゅう","古墳","古墳の土盛り部分。形や規模から被葬者の地位などが推定される。","mikata"],
+["周濠","しゅうごう","古墳","古墳の周囲に掘られた溝・濠。墳丘を際立たせる役割もあった。","mikata"],
+["葺石","ふきいし","古墳","古墳の墳丘表面を覆った石。墳丘を保護し、見た目を整えた。","mikata"],
+["埴輪","はにわ","古墳","古墳に並べられた素焼きの土製品。円筒埴輪と形象埴輪がある。","mikata"],
+["円筒埴輪","えんとうはにわ","古墳","筒状の埴輪。古墳の区画や墳丘斜面などに並べられた。","mikata"],
+["形象埴輪","けいしょうはにわ","古墳","人物・動物・家・器物などをかたどった埴輪。","mikata"],
+["副葬品","ふくそうひん","古墳","墓に死者とともに納められた品々。鏡・武器・装身具などがある。","mikata"],
+["陪塚","ばいちょう","古墳","大型古墳の周囲に築かれた小型の古墳。","mikata"],
+["造り出し","つくりだし","古墳","前方後円墳の側面などに張り出した施設。祭祀の場と考えられることが多い。","mikata"],
+["埋葬施設","まいそうしせつ","古墳","遺体や棺を納める施設。石室・石棺・木棺などがある。","mikata"],
+["被葬者","ひそうしゃ","古墳","古墳や墓に葬られた人物。伝承と考古学の年代が合わない場合もある。","theory"],
+["陵墓","りょうぼ","古墳","天皇や皇族の墓として宮内庁が管理する墓。","ency"],
+["環濠集落","かんごうしゅうらく","遺跡","周囲に溝をめぐらせた集落。弥生時代に多く見られる。","ency"],
+["竪穴建物","たてあなたてもの","遺跡","地面を掘り下げて作る建物。縄文・弥生・古墳時代の住居などに多い。","ency"],
+["掘立柱建物","ほったてばしらたてもの","遺跡","柱を地面に直接埋めて建てる建物。宮殿や集落の建物跡で見つかる。","ency"],
+["高床倉庫","たかゆかそうこ","遺跡","床を高くした倉庫。穀物などの保管に使われたと考えられる。","ency"],
+["土師器","はじき","出土品","弥生土器の流れをくむ素焼きの土器。古墳時代以降も使われた。","mikata"],
+["須恵器","すえき","出土品","朝鮮半島系の技術で高温焼成された灰色の土器。古墳時代に広がった。","mikata"],
+["瓦器","がき","出土品","中世に使われた灰黒色の土器。寺院や都市遺跡から出土する。","mikata"],
+["銅鐸","どうたく","出土品","弥生時代の青銅器。祭祀の道具と考えられることが多い。","ency"],
+["銅鏡","どうきょう","出土品","青銅製の鏡。古墳の副葬品として重要で、舶載鏡と倣製鏡がある。","mikata"],
+["銅剣","どうけん","出土品","青銅製の剣。弥生時代の武器・祭器として使われた。","ency"],
+["銅矛","どうほこ","出土品","青銅製の矛。弥生時代の武器・祭器として使われた。","ency"],
+["鉄剣","てっけん","出土品","鉄製の剣。古墳の副葬品や武器として出土する。","ency"],
+["鉄鏃","てつぞく","出土品","鉄製の矢じり。古墳や集落遺跡から出土する。","ency"],
+["甲冑","かっちゅう","出土品","身を守る武具。古墳時代の副葬品として重要。","ency"],
+["登り窯","のぼりがま","遺跡","斜面を利用した窯。須恵器や瓦の生産に使われた。","ency"],
+["木簡","もっかん","出土品","木札に文字を書いた古代の文書・荷札。平城宮跡などから大量に出土する。","mikata"],
+["荷札","にふだ","出土品","物資の送り主・品目・数量などを記した木簡。税の輸送を知る史料。","mikata"],
+["削屑","けずりくず","出土品","木簡を削り直した際に出る薄い木片。文字が残ることがある。","mikata"],
+["墨書土器","ぼくしょどき","出土品","墨で文字や記号が書かれた土器。所有者や用途を知る手がかりになる。","ency"],
+["軒丸瓦","のきまるがわら","出土品","屋根の軒先に使う丸瓦。瓦当文様から年代や寺院の系譜が推定される。","mikata"],
+["軒平瓦","のきひらがわら","出土品","屋根の軒先に使う平瓦。文様が年代判定の手がかりになる。","mikata"],
+["瓦当","がとう","出土品","軒丸瓦の円形部分。蓮華文などの文様が表される。","mikata"],
+["炭素14年代測定","たんそじゅうよんねんだいそくてい","研究方法","放射性炭素の減少から有機物の年代を推定する方法。古墳や遺跡の年代研究に使われる。","ency"],
+["年輪年代法","ねんりんねんだいほう","研究方法","木材の年輪幅の変化から伐採年などを推定する方法。古建築の年代研究に使われる。","ency"],
+["航空レーザー測量","こうくうれーざーそくりょう","研究方法","航空機からレーザーを照射して地形を測る方法。古墳や城跡の形状把握に使われる。","ency"],
+["発掘調査","はっくつちょうさ","研究方法","遺跡を掘って遺構や遺物を記録する調査。保存と研究の基礎になる。","ency"],
+["試掘調査","しくつちょうさ","研究方法","遺跡の有無や範囲を確認するために小規模に掘る調査。","ency"],
+["遺構","いこう","遺跡","建物跡・溝・墓など、過去の活動の痕跡が地面に残ったもの。","ency"],
+["遺物","いぶつ","遺跡","土器・石器・木簡など、過去の人々が残した物。","ency"],
+["出土品","しゅつどひん","遺跡","発掘調査などで地面から出てきた遺物。","ency"],
+["特別史跡","とくべつしせき","文化財","国の史跡の中でも特に重要なもの。平城宮跡などが指定されている。","ency"],
+["重要文化財","じゅうようぶんかざい","文化財","国が重要と認めて指定した文化財。建造物や美術工芸品などがある。","ency"],
+["国宝","こくほう","文化財","重要文化財の中でも特に価値が高いとされるもの。","ency"],
+["世界遺産","せかいいさん","文化財","ユネスコの世界遺産リストに登録された文化遺産・自然遺産。奈良では古都奈良の文化財などがある。","ency"],
+["万葉仮名","まんようがな","文学","漢字の音や訓を使って日本語を表記する方法。万葉集などで使われた。","lit"],
+["漢文","かんぶん","文学","漢字で書かれた中国語文、または日本で漢字を用いて書かれた文章。","lit"],
+["宣命体","せんみょうたい","文学","天皇の言葉を漢字と万葉仮名で表記する文体。続日本紀の宣命などに見られる。","lit"],
+["記紀","きき","文学","古事記と日本書紀の総称。古代日本の神話・歴史を伝える。","lit"],
+["古事記","こじき","文学","太安万侶が編纂し、和銅5年（712年）に献上されたとされる書物。神話や古代の伝承を伝える。","lit"],
+["日本書紀","にほんしょき","文学","養老4年（720年）に成立した日本の正史。神代から持統天皇までを記す。","lit"],
+["風土記","ふどき","文学","奈良時代に諸国で編纂された地誌。地名由来や伝承を伝える。","lit"],
+["万葉集","まんようしゅう","文学","日本最古の歌集。全20巻、約4500首を収める。","lit"],
+["懐風藻","かいふうそう","文学","奈良時代に編まれた日本最古級の漢詩集。","lit"],
+["続日本紀","しょくにほんぎ","文学","文武天皇から桓武天皇初期までを記す正史。奈良時代研究の基本史料。","lit"],
+["日本後紀","にほんこうき","文学","桓武天皇から淳和天皇までを記す正史。","lit"],
+["延喜式","えんぎしき","制度","平安時代に編纂された法令・儀式の細則集。式内社の一覧も含む。","ency"],
+["令義解","りょうのぎげ","制度","養老令の公式注釈書。律令制度の理解に重要。","ency"],
+["律令","りつりょう","制度","律は刑法、令は行政法などを定めた法典。古代国家の基本法。","ency"],
+["大宝律令","たいほうりつりょう","制度","大宝元年（701年）に完成した律令法典。","ency"],
+["養老律令","ようろうりつりょう","制度","養老2年（718年）に編纂され、後に施行された律令法典。","ency"],
+["飛鳥浄御原令","あすかきよみはらりょう","制度","天武・持統朝に編纂された令。大宝律令の前段階とされる。","ency"],
+["近江令","おうみりょう","制度","天智天皇の時代に作られたとされる令。実在や内容には議論がある。","theory"],
+["冠位十二階","かんいじゅうにかい","制度","推古朝に定められた冠位制度。豪族の序列を朝廷が定める仕組み。","ency"],
+["十七条憲法","じゅうしちじょうけんぽう","制度","厩戸王（聖徳太子）が定めたと伝わる政治・倫理の心得。","ency"],
+["遣隋使","けんずいし","外交","隋へ派遣された使節。小野妹子の607年の派遣が知られる。","ency"],
+["遣唐使","けんとうし","外交","唐へ派遣された使節。留学生や学問僧が文化・制度を持ち帰った。","ency"],
+["遣新羅使","けんしらぎし","外交","新羅へ派遣された使節。朝鮮半島との外交を担った。","ency"],
+["渤海使","ぼっかいし","外交","渤海から日本へ来た使節、または日本から渤海へ派遣された使節。","ency"],
+["朝貢","ちょうこう","外交","外国の使節が貢物を持って朝廷を訪れる外交形式。","ency"],
+["冊封","さくほう","外交","中国皇帝が周辺国の王に称号を与える外交秩序。","ency"],
+["氏姓制度","しせいせいど","制度","氏と姓によって豪族の地位や職掌を示した古代の制度。","ency"],
+["部民制","べみんせい","制度","特定の職能や生産を担う集団を豪族や朝廷が支配した仕組み。","ency"],
+["屯倉","みやけ","制度","ヤマト政権が直接支配した土地・施設。農業生産や交通の拠点となった。","ency"],
+["国造","くにのみやつこ","制度","地方を治めた豪族の地位。ヤマト政権の地方支配を担った。","yaku"],
+["県主","あがたぬし","制度","県と呼ばれる地域を治めた豪族の地位。","yaku"],
+["伴造","とものみやつこ","制度","品部を率いて朝廷の職務を担った豪族の地位。","yaku"],
+["品部","しなべ","制度","特定の職能や生産を担った集団。伴造が率いた。","ency"],
+["豪族","ごうぞく","制度","古代に地域や朝廷で大きな力を持った一族。蘇我氏・物部氏・大伴氏などが知られる。","ency"],
+["大王","おおきみ","制度","古墳時代のヤマト政権の最高首長を指す呼称。後の天皇につながる。","ency"],
+["倭王","わおう","制度","中国史料に現れる倭の王の呼称。倭の五王などが知られる。","ency"],
+["渡来人","とらいじん","人物","朝鮮半島や中国大陸などから日本列島へ来て定住した人々。技術・文化・制度の伝来に大きな役割を果たした。","torai"],
+["帰化人","きかじん","人物","渡来人を指す旧来の呼称。現在は渡来人という表現が多く使われる。","torai"]
+];
+function addSupplement(){
+SUPPLEMENT.forEach(x=>addEntry(x[0],x[1],x[2],x[3],x[4],x[0]));
+}
 async function buildDict(){
-  if(dict)return true;
-  dict=new Map();
-  try{
-    const r=await fetch("encyclopedia.json?t="+Date.now());const d=await r.json();
-    (d.entries||[]).forEach(e=>{
-      const n=(e.name||"").trim();
-      if(n.length<2||n.length>14||EXCLUDE.has(n)||/[「」『』（）()・、。\s]/.test(n))return;
-      if(!dict.has(n))dict.set(n,{name:n,reading:e.reading||"",category:e.category||"",summary:trunc(e.summary,240),kind:"ency"});
-    });
-  }catch(e){}
-  for(const [file,kind,label] of [["yakushoku.json","yaku","役職"],["toraijin.json","torai","渡来人"]]){
-    try{
-      const r=await fetch(file+"?t="+Date.now());if(!r.ok)continue;const d=await r.json();
-      (Array.isArray(d)?d:[]).forEach(e=>{
-        const n=(e.name||"").trim();
-        if(n.length<2||n.length>14||EXCLUDE.has(n)||/[「」『』（）()・、。\s]/.test(n))return;
-        if(!dict.has(n))dict.set(n,{name:n,reading:e.reading||"",category:label,summary:trunc(e.role||e.deeds||"",240),kind});
-      });
-    }catch(e){}
-  }
-  if(!dict.size){dict=null;return false;}
-  const terms=[...dict.keys()].sort((a,b)=>b.length-a.length)
-    .map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
-  regex=new RegExp("("+terms.join("|")+")","g");
-  return true;
+if(dict)return true;
+if(building)return building;
+building=(async()=>{
+dict=new Map();
+const [ency,yaku,torai,theories,lit,mikata,chrono,courses,articles,relations,oldmaps]=await Promise.all([
+fetchJSON("encyclopedia.json"),fetchJSON("yakushoku.json"),fetchJSON("toraijin.json"),
+fetchJSON("theories.json"),fetchJSON("literature.json"),fetchJSON("mikata.json"),
+fetchJSON("chronology.json"),fetchJSON("courses.json"),fetchJSON("data.json"),
+fetchJSON("relations.json"),fetchJSON("oldmaps.json")
+]);
+if(ency&&Array.isArray(ency.entries))ency.entries.forEach(e=>{
+addEntry(e.name,e.reading,e.category,[e.summary,e.highlights,e.location,e.era].filter(Boolean).join(" "),"ency",e.name);
+(e.related||[]).forEach(r=>addEntry(r,"",e.category,e.summary,"ency",r));
+});
+if(Array.isArray(yaku))yaku.forEach(e=>addEntry(e.name,e.reading,"役職",e.role||e.transition,"yaku",e.name));
+if(Array.isArray(torai))torai.forEach(e=>addEntry(e.name,e.reading,"渡来人",e.deeds||e.origin,"torai",e.name));
+if(Array.isArray(theories))theories.forEach(t=>{
+addEntry(t.theme,"","諸説",[t.question,t.consensus].filter(Boolean).join(" "),"theory",t.theme);
+(t.related||[]).forEach(r=>addEntry(r,"","諸説関連",t.question,"theory",t.theme));
+(t.theories||[]).forEach(th=>addEntry(th.name,"","説",[th.claim,th.evidence].filter(Boolean).join(" "),"theory",t.theme));
+(t.tags||[]).forEach(tag=>{if(!GENERIC_TAGS.has(tag)&&!/[（(]/.test(tag))addEntry(tag,"","諸説タグ",t.question,"theory",t.theme,3);});
+});
+if(Array.isArray(lit))lit.forEach(x=>{
+addEntry(x.title,"",x.category||"文学",x.summary,"lit",x.title);
+String(x.author||"").split(/[・、／/]/).forEach(a=>{
+a=a.replace(/（[^）]*）/g,"").trim();
+if(a&&!/未詳|諸説|関与説|編者|作者不詳/.test(a))addEntry(a,"","文学者","「"+x.title+"」の作者・関係者。"+x.summary,"lit",x.title,3);
+});
+(x.nara_places||[]).forEach(p=>addEntry(p,"","文学関係地","「"+x.title+"」に関係する奈良の地。"+x.summary,"lit",x.title));
+(x.tags||[]).forEach(tag=>{if(!GENERIC_TAGS.has(tag)&&!/[（(]/.test(tag))addEntry(tag,"","文学タグ",x.summary,"lit",x.title,3);});
+});
+if(mikata){
+(mikata.guides||[]).forEach(g=>{
+addEntry(g.title,"","見方ガイド",g.lead,"mikata",g.title);
+(g.examples||[]).forEach(e=>{
+addEntry(e.name,"","見方・実例",e.note,"mikata",e.related||e.name);
+if(e.related)addEntry(e.related,"","見方・実例",e.note,"mikata",e.related);
+});
+(g.sections||[]).forEach(s=>{
+String(s.title||"").split(/――|・|、|／|\//).forEach(part=>{
+part=part.replace(/^(?:形式|種類|区別|役割|意味|基本|実例|奈良の実例|信仰の背景|見学の注意点?|展示で見るポイント|文様と器形から時代を読む注意点)[――\-:：]*/,"").trim();
+part=part.replace(/(?:とは何か|の区別|の役割|の意味|の基本|を読む|が語ること|が語る当時の暮らしと儀礼|との関係|との違い|の違い|の読み方|の見分け方|の工夫|の注意点?)$/,"").trim();
+if(part.length>=2&&part.length<=12)addEntry(part,"","見方用語",s.body,"mikata",g.title);
+});
+});
+});
+[...(mikata.mandala||[]),...(mikata.art||[])].forEach(e=>{
+addEntry(e.name,e.reading,e.category,[e.summary,e.highlights,e.place,e.era].filter(Boolean).join(" "),"mikata",e.name);
+(e.related||[]).forEach(r=>addEntry(r,"",e.category,e.summary,"mikata",r));
+});
+}
+if(chrono&&Array.isArray(chrono.events)){
+const eras=new Map();
+chrono.events.forEach(e=>{
+if(e.related)addEntry(e.related,"","年表関連",[e.title,e.summary].filter(Boolean).join(" "),"chrono",e.related);
+const m=String(e.wareki||"").match(/^(.+?)(?:元|[0-9０-９]+)年/);
+if(m&&!/天皇|皇后|摂政/.test(m[1])&&m[1].length>=2&&m[1].length<=6){
+const cur=eras.get(m[1])||{min:e.year,max:e.year,count:0};
+cur.min=Math.min(cur.min,e.year);cur.max=Math.max(cur.max,e.year);cur.count++;
+eras.set(m[1],cur);
+}
+});
+eras.forEach((v,name)=>{
+addEntry(name,"","元号","日本の元号。このサイトの年表では"+v.min+"年から"+v.max+"年の出来事"+v.count+"件に使われています。","chrono",name);
+});
+}
+if(courses&&Array.isArray(courses.courses))courses.courses.forEach(c=>{
+addEntry(c.name,"","散策コース",c.summary,"course",c.name);
+if(c.area)addEntry(c.area,"","散策エリア",c.summary,"course",c.name);
+(c.stops||[]).forEach(s=>addEntry(s.name,"","散策スポット",s.note||c.summary,"course",s.name));
+});
+if(articles&&Array.isArray(articles.articles))articles.articles.forEach(a=>{
+(a.tags||[]).forEach(tag=>{
+if(GENERIC_TAGS.has(tag)||EXCLUDE.has(tag)||/[（(]/.test(tag))return;
+addEntry(tag,"","記事タグ",[a.title,a.summary].filter(Boolean).join(" "),"article",tag,3);
+});
+});
+if(relations&&Array.isArray(relations.groups))relations.groups.forEach(g=>{
+(g.people||[]).forEach(p=>{
+addEntry(p.name,"","家系図人物",[g.title,p.relation,p.years,p.note].filter(Boolean).join(" "),"rel",p.name,3);
+});
+});
+if(Array.isArray(oldmaps))oldmaps.forEach(m=>{
+addEntry(m.title,"","古地図",[m.description,m.era,m.holder].filter(Boolean).join(" "),"map",m.title);
+if(m.holder)addEntry(m.holder,"","古地図所蔵",m.description,"map",m.title,3);
+});
+try{
+const r=await fetch("textbook.html?t="+Date.now());
+if(r.ok){
+const html=await r.text();
+const re=/<li><strong>(.*?)<\/strong>[：:](.*?)<\/li>/g;let m;
+while((m=re.exec(html))){
+const term=m[1].replace(/<[^>]+>/g,"").trim();
+const body=m[2].replace(/<[^>]+>/g,"").trim();
+addEntry(term,"","教科書重要語",body,"textbook",term);
+}
+}
+}catch(e){}
+addSupplement();
+if(!dict.size){dict=null;building=null;return false;}
+matcher=buildMatcher([...dict.keys()]);
+window.__naraGlossaryCount=dict.size;
+const toggle=document.getElementById("glossToggle");
+if(toggle)toggle.title="用語解説の辞書："+dict.size+"語（小項目内は初出のみ下線）";
+return true;
+})();
+return building;
+}
+function buildMatcher(terms){
+const nodes=[{next:new Map(),fail:0,out:[]}];
+terms.forEach(term=>{
+let v=0;
+for(const ch of term){
+if(!nodes[v].next.has(ch)){nodes[v].next.set(ch,nodes.length);nodes.push({next:new Map(),fail:0,out:[]});}
+v=nodes[v].next.get(ch);
+}
+nodes[v].out.push(term);
+});
+const queue=[];
+nodes[0].next.forEach(v=>{nodes[v].fail=0;queue.push(v);});
+for(let qi=0;qi<queue.length;qi++){
+const v=queue[qi];
+nodes[v].next.forEach((u,ch)=>{
+let f=nodes[v].fail;
+while(f&&!nodes[f].next.has(ch))f=nodes[f].fail;
+nodes[u].fail=nodes[f].next.has(ch)?nodes[f].next.get(ch):0;
+if(nodes[nodes[u].fail].out.length)nodes[u].out.push(...nodes[nodes[u].fail].out);
+queue.push(u);
+});
+}
+return {nodes};
+}
+function findMatches(text){
+const nodes=matcher.nodes;let v=0;const matches=[];
+for(let i=0;i<text.length;i++){
+const ch=text[i];
+while(v&&!nodes[v].next.has(ch))v=nodes[v].fail;
+v=nodes[v].next.has(ch)?nodes[v].next.get(ch):0;
+nodes[v].out.forEach(term=>matches.push({term,start:i-term.length+1,end:i+1}));
+}
+matches.sort((a,b)=>a.start-b.start||(b.end-b.start)-(a.end-a.start));
+return matches;
+}
+const SMALL_SELECTOR=".card,.ency-card,.ency-detail,.theory-theme,.mikata-guide,.mikata-card,.chrono-item,.course-card,.oldmap-card,.fav-item,.discussion-item,.api-guide-card";
+function scopeFor(el,textbookScope){
+const tbSub=el.closest(".tb-column,.tb-terms,.tb-table,.tb-fig");
+if(tbSub)return tbSub;
+if(el.closest("#textbookBody"))return textbookScope||"textbook:intro";
+const small=el.closest(SMALL_SELECTOR);
+if(small)return small;
+return el.closest("li,tr,blockquote,figure,.box,p")||el;
 }
 function processRoot(root){
-  if(!enabled||!regex||!root||root.hidden)return;
-  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
-    acceptNode(node){
-      if(!node.nodeValue||node.nodeValue.trim().length<2)return NodeFilter.FILTER_REJECT;
-      const el=node.parentElement;if(!el)return NodeFilter.FILTER_REJECT;
-      if(el.closest("a,button,input,textarea,select,script,style,.gloss-term,#glossPopup,.tag-row,.ency-chips,nav,footer"))return NodeFilter.FILTER_REJECT;
-      return NodeFilter.FILTER_ACCEPT;
-    }});
-  const nodes=[];let n;while(n=walker.nextNode())nodes.push(n);
-  nodes.forEach(node=>{
-    const text=node.nodeValue;regex.lastIndex=0;
-    if(!regex.test(text))return;
-    regex.lastIndex=0;
-    const frag=document.createDocumentFragment();let last=0,m,count=0;
-    while((m=regex.exec(text))&&count<40){
-      if(m.index>last)frag.appendChild(document.createTextNode(text.slice(last,m.index)));
-      const span=document.createElement("span");span.className="gloss-term";span.tabIndex=0;
-      span.dataset.term=m[0];span.textContent=m[0];
-      span.setAttribute("role","button");span.setAttribute("aria-label",m[0]+"の解説");
-      frag.appendChild(span);last=m.index+m[0].length;count++;
-    }
-    if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));
-    node.parentNode.replaceChild(frag,node);
-  });
+if(!enabled||!matcher||!root||root.hidden)return;
+const seenByScope=new Map();
+const seenSet=scope=>{
+if(!seenByScope.has(scope))seenByScope.set(scope,new Set());
+return seenByScope.get(scope);
+};
+let textbookScope="textbook:intro", textbookChapter="intro";
+const walker=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
+const jobs=[];let node;
+while(node=walker.nextNode()){
+if(node.nodeType===1){
+if(/^H[34]$/.test(node.tagName)&&/^textbook-ch\d+(?:-s\d+)?$/.test(node.id||"")){
+textbookScope="textbook:"+node.id;
+if(node.tagName==="H3")textbookChapter=node.id;
+}else if(node.tagName==="H4"&&node.closest("#textbookBody")){
+textbookScope="textbook:"+textbookChapter+":"+(node.textContent||"").trim();
+}
+if(node.classList&&node.classList.contains("gloss-term")&&node.dataset.term){
+seenSet(scopeFor(node,textbookScope)).add(node.dataset.term);
+}
+continue;
+}
+if(processedText.has(node))continue;
+const el=node.parentElement;if(!el)continue;
+if(el.closest("a,button,input,textarea,select,script,style,.gloss-term,#glossPopup,.tag-row,.ency-chips,.ency-kana,nav,footer,.tb-toc,.tb-nav,.theory-related,.theory-sources,.theory-papers")){processedText.add(node);continue;}
+if(!node.nodeValue||node.nodeValue.trim().length<2){processedText.add(node);continue;}
+jobs.push({node,scope:scopeFor(el,textbookScope)});
+}
+jobs.forEach(({node,scope})=>{
+if(!node.parentNode)return;
+processedText.add(node);
+const text=node.nodeValue;
+const seen=seenSet(scope);
+const selected=[];let lastEnd=-1;
+findMatches(text).forEach(m=>{
+if(m.start<lastEnd||seen.has(m.term))return;
+selected.push(m);seen.add(m.term);lastEnd=m.end;
+});
+if(!selected.length)return;
+const frag=document.createDocumentFragment();let last=0;
+selected.forEach(m=>{
+if(m.start>last)frag.appendChild(document.createTextNode(text.slice(last,m.start)));
+const span=document.createElement("span");span.className="gloss-term";span.tabIndex=0;
+span.dataset.term=m.term;span.textContent=m.term;
+span.setAttribute("role","button");span.setAttribute("aria-label",m.term+"の解説");
+frag.appendChild(span);last=m.end;
+});
+if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));
+node.parentNode.replaceChild(frag,node);
+});
 }
 function processVisible(){
-  if(!enabled)return;
-  document.querySelectorAll(".aipanel:not([hidden]),#articleList,#todayBox").forEach(processRoot);
+if(!enabled)return;
+document.querySelectorAll(".aipanel:not([hidden]),#articleList,#todayBox,#mapSection:not([hidden])").forEach(processRoot);
 }
 function schedule(){clearTimeout(timer);timer=setTimeout(processVisible,350);}
 function closePopup(){if(popup){popup.remove();popup=null;}}
+const LINK_MAP={
+ency:["encyBtn","encyPanel","encySearch","百科事典で見る"],
+yaku:["yakuBtn","yakuPanel","yakuSearch","役職タブで見る"],
+torai:["toraiBtn","toraiPanel","toraiSearch","渡来人タブで見る"],
+theory:["theoryBtn","theoryPanel","theorySearch","諸説タブで見る"],
+lit:["litBtn","litPanel","litSearch","文学タブで見る"],
+mikata:["mikataBtn","mikataPanel","mikataSearch","見方・曼荼羅で見る"],
+chrono:["chronoBtn","chronoPanel","chronoSearch","年表で見る"],
+course:["courseBtn","coursePanel",null,"散策コースで見る"],
+rel:["relBtn","relPanel",null,"家系図で見る"],
+map:["mapBtn","mapSection",null,"マップで見る"],
+textbook:["textbookBtn","textbookPanel",null,"教科書で見る"],
+article:["homeBtn",null,"searchBox","記事で見る"]
+};
 function showPopup(term){
-  const e=dict&&dict.get(term);if(!e)return;
-  closePopup();
-  popup=document.createElement("div");popup.id="glossPopup";popup.setAttribute("role","dialog");popup.setAttribute("aria-label",term+"の解説");
-  const close=document.createElement("button");close.type="button";close.className="gloss-close";close.textContent="×";close.setAttribute("aria-label","閉じる");
-  close.onclick=ev=>{ev.stopPropagation();closePopup();};popup.appendChild(close);
-  const h=document.createElement("h3");h.textContent=e.name;popup.appendChild(h);
-  const rd=document.createElement("div");rd.className="gloss-reading";
-  rd.textContent=[e.reading,e.category].filter(Boolean).join("／");popup.appendChild(rd);
-  const p=document.createElement("div");p.textContent=e.summary||"解説は百科事典で確認できます。";popup.appendChild(p);
-  const link=document.createElement("button");link.type="button";link.className="gloss-link";
-  link.textContent=e.kind==="ency"?"百科事典で見る":e.kind==="yaku"?"役職タブで見る":"渡来人タブで見る";
-  link.onclick=async ev=>{
-    ev.stopPropagation();closePopup();
-    if(e.kind==="ency"){
-      const panel=document.getElementById("encyPanel");panel.hidden=false;
-      document.getElementById("encyBtn").setAttribute("aria-expanded","true");
-      if(typeof loadEncy==="function"){await loadEncy();
-        const t=(typeof encyItems!=="undefined"&&encyItems)?encyItems.find(x=>x.name===e.name):null;
-        if(t&&typeof showEncy==="function")showEncy(t);
-        else{document.getElementById("encySearch").value=e.name;if(typeof renderEncy==="function")renderEncy();}}
-    }else{
-      const btn=document.getElementById(e.kind==="yaku"?"yakuBtn":"toraiBtn");
-      const panel=document.getElementById(e.kind==="yaku"?"yakuPanel":"toraiPanel");
-      const search=document.getElementById(e.kind==="yaku"?"yakuSearch":"toraiSearch");
-      if(panel&&panel.hidden&&btn)btn.click();
-      if(search){search.value=e.name;search.dispatchEvent(new Event("input",{bubbles:true}));}
-    }
-    window.scrollTo({top:0,behavior:"smooth"});
-  };
-  popup.appendChild(link);
-  document.body.appendChild(popup);
+const e=dict&&dict.get(term);if(!e)return;
+closePopup();
+popup=document.createElement("div");popup.id="glossPopup";popup.setAttribute("role","dialog");popup.setAttribute("aria-label",term+"の解説");
+const close=document.createElement("button");close.type="button";close.className="gloss-close";close.textContent="×";close.setAttribute("aria-label","閉じる");
+close.onclick=ev=>{ev.stopPropagation();closePopup();};popup.appendChild(close);
+const h=document.createElement("h3");h.textContent=e.name;popup.appendChild(h);
+const rd=document.createElement("div");rd.className="gloss-reading";
+rd.textContent=[e.reading,e.category].filter(Boolean).join("／");popup.appendChild(rd);
+const p=document.createElement("div");p.textContent=e.summary||"詳しくはリンク先で確認できます。";popup.appendChild(p);
+const cfg=LINK_MAP[e.kind]||LINK_MAP.ency;
+const link=document.createElement("button");link.type="button";link.className="gloss-link";
+link.textContent=cfg[3];
+link.onclick=async ev=>{
+ev.stopPropagation();closePopup();
+if(e.kind==="ency"){
+const panel=document.getElementById("encyPanel");
+if(panel.hidden)document.getElementById("encyBtn").click();
+if(typeof loadEncy==="function"){await loadEncy();
+const t=(typeof encyItems!=="undefined"&&encyItems)?encyItems.find(x=>x.name===e.target):null;
+if(t&&typeof showEncy==="function")showEncy(t);
+else{document.getElementById("encySearch").value=e.target;if(typeof renderEncy==="function")renderEncy();}}
+}else{
+const btn=document.getElementById(cfg[0]);
+const panel=cfg[1]?document.getElementById(cfg[1]):null;
+const search=cfg[2]?document.getElementById(cfg[2]):null;
+if(btn&&(!panel||panel.hidden))btn.click();
+if(search){search.value=e.target;search.dispatchEvent(new Event("input",{bubbles:true}));}
+}
+window.scrollTo({top:0,behavior:"smooth"});
+};
+popup.appendChild(link);
+document.body.appendChild(popup);
 }
 document.addEventListener("click",ev=>{
-  const t=ev.target.closest?ev.target.closest(".gloss-term"):null;
-  if(t){ev.stopPropagation();showPopup(t.dataset.term);return;}
-  if(popup&&!ev.target.closest("#glossPopup"))closePopup();
+const t=ev.target.closest?ev.target.closest(".gloss-term"):null;
+if(t){ev.stopPropagation();showPopup(t.dataset.term);return;}
+if(popup&&!ev.target.closest("#glossPopup"))closePopup();
 });
 document.addEventListener("mouseover",ev=>{
-  if(!window.matchMedia("(hover:hover)").matches)return;
-  const t=ev.target.closest?ev.target.closest(".gloss-term"):null;
-  if(t)showPopup(t.dataset.term);
+if(!window.matchMedia("(hover:hover)").matches)return;
+const t=ev.target.closest?ev.target.closest(".gloss-term"):null;
+if(t)showPopup(t.dataset.term);
 });
 document.addEventListener("keydown",ev=>{
-  if(ev.key==="Escape")closePopup();
-  const t=ev.target.closest?ev.target.closest(".gloss-term"):null;
-  if(t&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();showPopup(t.dataset.term);}
+if(ev.key==="Escape")closePopup();
+const t=ev.target.closest?ev.target.closest(".gloss-term"):null;
+if(t&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();showPopup(t.dataset.term);}
 });
 function unwrap(){
-  document.querySelectorAll(".gloss-term").forEach(sp=>{
-    sp.replaceWith(document.createTextNode(sp.textContent));
-  });
+document.querySelectorAll(".gloss-term").forEach(sp=>{
+sp.replaceWith(document.createTextNode(sp.textContent));
+});
 }
 const toggle=document.getElementById("glossToggle");
 async function enable(){
-  enabled=true;toggle.textContent="用語解説ON";toggle.setAttribute("aria-pressed","true");
-  if(await buildDict()){
-    processVisible();
-    if(!observer){observer=new MutationObserver(schedule);observer.observe(document.body,{childList:true,subtree:true});}
-  }
+enabled=true;toggle.textContent="用語解説ON";toggle.setAttribute("aria-pressed","true");
+if(await buildDict()){
+processVisible();
+if(!observer){observer=new MutationObserver(schedule);observer.observe(document.body,{childList:true,subtree:true});}
+}
 }
 function disable(){
-  enabled=false;toggle.textContent="用語解説OFF";toggle.setAttribute("aria-pressed","false");
-  closePopup();unwrap();
-  if(observer){observer.disconnect();observer=null;}
+enabled=false;toggle.textContent="用語解説OFF";toggle.setAttribute("aria-pressed","false");
+closePopup();unwrap();
+if(observer){observer.disconnect();observer=null;}
 }
 toggle.addEventListener("click",()=>{enabled?disable():enable();});
+window.__naraGlossaryReady=enable;
 if("requestIdleCallback" in window)requestIdleCallback(()=>enable(),{timeout:3000});
 else setTimeout(enable,800);
 })();
