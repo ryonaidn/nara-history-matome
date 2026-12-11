@@ -292,7 +292,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 26px;font-size:12.5px;col
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v1.3</div>
+    <div>奈良歴史まとめ バージョン v1.4</div>
   </div>
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -826,53 +826,49 @@ return;
 }
 const totalRounds=parseInt(document.getElementById("aiRounds").value,10)||3;
 let alive=targets.slice();
-let prevEntries=[];
+let transcriptEntries=[]; // 議論全体の発言履歴（順番に積み上がる）
 for(let roundNo=1;roundNo<=totalRounds;roundNo++){
 if(aiAbort){aiAppendMsg("error","議論を停止しました。");break;}
 sendBtn.textContent="議論中… 第"+roundNo+"ラウンド（"+alive.length+"つのAI）";
-aiRoundHead("第"+roundNo+"ラウンド"+(roundNo===1?"（各自の主張）":"（他AIへの賛成・反論・補足）"));
-const results=[];
-// API参加者は並行、手動参加者は順番にコピペ待ち
-const apiAlive=alive.filter(t=>!t.manual);
-const apiResults=await Promise.allSettled(apiAlive.map(async t=>{
-let prompt;
-if(roundNo===1){
-prompt="議論テーマ："+question+"\n\nあなたの立場と根拠を述べてください。他の参加者の意見はまだ見ていません。";
-}else{
-const others=prevEntries.filter(e=>e.providerId!==t.id).map(e=>"\n"+e.speaker+"："+e.text).join("\n\n");
-prompt="議論テーマ："+question+"\n\n前ラウンドの他の参加者の意見：\n"+others+"\n\nこれらに対して、賛成できる点・反論したい点・補足したい点を具体的に述べてください。自分の主張が変わった場合はその理由も書いてください。";
-}
-return await aiCall(t.id,t.model,t.key,system,[{role:"user",text:prompt}]);
-}));
-const resultById={};
-apiAlive.forEach((t,i)=>{resultById[t.id]=apiResults[i];});
-for(const t of alive){
-  if(!t.manual){results.push(resultById[t.id]);continue;}
-  if(aiAbort){results.push({status:"rejected",reason:new Error("停止しました")});continue;}
-  const instruction=roundNo===1
-    ?"あなたの立場と根拠を述べてください。他の参加者の意見はまだ見ていません。"
-    :"前ラウンドの他の参加者の意見に対して、賛成できる点・反論したい点・補足したい点を具体的に述べてください。自分の主張が変わった場合はその理由も書いてください。";
-  const prevText=roundNo===1?"":prevEntries.filter(e=>e.providerId!==t.id).map(e=>e.speaker+"："+e.text).join("\n\n");
-  const prompt=aiManualPromptText(t,question,instruction,roundNo===1?refs:[],prevText);
-  const answer=await aiManualAnswer(t,prompt);
-  if(answer==null)results.push({status:"rejected",reason:new Error("スキップされました")});
-  else results.push({status:"fulfilled",value:answer});
-}
+aiRoundHead("第"+roundNo+"ラウンド（順番に発言・ラリー形式）");
+// 順番制ラリー：一人が生成したら、その発言を見て次が生成する
 const round={label:"第"+roundNo+"ラウンド",entries:[]};
 const nextAlive=[];
-results.forEach((r,i)=>{
-const t=alive[i],label=t.label+"（"+t.model+"）";
-if(r.status==="fulfilled"){
-aiAppendMsg("assistant",r.value,roundNo===1?refs:null,label);
-round.entries.push({speaker:label,providerId:t.id,text:r.value});
-nextAlive.push(t);
-}else{
-aiAppendMsg("error","この参加者は議論から外れます："+r.reason.message,null,label);
-round.entries.push({speaker:label,providerId:t.id,text:"（エラー："+r.reason.message+"）"});
+for(const t of alive){
+const label=t.label+"（"+t.model+"）";
+if(aiAbort){
+aiAppendMsg("error","この参加者は議論から外れます：停止しました",null,label);
+round.entries.push({speaker:label,providerId:t.id,text:"（エラー：停止しました）"});
+continue;
 }
-});
+sendBtn.textContent="議論中… 第"+roundNo+"ラウンド "+t.label+"の番";
+const soFar=transcriptEntries.map(e=>e.speaker+"："+e.text).join("\n\n");
+const instruction=transcriptEntries.length===0
+?"あなたの立場と根拠を述べてください。あなたが最初の発言者です。"
+:"これまでの発言を踏まえ、直前の発言を中心に、賛成できる点・反論したい点・補足したい点を具体的に述べて議論を進めてください。自分の主張が変わった場合はその理由も書いてください。";
+try{
+let answer;
+if(t.manual){
+const prompt=aiManualPromptText(t,question,instruction,transcriptEntries.length===0?refs:[],soFar);
+answer=await aiManualAnswer(t,prompt);
+if(answer==null)throw new Error("スキップされました");
+}else{
+const prompt=transcriptEntries.length===0
+?"議論テーマ："+question+"\n\n"+instruction
+:"議論テーマ："+question+"\n\nこれまでの発言：\n"+soFar+"\n\n"+instruction;
+answer=await aiCall(t.id,t.model,t.key,system,[{role:"user",text:prompt}]);
+}
+aiAppendMsg("assistant",answer,transcriptEntries.length===0?refs:null,label);
+const entry={speaker:label,providerId:t.id,text:answer};
+round.entries.push(entry);
+transcriptEntries.push(entry);
+nextAlive.push(t);
+}catch(e){
+aiAppendMsg("error","この参加者は議論から外れます："+e.message,null,label);
+round.entries.push({speaker:label,providerId:t.id,text:"（エラー："+e.message+"）"});
+}
+}
 session.rounds.push(round);
-prevEntries=round.entries.filter(e=>!e.text.startsWith("（エラー"));
 alive=nextAlive;
 if(alive.length<1){aiAppendMsg("error","参加できるAIがいなくなったため議論を終了します。");break;}
 }
