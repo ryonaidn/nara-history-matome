@@ -904,7 +904,7 @@ body>.wrap,footer .wrap{zoom:var(--fontScale,1)}
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v6.5</div>
+    <div>奈良歴史まとめ バージョン v6.6</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -3181,7 +3181,7 @@ makeTab({btn:"yakuBtn",panel:"yakuPanel",body:"yakuBody",search:"yakuSearch",cat
 </script>
 
 <script>
-/* v6.0 用語タップ／ホバー解説（ホバーは2秒停滞で表示・小項目内は初出のみ） */
+/* 用語タップ／ホバー解説（ホバーは0.8秒停滞で表示・小項目内は初出のみ） */
 (function(){
 let enabled=true, dict=null, matcher=null, observer=null, timer=null, popup=null, building=null, hoverTimer=null, hoverEl=null, popupPinned=false, popupHoverEl=null, popupCloseTimer=null;
 const processedText=new WeakSet();
@@ -3759,7 +3759,7 @@ const t=ev.target.closest?ev.target.closest(".gloss-term"):null;
 if(!t||t===hoverEl)return;
 cancelHover();cancelPopupClose();
 hoverEl=t;
-hoverTimer=setTimeout(()=>{hoverTimer=null;if(enabled&&hoverEl===t&&t.isConnected)showPopup(t.dataset.term,false,t);},2000);
+hoverTimer=setTimeout(()=>{hoverTimer=null;if(enabled&&hoverEl===t&&t.isConnected)showPopup(t.dataset.term,false,t);},800);
 });
 document.addEventListener("mouseout",ev=>{
 if(popup&&ev.target.closest&&ev.target.closest("#glossPopup")){
