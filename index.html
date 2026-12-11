@@ -535,6 +535,16 @@ nav.main-menu button.active{background:#f4f8e3;color:#3d5a14;border-bottom-color
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ryonaidn.github.io/nara-history-matome/og-image.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+.gloss-term{border-bottom:2px dotted #5a7d1e;color:inherit;cursor:pointer;background:rgba(168,194,86,.16);border-radius:3px;padding:0 1px}
+.gloss-term:hover,.gloss-term:focus{background:rgba(168,194,86,.38)}
+#glossPopup{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:1200;width:min(560px,calc(100vw - 24px));background:#fffdf4;color:#22301a;border:2px solid #5a7d1e;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.28);padding:14px 16px;font-size:15px;line-height:1.65}
+#glossPopup h3{margin:0 34px 4px 0;font-size:18px}
+#glossPopup .gloss-reading{color:#5a6b4a;font-size:13px;margin-bottom:6px}
+#glossPopup .gloss-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1px solid #b9c99a;background:#f4f8e3;cursor:pointer;font-size:17px}
+#glossPopup .gloss-link{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:999px;background:#5a7d1e;color:#fff;border:none;cursor:pointer;font-weight:700}
+@media (prefers-color-scheme:dark){#glossPopup{background:#24301c;color:#f0f4e2;border-color:#a8c256}#glossPopup .gloss-reading{color:#c3d0aa}.gloss-term{border-bottom-color:#a8c256;background:rgba(168,194,86,.2)}}
+</style>
 </head>
 <body>
 <header>
@@ -549,7 +559,7 @@ nav.main-menu button.active{background:#f4f8e3;color:#3d5a14;border-bottom-color
     </div>
   </div>
 </header>
-<nav class="main-menu" aria-label="メインメニュー"><div class="wrap menu-scroll" id="mainMenu"><button id="homeBtn" type="button" class="active">まとめ</button><button id="mapBtn" type="button">マップ</button><button id="textbookBtn" type="button" aria-expanded="false">歴史教科書</button><button id="encyBtn" type="button" aria-expanded="false">百科事典</button><button id="chronoBtn" type="button" aria-expanded="false">年表</button><button id="courseBtn" type="button" aria-expanded="false">散策コース</button><button id="relBtn" type="button" aria-expanded="false">家系図</button><button id="mikataBtn" type="button" aria-expanded="false">見方・曼荼羅</button><button id="theoryBtn" type="button" aria-expanded="false">諸説</button><button id="litBtn" type="button" aria-expanded="false">文学</button><button id="favBtn" type="button" aria-expanded="false">お気に入り</button><button id="memoBtn" type="button" aria-expanded="false">メモ欄</button><button id="aiBtn" type="button" aria-expanded="false">AIに聞く</button><button id="discussBtn" type="button" aria-expanded="false">議論場所</button><button class="menu-sub" id="apiGuideBtn" type="button" aria-expanded="false">APIキー入手方法</button></div></nav>
+<nav class="main-menu" aria-label="メインメニュー"><div class="wrap menu-scroll" id="mainMenu"><button id="homeBtn" type="button" class="active">まとめ</button><button id="mapBtn" type="button">マップ</button><button id="textbookBtn" type="button" aria-expanded="false">歴史教科書</button><button id="encyBtn" type="button" aria-expanded="false">百科事典</button><button id="chronoBtn" type="button" aria-expanded="false">年表</button><button id="courseBtn" type="button" aria-expanded="false">散策コース</button><button id="relBtn" type="button" aria-expanded="false">家系図</button><button id="mikataBtn" type="button" aria-expanded="false">見方・曼荼羅</button><button id="theoryBtn" type="button" aria-expanded="false">諸説</button><button id="litBtn" type="button" aria-expanded="false">文学</button><button id="toraiBtn" type="button" aria-expanded="false">渡来人</button><button id="yakuBtn" type="button" aria-expanded="false">役職</button><button id="favBtn" type="button" aria-expanded="false">お気に入り</button><button id="memoBtn" type="button" aria-expanded="false">メモ欄</button><button id="aiBtn" type="button" aria-expanded="false">AIに聞く</button><button id="discussBtn" type="button" aria-expanded="false">議論場所</button><button id="glossToggle" type="button" aria-pressed="true">用語解説ON</button><button class="menu-sub" id="apiGuideBtn" type="button" aria-expanded="false">APIキー入手方法</button></div></nav>
 <nav class="cats" id="catBar" aria-label="記事カテゴリ"><div class="wrap cats-head"><span class="cats-label">記事カテゴリで絞り込む</span></div><div class="wrap" id="catNav"></div></nav>
 <div class="wrap">
   <div id="todayBox" hidden></div>
@@ -827,6 +837,26 @@ nav.main-menu button.active{background:#f4f8e3;color:#3d5a14;border-bottom-color
     <div class="tag-row" id="litTags"></div>
     <div id="litBody"><p>「文学」を開くと読み込みます。</p></div>
   </section>
+  <section class="aipanel" id="toraiPanel" hidden>
+    <h2>渡来人・渡来系氏族</h2>
+    <p class="ai-note">奈良と古代日本に来た渡来人を一人ずつ、渡来系の氏族・苗字を氏族ごとにまとめています。年月日は分かる範囲で元号を併記し、誰と来て何を行ったかを記しています。出自の伝承は伝承として記し、複数の説がある場合はその旨を書いています。現在の苗字へのつながりは確認できる範囲のみです。タグは複数選択でき、選んだタグをすべて含む項目だけを表示します（AND）。</p>
+    <div class="ency-tools"><input type="search" id="toraiSearch" placeholder="人物・氏族・苗字・地名で検索" aria-label="渡来人検索"></div>
+    <div class="ency-chips" id="toraiCats"></div>
+    <div class="ency-tools"><input type="search" id="toraiTagSearch" placeholder="タグを検索（例：秦氏、百済、飛鳥）" aria-label="渡来人タグ検索"></div>
+    <div class="selected-tags" id="toraiSelectedTags"></div>
+    <div class="tag-row" id="toraiTags"></div>
+    <div id="toraiBody"><p>「渡来人」を開くと読み込みます。</p></div>
+  </section>
+  <section class="aipanel" id="yakuPanel" hidden>
+    <h2>役職名と役割</h2>
+    <p class="ai-note">古代から中世の役職名と、その役割・職掌をまとめています。設置時期は年月日・元号が分かる範囲で記し、定員・位階の目安・任命者・代表的な就任者・変遷も添えています。複数の説や不詳の点はその旨を書いています。タグは複数選択でき、選んだタグをすべて含む項目だけを表示します（AND）。</p>
+    <div class="ency-tools"><input type="search" id="yakuSearch" placeholder="役職名・役割・人物で検索" aria-label="役職検索"></div>
+    <div class="ency-chips" id="yakuCats"></div>
+    <div class="ency-tools"><input type="search" id="yakuTagSearch" placeholder="タグを検索（例：太政官、奈良時代、武家）" aria-label="役職タグ検索"></div>
+    <div class="selected-tags" id="yakuSelectedTags"></div>
+    <div class="tag-row" id="yakuTags"></div>
+    <div id="yakuBody"><p>「役職」を開くと読み込みます。</p></div>
+  </section>
   <section class="aipanel" id="memoPanel" hidden>
     <h2>メモ欄</h2>
     <p class="ai-note">サイト全体で使えるメモ欄です。メモはこの端末のブラウザ内（localStorage）にだけ保存され、サーバーには送られません。端末やブラウザを変えると引き継がれません。</p>
@@ -857,7 +887,7 @@ nav.main-menu button.active{background:#f4f8e3;color:#3d5a14;border-bottom-color
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v5.6</div>
+    <div>奈良歴史まとめ バージョン v5.7</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -2648,7 +2678,7 @@ document.getElementById("theoryBtn").addEventListener("click",()=>{
 (function(){
   var PANELS=[["aiBtn","aiPanel"],["discussBtn","discussionPanel"],["apiGuideBtn","apiGuidePanel"],
     ["textbookBtn","textbookPanel"],["encyBtn","encyPanel"],["favBtn","favPanel"],
-    ["chronoBtn","chronoPanel"],["courseBtn","coursePanel"],["relBtn","relPanel"],["mikataBtn","mikataPanel"],["theoryBtn","theoryPanel"],["litBtn","litPanel"],["memoBtn","memoPanel"]];
+    ["chronoBtn","chronoPanel"],["courseBtn","coursePanel"],["relBtn","relPanel"],["mikataBtn","mikataPanel"],["theoryBtn","theoryPanel"],["litBtn","litPanel"],["toraiBtn","toraiPanel"],["yakuBtn","yakuPanel"],["memoBtn","memoPanel"]];
   var view="matome"; // matome | map | panel
   function el(id){return document.getElementById(id);}
   function openPanelBtn(){
@@ -2979,6 +3009,208 @@ async function loadOldmaps(){
   body.appendChild(grid);
 }
 loadOldmaps();
+})();
+</script>
+
+<script>
+/* v5.7 渡来人・役職 */
+(function(){
+function makeTab(cfg){
+  let data=null, cat="すべて", sel=new Set();
+  async function load(){
+    const body=document.getElementById(cfg.body);
+    if(!data){try{const r=await fetch(cfg.file+"?t="+Date.now());data=await r.json();}catch(e){body.textContent="データの読み込みに失敗しました。";return;}}
+    render();
+  }
+  function field(div,label,text){
+    if(!text)return;
+    const p=document.createElement("p");
+    const b=document.createElement("span");b.className="theory-label";b.textContent=label+"：";p.appendChild(b);
+    p.appendChild(document.createTextNode(text));div.appendChild(p);
+  }
+  function render(){
+    if(!data)return;
+    const body=document.getElementById(cfg.body);body.innerHTML="";
+    const q=(document.getElementById(cfg.search).value||"").trim();
+    const cats=["すべて",...new Set(data.map(x=>x[cfg.catKey]).filter(Boolean))];
+    const chips=document.getElementById(cfg.cats);chips.innerHTML="";
+    cats.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="ency-chip"+(cat===c?" on":"");b.textContent=c;b.onclick=()=>{cat=c;render();};chips.appendChild(b);});
+    const allTags=[...new Set(data.flatMap(x=>x.tags||[]))].sort();
+    if(typeof renderTagUI==="function")renderTagUI(cfg.tags,cfg.selected,allTags,sel,render,cfg.tagSearch);
+    let shown=0;
+    data.forEach(x=>{
+      if(cat!=="すべて"&&x[cfg.catKey]!==cat)return;
+      if(q&&!JSON.stringify(x).includes(q))return;
+      if(sel.size&&![...sel].every(t=>(x.tags||[]).includes(t)))return;
+      shown++;
+      const div=document.createElement("article");div.className="theory-theme";
+      const era=document.createElement("div");era.className="theory-era";
+      era.textContent=[x[cfg.catKey],x.era].filter(Boolean).join("／");div.appendChild(era);
+      const h3=document.createElement("h3");
+      h3.textContent=x.name+(x.reading?"（"+x.reading+"）":"");div.appendChild(h3);
+      if(x.tags&&x.tags.length){const tr=document.createElement("div");tr.className="tag-row";
+        x.tags.forEach(tag=>{const b=document.createElement("button");b.type="button";b.className="tag-chip"+(sel.has(tag)?" on":"");b.textContent="#"+tag;b.onclick=()=>{sel.has(tag)?sel.delete(tag):sel.add(tag);render();};tr.appendChild(b);});
+        div.appendChild(tr);}
+      cfg.fields.forEach(([label,key])=>field(div,label,x[key]));
+      if(x.sources&&x.sources.length){const sd=document.createElement("div");sd.className="theory-sources";
+        sd.appendChild(document.createTextNode("出典："));
+        x.sources.forEach(src=>{if(src.url){const a=document.createElement("a");a.href=src.url;a.target="_blank";a.rel="noopener";a.textContent=src.name;sd.appendChild(a);}else{const sp=document.createElement("span");sp.textContent=src.name+"　";sd.appendChild(sp);}});
+        div.appendChild(sd);}
+      body.appendChild(div);
+    });
+    const head=document.createElement("p");head.className="ai-note";
+    head.textContent="表示 "+shown+"件／全"+data.length+"件";
+    body.insertBefore(head,body.firstChild);
+    if(!shown){const p=document.createElement("p");p.textContent="該当する項目がありません。";body.appendChild(p);}
+  }
+  document.getElementById(cfg.btn).addEventListener("click",function(){
+    const panel=document.getElementById(cfg.panel);panel.hidden=!panel.hidden;
+    this.setAttribute("aria-expanded",String(!panel.hidden));if(!panel.hidden)load();
+  });
+  document.getElementById(cfg.search).addEventListener("input",render);
+  document.getElementById(cfg.tagSearch).addEventListener("input",render);
+}
+makeTab({btn:"toraiBtn",panel:"toraiPanel",body:"toraiBody",search:"toraiSearch",cats:"toraiCats",tags:"toraiTags",selected:"toraiSelectedTags",tagSearch:"toraiTagSearch",file:"toraijin.json",catKey:"type",
+  fields:[["年月日","dates"],["出身地・出自","origin"],["渡来時期・拠点","arrival"],["行ったこと・職能・代表人物・苗字","deeds"],["諸説・伝承の注意","theories"]]});
+makeTab({btn:"yakuBtn",panel:"yakuPanel",body:"yakuBody",search:"yakuSearch",cats:"yakuCats",tags:"yakuTags",selected:"yakuSelectedTags",tagSearch:"yakuTagSearch",file:"yakushoku.json",catKey:"category",
+  fields:[["設置時期","established"],["役割・職掌","role"],["定員","quota"],["位階の目安","rank"],["任命者","appointer"],["代表的な就任者","holders"],["変遷・廃止","transition"],["諸説・注意","theories"]]});
+})();
+</script>
+
+<script>
+/* v5.7 用語タップ／ホバー解説 */
+(function(){
+let enabled=true, dict=null, regex=null, observer=null, timer=null, popup=null;
+const EXCLUDE=new Set(["奈良","日本","時代","天皇","神社","寺院","古墳","遺跡","史跡","人物","用語","都","国","山","川","寺","宮"]);
+function trunc(t,n){t=String(t||"").replace(/\s+/g," ").trim();return t.length>n?t.slice(0,n)+"…":t;}
+async function buildDict(){
+  if(dict)return true;
+  dict=new Map();
+  try{
+    const r=await fetch("encyclopedia.json?t="+Date.now());const d=await r.json();
+    (d.entries||[]).forEach(e=>{
+      const n=(e.name||"").trim();
+      if(n.length<2||n.length>14||EXCLUDE.has(n)||/[「」『』（）()・、。\s]/.test(n))return;
+      if(!dict.has(n))dict.set(n,{name:n,reading:e.reading||"",category:e.category||"",summary:trunc(e.summary,240),kind:"ency"});
+    });
+  }catch(e){}
+  for(const [file,kind,label] of [["yakushoku.json","yaku","役職"],["toraijin.json","torai","渡来人"]]){
+    try{
+      const r=await fetch(file+"?t="+Date.now());if(!r.ok)continue;const d=await r.json();
+      (Array.isArray(d)?d:[]).forEach(e=>{
+        const n=(e.name||"").trim();
+        if(n.length<2||n.length>14||EXCLUDE.has(n)||/[「」『』（）()・、。\s]/.test(n))return;
+        if(!dict.has(n))dict.set(n,{name:n,reading:e.reading||"",category:label,summary:trunc(e.role||e.deeds||"",240),kind});
+      });
+    }catch(e){}
+  }
+  if(!dict.size){dict=null;return false;}
+  const terms=[...dict.keys()].sort((a,b)=>b.length-a.length)
+    .map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  regex=new RegExp("("+terms.join("|")+")","g");
+  return true;
+}
+function processRoot(root){
+  if(!enabled||!regex||!root||root.hidden)return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
+    acceptNode(node){
+      if(!node.nodeValue||node.nodeValue.trim().length<2)return NodeFilter.FILTER_REJECT;
+      const el=node.parentElement;if(!el)return NodeFilter.FILTER_REJECT;
+      if(el.closest("a,button,input,textarea,select,script,style,.gloss-term,#glossPopup,.tag-row,.ency-chips,nav,footer"))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+  const nodes=[];let n;while(n=walker.nextNode())nodes.push(n);
+  nodes.forEach(node=>{
+    const text=node.nodeValue;regex.lastIndex=0;
+    if(!regex.test(text))return;
+    regex.lastIndex=0;
+    const frag=document.createDocumentFragment();let last=0,m,count=0;
+    while((m=regex.exec(text))&&count<40){
+      if(m.index>last)frag.appendChild(document.createTextNode(text.slice(last,m.index)));
+      const span=document.createElement("span");span.className="gloss-term";span.tabIndex=0;
+      span.dataset.term=m[0];span.textContent=m[0];
+      span.setAttribute("role","button");span.setAttribute("aria-label",m[0]+"の解説");
+      frag.appendChild(span);last=m.index+m[0].length;count++;
+    }
+    if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag,node);
+  });
+}
+function processVisible(){
+  if(!enabled)return;
+  document.querySelectorAll(".aipanel:not([hidden]),#articleList,#todayBox").forEach(processRoot);
+}
+function schedule(){clearTimeout(timer);timer=setTimeout(processVisible,350);}
+function closePopup(){if(popup){popup.remove();popup=null;}}
+function showPopup(term){
+  const e=dict&&dict.get(term);if(!e)return;
+  closePopup();
+  popup=document.createElement("div");popup.id="glossPopup";popup.setAttribute("role","dialog");popup.setAttribute("aria-label",term+"の解説");
+  const close=document.createElement("button");close.type="button";close.className="gloss-close";close.textContent="×";close.setAttribute("aria-label","閉じる");
+  close.onclick=ev=>{ev.stopPropagation();closePopup();};popup.appendChild(close);
+  const h=document.createElement("h3");h.textContent=e.name;popup.appendChild(h);
+  const rd=document.createElement("div");rd.className="gloss-reading";
+  rd.textContent=[e.reading,e.category].filter(Boolean).join("／");popup.appendChild(rd);
+  const p=document.createElement("div");p.textContent=e.summary||"解説は百科事典で確認できます。";popup.appendChild(p);
+  const link=document.createElement("button");link.type="button";link.className="gloss-link";
+  link.textContent=e.kind==="ency"?"百科事典で見る":e.kind==="yaku"?"役職タブで見る":"渡来人タブで見る";
+  link.onclick=async ev=>{
+    ev.stopPropagation();closePopup();
+    if(e.kind==="ency"){
+      const panel=document.getElementById("encyPanel");panel.hidden=false;
+      document.getElementById("encyBtn").setAttribute("aria-expanded","true");
+      if(typeof loadEncy==="function"){await loadEncy();
+        const t=(typeof encyItems!=="undefined"&&encyItems)?encyItems.find(x=>x.name===e.name):null;
+        if(t&&typeof showEncy==="function")showEncy(t);
+        else{document.getElementById("encySearch").value=e.name;if(typeof renderEncy==="function")renderEncy();}}
+    }else{
+      const btn=document.getElementById(e.kind==="yaku"?"yakuBtn":"toraiBtn");
+      const panel=document.getElementById(e.kind==="yaku"?"yakuPanel":"toraiPanel");
+      const search=document.getElementById(e.kind==="yaku"?"yakuSearch":"toraiSearch");
+      if(panel&&panel.hidden&&btn)btn.click();
+      if(search){search.value=e.name;search.dispatchEvent(new Event("input",{bubbles:true}));}
+    }
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+  popup.appendChild(link);
+  document.body.appendChild(popup);
+}
+document.addEventListener("click",ev=>{
+  const t=ev.target.closest?ev.target.closest(".gloss-term"):null;
+  if(t){ev.stopPropagation();showPopup(t.dataset.term);return;}
+  if(popup&&!ev.target.closest("#glossPopup"))closePopup();
+});
+document.addEventListener("mouseover",ev=>{
+  if(!window.matchMedia("(hover:hover)").matches)return;
+  const t=ev.target.closest?ev.target.closest(".gloss-term"):null;
+  if(t)showPopup(t.dataset.term);
+});
+document.addEventListener("keydown",ev=>{
+  if(ev.key==="Escape")closePopup();
+  const t=ev.target.closest?ev.target.closest(".gloss-term"):null;
+  if(t&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();showPopup(t.dataset.term);}
+});
+function unwrap(){
+  document.querySelectorAll(".gloss-term").forEach(sp=>{
+    sp.replaceWith(document.createTextNode(sp.textContent));
+  });
+}
+const toggle=document.getElementById("glossToggle");
+async function enable(){
+  enabled=true;toggle.textContent="用語解説ON";toggle.setAttribute("aria-pressed","true");
+  if(await buildDict()){
+    processVisible();
+    if(!observer){observer=new MutationObserver(schedule);observer.observe(document.body,{childList:true,subtree:true});}
+  }
+}
+function disable(){
+  enabled=false;toggle.textContent="用語解説OFF";toggle.setAttribute("aria-pressed","false");
+  closePopup();unwrap();
+  if(observer){observer.disconnect();observer=null;}
+}
+toggle.addEventListener("click",()=>{enabled?disable():enable();});
+if("requestIdleCallback" in window)requestIdleCallback(()=>enable(),{timeout:3000});
+else setTimeout(enable,800);
 })();
 </script>
 </body>
