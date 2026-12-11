@@ -436,6 +436,7 @@ nav.main-menu button.active{background:#fff;color:#17351f;border-bottom-color:va
 html,body{overflow-x:hidden;max-width:100%}*{box-sizing:border-box}img,svg,table{max-width:100%}.rel-scroll svg{max-width:none}#backToTop{display:block!important}
 [hidden]{display:none!important}
 header{background:linear-gradient(rgba(31,69,41,.82),rgba(31,69,41,.82)),url('og-image.png') center/cover no-repeat}
+.chrono-era-head{margin:22px 0 8px;padding:6px 12px;background:var(--green,#1f4529);color:#fff;border-radius:6px;font-size:17px}
 </style>
 <meta property="og:title" content="奈良歴史まとめ | 遺跡・史跡・発掘ニュース・マップ">
 <meta property="og:description" content="奈良の歴史的ニュース、遺跡・史跡・古墳・木簡・学術研究の情報を集めるまとめサイト">
@@ -691,7 +692,7 @@ header{background:linear-gradient(rgba(31,69,41,.82),rgba(31,69,41,.82)),url('og
 
   <section class="aipanel" id="chronoPanel" hidden>
     <h2>奈良歴史年表</h2>
-    <p class="ai-note">弥生・古墳時代から現代まで、年月日順（和暦併記）の一本年表です。年月日が確定しない出来事は「ごろ」と記しています。</p>
+    <p class="ai-note">弥生・古墳時代から現代まで全1318件、年月日順（和暦併記）の一本年表です。時代フィルタと検索で絞り込めます。年月日が確定しない出来事は「ごろ」と記しています。</p>
     <div class="fav-tools">
       <input type="search" id="chronoSearch" placeholder="年表を検索" aria-label="年表検索">
       <select id="chronoEra" aria-label="時代で絞り込み"><option value="">すべての時代</option><option>弥生・古墳時代</option><option>飛鳥時代</option><option>藤原京・律令</option><option>奈良時代</option><option>平安・中世</option><option>近世・近代</option></select>
@@ -2004,7 +2005,9 @@ function renderChrono(){
     .sort((a,b)=>(a.year-b.year)||((a.month||0)-(b.month||0))||((a.day||0)-(b.day||0)));
   const body=document.getElementById("chronoBody");body.innerHTML="";
   const count=document.createElement("p");count.textContent=list.length+"件（全"+chronoItems.length+"件）";body.appendChild(count);
+  let lastEra="";
   list.forEach(e=>{
+    if(e.era!==lastEra){lastEra=e.era;const eh=document.createElement("h3");eh.className="chrono-era-head";eh.textContent=e.era;body.appendChild(eh);}
     const div=document.createElement("div");div.className="chrono-item";
     const d=document.createElement("div");d.className="chrono-date";d.textContent=chronoDateText(e);div.appendChild(d);
     const main=document.createElement("div");
@@ -2422,7 +2425,7 @@ document.getElementById("mikataBtn").addEventListener("click",()=>{
 </script>
 
 <script>
-/* ===== v3.9 表示切替（パネル排他表示）: 上位メニューと記事カテゴリの階層分離 ===== */
+/* ===== v4.0 表示切替（パネル排他表示）: 上位メニューと記事カテゴリの階層分離 ===== */
 (function(){
   var PANELS=[["aiBtn","aiPanel"],["discussBtn","discussionPanel"],["apiGuideBtn","apiGuidePanel"],
     ["textbookBtn","textbookPanel"],["encyBtn","encyPanel"],["favBtn","favPanel"],
