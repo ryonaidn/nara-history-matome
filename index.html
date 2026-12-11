@@ -536,6 +536,20 @@ nav.main-menu button.active{background:#f4f8e3;color:#3d5a14;border-bottom-color
 <meta name="twitter:image" content="https://ryonaidn.github.io/nara-history-matome/og-image.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
+/* v6.1 用語解説ON/OFFボタン（更新ボタンの横） */
+#glossToggle{min-height:46px;border-radius:999px;padding:10px 18px;background:#fdfef7;color:#46661c;border:2px solid #46661c;font-size:15px;font-weight:700;cursor:pointer;flex:0 0 auto;white-space:nowrap}
+#glossToggle:hover{background:#eef5d8}
+#glossToggle[aria-pressed="false"]{background:transparent;color:#2c4212;border-color:#5a7d1e;opacity:.75}
+@media(max-width:820px){#glossToggle{min-height:46px;padding:10px 14px;font-size:14px}}
+@media (prefers-color-scheme:dark){#glossToggle{background:#30401f;color:#f0f5dd;border-color:#a8c256}#glossToggle:hover{background:#3d5218}#glossToggle[aria-pressed="false"]{background:transparent;color:#e9f1d2;border-color:#a8c256}}
+/* v6.1 文字サイズ5段階（通常は真ん中＝標準） */
+.font-size-ctrl{display:inline-flex;align-items:center;gap:4px;background:rgba(253,254,247,.85);border:2px solid #46661c;border-radius:999px;padding:3px 6px;flex:0 0 auto}
+.font-size-ctrl .fs-label{font-size:12px;font-weight:800;color:#46661c;padding:0 2px;white-space:nowrap}
+.font-size-ctrl button{min-width:38px;min-height:38px;border:none;border-radius:999px;background:transparent;color:#46661c;font-weight:800;cursor:pointer;padding:4px 6px;line-height:1}
+.font-size-ctrl button:hover{background:#eef5d8}
+.font-size-ctrl button[aria-pressed="true"]{background:#5a7d1e;color:#fff}
+body>.wrap,footer .wrap{zoom:var(--fontScale,1)}
+@media (prefers-color-scheme:dark){.font-size-ctrl{background:rgba(48,64,31,.9);border-color:#a8c256}.font-size-ctrl .fs-label,.font-size-ctrl button{color:#f0f5dd}.font-size-ctrl button:hover{background:#3d5218}.font-size-ctrl button[aria-pressed="true"]{background:#a8c256;color:#243014}}
 .gloss-term{border-bottom:2px dotted #5a7d1e;color:inherit;cursor:pointer;background:rgba(168,194,86,.16);border-radius:3px;padding:0 1px}
 .gloss-term:hover,.gloss-term:focus{background:rgba(168,194,86,.38)}
 #glossPopup{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:1200;width:min(560px,calc(100vw - 24px));background:#fffdf4;color:#22301a;border:2px solid #5a7d1e;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.28);padding:14px 16px;font-size:15px;line-height:1.65}
@@ -554,12 +568,14 @@ nav.main-menu button.active{background:#f4f8e3;color:#3d5a14;border-bottom-color
     <div class="toolbar">
       <input type="search" id="searchBox" placeholder="キーワードで検索（例：木簡、平城宮、古墳）" aria-label="検索">
       <button id="updateBtn" type="button">更新</button>
+      <button id="glossToggle" type="button" aria-pressed="true">用語解説ON</button>
+      <span class="font-size-ctrl" role="group" aria-label="文字の大きさ"><span class="fs-label">文字</span><button type="button" data-fs="0" aria-pressed="false" title="小" style="font-size:11px">あ</button><button type="button" data-fs="1" aria-pressed="false" title="やや小" style="font-size:13px">あ</button><button type="button" data-fs="2" aria-pressed="true" title="標準" style="font-size:15px">あ</button><button type="button" data-fs="3" aria-pressed="false" title="やや大" style="font-size:17px">あ</button><button type="button" data-fs="4" aria-pressed="false" title="大" style="font-size:19px">あ</button></span>
 
       <span id="updateStatus"></span>
     </div>
   </div>
 </header>
-<nav class="main-menu" aria-label="メインメニュー"><div class="wrap menu-scroll" id="mainMenu"><button id="homeBtn" type="button" class="active">まとめ</button><button id="mapBtn" type="button">マップ</button><button id="textbookBtn" type="button" aria-expanded="false">歴史教科書</button><button id="encyBtn" type="button" aria-expanded="false">百科事典</button><button id="chronoBtn" type="button" aria-expanded="false">年表</button><button id="courseBtn" type="button" aria-expanded="false">散策コース</button><button id="relBtn" type="button" aria-expanded="false">家系図</button><button id="mikataBtn" type="button" aria-expanded="false">見方・曼荼羅</button><button id="theoryBtn" type="button" aria-expanded="false">諸説</button><button id="litBtn" type="button" aria-expanded="false">文学</button><button id="toraiBtn" type="button" aria-expanded="false">渡来人</button><button id="yakuBtn" type="button" aria-expanded="false">役職</button><button id="favBtn" type="button" aria-expanded="false">お気に入り</button><button id="memoBtn" type="button" aria-expanded="false">メモ欄</button><button id="aiBtn" type="button" aria-expanded="false">AIに聞く</button><button id="discussBtn" type="button" aria-expanded="false">議論場所</button><button id="glossToggle" type="button" aria-pressed="true">用語解説ON</button><button class="menu-sub" id="apiGuideBtn" type="button" aria-expanded="false">APIキー入手方法</button></div></nav>
+<nav class="main-menu" aria-label="メインメニュー"><div class="wrap menu-scroll" id="mainMenu"><button id="homeBtn" type="button" class="active">まとめ</button><button id="mapBtn" type="button">マップ</button><button id="textbookBtn" type="button" aria-expanded="false">歴史教科書</button><button id="encyBtn" type="button" aria-expanded="false">百科事典</button><button id="chronoBtn" type="button" aria-expanded="false">年表</button><button id="courseBtn" type="button" aria-expanded="false">散策コース</button><button id="relBtn" type="button" aria-expanded="false">家系図</button><button id="mikataBtn" type="button" aria-expanded="false">見方・曼荼羅</button><button id="theoryBtn" type="button" aria-expanded="false">諸説</button><button id="litBtn" type="button" aria-expanded="false">文学</button><button id="toraiBtn" type="button" aria-expanded="false">渡来人</button><button id="yakuBtn" type="button" aria-expanded="false">役職</button><button id="favBtn" type="button" aria-expanded="false">お気に入り</button><button id="memoBtn" type="button" aria-expanded="false">メモ欄</button><button id="aiBtn" type="button" aria-expanded="false">AIに聞く</button><button id="discussBtn" type="button" aria-expanded="false">議論場所</button><button class="menu-sub" id="apiGuideBtn" type="button" aria-expanded="false">APIキー入手方法</button></div></nav>
 <nav class="cats" id="catBar" aria-label="記事カテゴリ"><div class="wrap cats-head"><span class="cats-label">記事カテゴリで絞り込む</span></div><div class="wrap" id="catNav"></div></nav>
 <div class="wrap">
   <div id="todayBox" hidden></div>
@@ -887,7 +903,7 @@ nav.main-menu button.active{background:#f4f8e3;color:#3d5a14;border-bottom-color
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v6.0</div>
+    <div>奈良歴史まとめ バージョン v6.1</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -3761,6 +3777,15 @@ window.__naraGlossaryReady=enable;
 if("requestIdleCallback" in window)requestIdleCallback(()=>enable(),{timeout:3000});
 else setTimeout(enable,800);
 })();
+</script>
+<script>
+(function(){var scales=[0.85,0.925,1,1.1,1.2],labels=["小","やや小","標準","やや大","大"],key="naraFontScaleV1",idx=2;
+try{var v=parseInt(localStorage.getItem(key),10);if(v>=0&&v<=4)idx=v;}catch(e){}
+function apply(){document.documentElement.style.setProperty("--fontScale",scales[idx]);
+document.querySelectorAll(".font-size-ctrl button[data-fs]").forEach(function(b){var on=parseInt(b.dataset.fs,10)===idx;b.setAttribute("aria-pressed",on?"true":"false");b.title="文字サイズ："+labels[parseInt(b.dataset.fs,10)]+(on?"（現在）":"");});
+try{localStorage.setItem(key,String(idx));}catch(e){}}
+document.querySelectorAll(".font-size-ctrl button[data-fs]").forEach(function(b){b.addEventListener("click",function(){idx=parseInt(b.dataset.fs,10);apply();});});
+apply();})();
 </script>
 </body>
 </html>
