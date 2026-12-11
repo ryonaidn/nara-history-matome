@@ -319,6 +319,59 @@ footer{padding:22px 0 32px;line-height:1.9}
 .ency-detail{max-width:840px;margin:0 auto;line-height:1.9;font-size:16px}
 .ency-detail img{max-width:100%;border-radius:12px}
 .ency-meta{font-size:14px;background:rgba(0,0,0,.04);border-radius:12px;padding:12px;margin:12px 0}
+
+/* ===== v2.0 文字色コントラスト調整 ===== */
+:root{--ink:#1f1d18;--muted:#57503f;--green:#1f4529;--accent:#8f3f1c}
+body{color:var(--ink)}
+a{color:#1f4529}
+.summary{color:#1f1d18}
+.badge{background:#8f3f1c;color:#fff}
+::placeholder{color:#57503f;opacity:1}
+.ency-tools input{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.ency-chip{color:var(--green);border-color:var(--green)}
+.ency-chip.on{background:var(--green);color:#fff}
+.ency-kana button{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.ency-kana button.on{background:var(--green);color:#fff}
+.ency-card{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.ency-meta{background:var(--surface2);color:var(--ink)}
+@media (prefers-color-scheme:dark){
+  :root{--green:#a8d5b2;--ink:#f2eddd;--muted:#c9c2ae;--accent:#f0b287}
+  a{color:#a8d5b2}
+  .summary{color:#f2eddd}
+  .badge{background:#8f3f1c;color:#fff}
+  ::placeholder{color:#c9c2ae;opacity:1}
+  .cat-btn.active,.ency-chip.on,.ency-kana button.on{background:#2c5a3a;color:#fff}
+  #updateBtn{background:#2c5a3a;color:#fff}
+  .rank li:nth-child(1)::before{background:#8f3f1c;color:#fff}
+  .ency-chip{color:#a8d5b2;border-color:#a8d5b2}
+  .ency-card,.ency-kana button,.ency-tools input{background:var(--surface);color:var(--ink)}
+  .ency-meta{background:var(--surface2);color:var(--ink)}
+}
+
+#favBtn{background:transparent;color:#fff;border:1.5px solid #fff;border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:46px}
+#favBtn[aria-expanded=true]{background:#fff;color:#1f4529}
+.fav-star{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;min-height:36px;padding:4px 12px;cursor:pointer;font-size:14px;font-weight:700}
+.fav-star.on{color:#8f3f1c;border-color:#8f3f1c;background:#fdf3e3}
+.fav-item{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.fav-item h3{margin:0 0 4px;font-size:16px}
+.fav-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.fav-tools input,.fav-tools select{padding:10px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:var(--surface);color:var(--ink)}
+.fav-tools button{min-height:42px;border-radius:999px;padding:8px 16px;cursor:pointer}
+@media (prefers-color-scheme:dark){.fav-star.on{background:#3a2c1c;color:#f0b287;border-color:#f0b287}}
+
+#chronoBtn,#courseBtn,#relBtn{background:transparent;color:#fff;border:1.5px solid #fff;border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:46px}
+#chronoBtn[aria-expanded=true],#courseBtn[aria-expanded=true],#relBtn[aria-expanded=true]{background:#fff;color:#1f4529}
+#todayBox{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:18px;line-height:1.8}
+.chrono-item{display:flex;gap:14px;border-bottom:1px dashed var(--line);padding:10px 4px}
+.chrono-date{flex:0 0 150px;font-weight:700;color:var(--green)}
+.course-card,.rel-wrap{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.rel-scroll{overflow:auto;-webkit-overflow-scrolling:touch}
+.rel-scroll svg{min-width:760px;width:100%;height:auto}
+.tb-progress{margin:10px 0;font-size:14px}
+.tb-progress-bar{height:12px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.tb-progress-fill{height:100%;background:#2c5a3a;width:0%}
+.tb-read-check{margin-left:10px;font-size:13px;font-weight:700}
+@media(max-width:640px){.chrono-item{flex-direction:column;gap:2px}.chrono-date{flex:none}}
 </style>
 </head>
 <body>
@@ -334,12 +387,17 @@ footer{padding:22px 0 32px;line-height:1.9}
       <button id="apiGuideBtn" type="button" aria-expanded="false">APIキーの入手方法</button>
       <button id="textbookBtn" type="button" aria-expanded="false">歴史教科書</button>
       <button id="encyBtn" type="button" aria-expanded="false">百科事典</button>
+      <button id="favBtn" type="button" aria-expanded="false">お気に入り</button>
+      <button id="chronoBtn" type="button" aria-expanded="false">年表</button>
+      <button id="courseBtn" type="button" aria-expanded="false">散策コース</button>
+      <button id="relBtn" type="button" aria-expanded="false">人物相関図</button>
       <span id="updateStatus"></span>
     </div>
   </div>
 </header>
 <nav class="cats"><div class="wrap" id="catNav"></div></nav>
 <div class="wrap">
+  <div id="todayBox" hidden></div>
   <section class="aipanel" id="aiPanel" hidden>
     <h2>AIに聞く・議論する（自分のAIを持ち込む）</h2>
     <p class="ai-note">お持ちのAIサービスのAPIキーを入力すると、<strong>奈良の話題に限らず、どんなテーマでも</strong>質問や議論ができます。Gemini・OpenAI・Claudeを同時に設定でき、有効化した複数のAIへ並行して問い合わせて回答を見比べたり、AI同士に議論させたりできます。奈良の話題では、このサイトの記事データを参考資料として添付できます（下のトグルで切り替え可能）。APIキーは<strong>このブラウザのlocalStorageにのみ保存</strong>され、サイト運営側のサーバーには送信されません（静的サイトのため、送信先は選んだAI事業者のAPIだけです）。キーの管理・利用料金は自己責任でお願いします。共用端末では使わないでください。議論モードはラウンド数×参加AIの数だけAPIを呼ぶため、通常の質問より利用料金が増えます。</p>
@@ -520,6 +578,7 @@ footer{padding:22px 0 32px;line-height:1.9}
       <button id="tbNotesToggle" type="button" aria-expanded="false">メモ・付箋・マーカー一覧</button>
       <span style="font-size:13px;color:var(--muted)">章・節の「付箋」ボタンでメモを付けられます。本文を選択するとマーカー（蛍光ペン）を引けます。保存先はこの端末のブラウザ内（localStorage）で、公開掲示板ではありません。端末やブラウザを変えると引き継がれません。</span>
     </div>
+    <div class="tb-progress"><span id="tbProgressText">読書進捗：教科書を開くと章ごとに読了チェックできます</span><div class="tb-progress-bar"><div class="tb-progress-fill" id="tbProgressFill"></div></div></div>
     <div id="tbNotesList" hidden>
       <div class="tb-notes-toolbar" style="margin-top:0">
         <input type="search" id="tbNotesSearch" placeholder="メモ・付箋・マーカーを検索" aria-label="メモ・付箋・マーカーを検索">
@@ -546,6 +605,38 @@ footer{padding:22px 0 32px;line-height:1.9}
     <div id="encyCount" style="font-size:13px;color:var(--muted)"></div>
     <div id="encyBody"><p>「百科事典」を開くと項目を読み込みます。</p></div>
   </section>
+
+  <section class="aipanel" id="favPanel" hidden>
+    <h2>お気に入り</h2>
+    <p class="ai-note">記事・百科事典の項目・教科書の章に付けた星マーク（☆）をまとめて見返せます。保存先はこの端末のブラウザ内（localStorage）で、端末やブラウザを変えると引き継がれません。</p>
+    <div class="fav-tools">
+      <input type="search" id="favSearch" placeholder="お気に入りを検索" aria-label="お気に入り検索">
+      <select id="favType" aria-label="種類で絞り込み"><option value="">すべて</option><option value="article">記事</option><option value="ency">百科事典</option><option value="textbook">教科書</option></select>
+      <button id="favCopy" type="button">Markdownコピー</button>
+      <button id="favDownload" type="button">Markdownダウンロード</button>
+    </div>
+    <div id="favBody"></div>
+  </section>
+
+  <section class="aipanel" id="chronoPanel" hidden>
+    <h2>奈良歴史年表</h2>
+    <p class="ai-note">弥生・古墳時代から現代まで、年月日順（和暦併記）の一本年表です。年月日が確定しない出来事は「ごろ」と記しています。</p>
+    <div class="fav-tools">
+      <input type="search" id="chronoSearch" placeholder="年表を検索" aria-label="年表検索">
+      <select id="chronoEra" aria-label="時代で絞り込み"><option value="">すべての時代</option><option>弥生・古墳時代</option><option>飛鳥時代</option><option>藤原京・律令</option><option>奈良時代</option><option>平安・中世</option><option>近世・近代</option></select>
+    </div>
+    <div id="chronoBody"><p>「年表」を開くと読み込みます。</p></div>
+  </section>
+  <section class="aipanel" id="coursePanel" hidden>
+    <h2>散策コース</h2>
+    <p class="ai-note">奈良の史跡めぐりモデルコースです。所要時間・距離は目安で、公開日・拝観時間は事前に公式案内でご確認ください。</p>
+    <div id="courseBody"><p>「散策コース」を開くと読み込みます。</p></div>
+  </section>
+  <section class="aipanel" id="relPanel" hidden>
+    <h2>人物相関図</h2>
+    <p class="ai-note">蘇我氏・藤原氏・天皇家・奈良仏教の人物関係図です。横にスクロールできます。人物名を押すと百科事典の項目へ飛びます（項目がある場合）。</p>
+    <div id="relBody"><p>「人物相関図」を開くと読み込みます。</p></div>
+  </section>
   <section class="mapbox" id="mapSection">
     <h2>どこに何があるかマップ</h2>
     <p class="map-note">奈良県内の遺跡・史跡・古墳・寺院神社などの場所をマーカーで表示します。カテゴリを選ぶとマーカーも絞り込まれます。マーカーをタップすると説明と記事へのリンクが出ます。範囲の広い遺跡・古墳群は代表点に置いています。地図タイルはOpenStreetMapを利用しています。</p>
@@ -566,7 +657,7 @@ footer{padding:22px 0 32px;line-height:1.9}
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v1.9</div>
+    <div>奈良歴史まとめ バージョン v2.0</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -659,7 +750,7 @@ function render(){
     .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   document.getElementById("articleList").innerHTML = list.length ? list.map(a=>`
     <article class="card" id="article-${esc(a.id)}">
-      <div class="meta"><span class="badge">${esc(a.category)}</span><span>${fmtDate(a.date)}</span>${a.isNew?'<span class="newmark">NEW</span>':""}</div>
+      <div class="meta"><span class="badge">${esc(a.category)}</span><span>${fmtDate(a.date)}</span>${a.isNew?'<span class="newmark">NEW</span>':""}<button type="button" class="fav-star" data-fav-type="article" data-fav-id="${esc(a.id)}" aria-label="お気に入り">☆</button></div>
       <h2 class="headline"><a href="${esc(a.source_url)}" target="_blank" rel="noopener">${esc(a.title)}</a></h2>
       <p class="summary">${esc(a.summary)}</p>
       <div class="source">出典：<a href="${esc(a.source_url)}" target="_blank" rel="noopener">${esc(a.source_name)}</a></div>
@@ -1435,6 +1526,7 @@ function tbInitNotes(){
     const btn=tbEl("button","tb-note-btn","付箋");btn.type="button";
     btn.dataset.target=h.id;btn.setAttribute("aria-expanded","false");
     h.appendChild(btn);
+    if(h.tagName==="H3"){h.appendChild(favStarBtn("textbook",h.id,title,"歴史教科書"));h.appendChild(tbReadCheck(h.id));}
     const box=tbEl("div","tb-note-box");box.hidden=true;box.dataset.target=h.id;
     h.after(box);
     btn.addEventListener("click",()=>{
@@ -1704,7 +1796,7 @@ function renderEncy(){
   const grid=document.createElement("div"); grid.className="ency-list";
   list.slice(0,300).forEach(e=>{
     const card=document.createElement("div"); card.className="ency-card";
-    const h=document.createElement("h3"); h.textContent=e.name; card.appendChild(h);
+    const h=document.createElement("h3"); h.textContent=e.name; card.appendChild(h); card.appendChild(favStarBtn("ency",e.name,e.name,e.category));
     const rd=document.createElement("div"); rd.className="rd"; rd.textContent=(e.reading?e.reading+" ／ ":"")+e.category+(e.location?" ／ "+e.location:""); card.appendChild(rd);
     const p=document.createElement("p"); p.textContent=e.summary; card.appendChild(p);
     card.onclick=()=>showEncy(e);
@@ -1715,7 +1807,7 @@ function renderEncy(){
 function showEncy(e){
   const body=document.getElementById("encyBody"); body.innerHTML="";
   const d=document.createElement("div"); d.className="ency-detail";
-  const back=document.createElement("button"); back.className="ency-chip"; back.textContent="← 索引に戻る"; back.onclick=renderEncy; d.appendChild(back);
+  const back=document.createElement("button"); back.className="ency-chip"; back.textContent="← 索引に戻る"; back.onclick=renderEncy; d.appendChild(back); d.appendChild(favStarBtn("ency",e.name,e.name,e.category));
   const h=document.createElement("h3"); h.textContent=e.name+(e.reading?"（"+e.reading+"）":""); d.appendChild(h);
   if(e.image_url){ const img=document.createElement("img"); img.src=e.image_url; img.alt=e.name; img.loading="lazy"; d.appendChild(img);
     if(e.image_credit){ const cap=document.createElement("div"); cap.style.fontSize="12px"; cap.textContent=e.image_credit; d.appendChild(cap);} }
@@ -1740,6 +1832,226 @@ document.getElementById("encyBtn").addEventListener("click",()=>{
   document.getElementById("encyBtn").setAttribute("aria-expanded",String(!panel.hidden));
   if(!panel.hidden) loadEncy();
 });
+
+// ===== お気に入り =====
+const FAV_KEY="naraFavoritesV1";
+function favLoad(){try{return JSON.parse(localStorage.getItem(FAV_KEY)||"[]")}catch(e){return[]}}
+function favSave(list){localStorage.setItem(FAV_KEY,JSON.stringify(list));favRefreshStars();}
+function favHas(type,id){return favLoad().some(f=>f.type===type&&f.id===id)}
+function favToggle(type,id,title,category){
+  let list=favLoad();
+  if(list.some(f=>f.type===type&&f.id===id))list=list.filter(f=>!(f.type===type&&f.id===id));
+  else list.unshift({type:type,id:id,title:title,category:category||"",addedAt:Date.now()});
+  favSave(list);renderFav();
+}
+function favStarBtn(type,id,title,category){
+  const b=document.createElement("button");b.type="button";b.className="fav-star";
+  b.dataset.favType=type;b.dataset.favId=id;b.setAttribute("aria-label","お気に入り");
+  b.onclick=ev=>{ev.stopPropagation();favToggle(type,id,title,category);};
+  return b;
+}
+function favRefreshStars(){
+  const list=favLoad();
+  document.querySelectorAll(".fav-star[data-fav-id]").forEach(b=>{
+    const on=list.some(f=>f.type===b.dataset.favType&&f.id===b.dataset.favId);
+    b.classList.toggle("on",on);b.textContent=on?"★ お気に入り":"☆ お気に入り";
+  });
+}
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest&&ev.target.closest(".fav-star[data-fav-type='article']");
+  if(!b)return;
+  const a=articles.find(x=>x.id===b.dataset.favId);
+  if(a)favToggle("article",a.id,a.title,a.category);
+});
+function favMarkdown(){
+  const names={article:"記事",ency:"百科事典",textbook:"教科書"};
+  return "# 奈良歴史まとめ お気に入り\n\n"+favLoad().map(f=>"- ["+(names[f.type]||f.type)+"] "+f.title+(f.category?"（"+f.category+"）":"")).join("\n")+"\n";
+}
+function renderFav(){
+  const body=document.getElementById("favBody");if(!body)return;
+  const q=(document.getElementById("favSearch").value||"").trim();
+  const type=document.getElementById("favType").value;
+  const list=favLoad().filter(f=>(!type||f.type===type)&&(!q||(f.title+(f.category||"")).includes(q)));
+  body.innerHTML="";
+  if(!list.length){const p=document.createElement("p");p.textContent="お気に入りはまだありません。記事・百科事典・教科書の章の「☆ お気に入り」を押すとここに集まります。";body.appendChild(p);return;}
+  const names={article:"記事",ency:"百科事典",textbook:"教科書"};
+  list.forEach(f=>{
+    const div=document.createElement("div");div.className="fav-item";
+    const h=document.createElement("h3");h.textContent=f.title;div.appendChild(h);
+    const meta=document.createElement("div");meta.style.cssText="font-size:13px;color:var(--muted)";meta.textContent=(names[f.type]||f.type)+(f.category?" ／ "+f.category:"");div.appendChild(meta);
+    const jump=document.createElement("button");jump.type="button";jump.className="ency-chip";jump.textContent="開く";
+    jump.onclick=async()=>{
+      if(f.type==="article")jumpToArticle(f.id);
+      else if(f.type==="textbook")tbJumpTo(f.id);
+      else{const panel=document.getElementById("encyPanel");panel.hidden=false;document.getElementById("encyBtn").setAttribute("aria-expanded","true");await loadEncy();const e=encyItems.find(x=>x.name===f.id);if(e)showEncy(e);}
+    };
+    div.appendChild(jump);
+    const del=document.createElement("button");del.type="button";del.className="ency-chip";del.textContent="お気に入り解除";
+    del.onclick=()=>favToggle(f.type,f.id,f.title,f.category);
+    div.appendChild(del);
+    body.appendChild(div);
+  });
+}
+document.getElementById("favBtn").addEventListener("click",()=>{
+  const panel=document.getElementById("favPanel");panel.hidden=!panel.hidden;
+  document.getElementById("favBtn").setAttribute("aria-expanded",String(!panel.hidden));
+  if(!panel.hidden){renderFav();panel.scrollIntoView({behavior:"smooth",block:"start"});}
+});
+document.getElementById("favSearch").addEventListener("input",renderFav);
+document.getElementById("favType").addEventListener("change",renderFav);
+document.getElementById("favCopy").addEventListener("click",async e=>{
+  try{await navigator.clipboard.writeText(favMarkdown());e.target.textContent="コピーしました";setTimeout(()=>e.target.textContent="Markdownコピー",2000);}
+  catch(err){alert("コピーできませんでした。ダウンロードをお使いください。");}
+});
+document.getElementById("favDownload").addEventListener("click",()=>{
+  const blob=new Blob([favMarkdown()],{type:"text/markdown"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="nara-favorites.md";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+});
+new MutationObserver(()=>favRefreshStars()).observe(document.getElementById("articleList"),{childList:true});
+favRefreshStars();
+
+// ===== 年表・今日は何の日・散策・人物相関・読書進捗 =====
+let chronoItems=null;
+async function loadChrono(){
+  if(chronoItems){renderChrono();return chronoItems;}
+  const res=await fetch("chronology.json?t="+Date.now());const data=await res.json();
+  chronoItems=data.events||data;renderChrono();renderToday();return chronoItems;
+}
+function chronoDateText(e){
+  let t=(e.year<0?"紀元前"+Math.abs(e.year):e.year)+"年";
+  if(e.month)t+=e.month+"月"; if(e.day)t+=e.day+"日";
+  if(e.wareki)t+="（"+e.wareki+"）";
+  return t;
+}
+function renderChrono(){
+  if(!chronoItems)return;
+  const q=(document.getElementById("chronoSearch").value||"").trim();
+  const era=document.getElementById("chronoEra").value;
+  const list=chronoItems.filter(e=>(!era||e.era===era)&&(!q||(e.title+e.summary+(e.wareki||"")).includes(q)))
+    .sort((a,b)=>(a.year-b.year)||((a.month||0)-(b.month||0))||((a.day||0)-(b.day||0)));
+  const body=document.getElementById("chronoBody");body.innerHTML="";
+  const count=document.createElement("p");count.textContent=list.length+"件（全"+chronoItems.length+"件）";body.appendChild(count);
+  list.forEach(e=>{
+    const div=document.createElement("div");div.className="chrono-item";
+    const d=document.createElement("div");d.className="chrono-date";d.textContent=chronoDateText(e);div.appendChild(d);
+    const main=document.createElement("div");
+    const h=document.createElement("strong");h.textContent=e.title;main.appendChild(h);
+    const p=document.createElement("div");p.textContent=e.summary;main.appendChild(p);
+    if(e.related){const a=document.createElement("a");a.href="#";a.textContent="百科事典："+e.related;
+      a.onclick=async ev=>{ev.preventDefault();const panel=document.getElementById("encyPanel");panel.hidden=false;document.getElementById("encyBtn").setAttribute("aria-expanded","true");await loadEncy();const t=encyItems.find(x=>x.name===e.related);if(t)showEncy(t);else{document.getElementById("encySearch").value=e.related;renderEncy();}};
+      main.appendChild(a);}
+    div.appendChild(main);body.appendChild(div);
+  });
+}
+function renderToday(){
+  if(!chronoItems)return;
+  const now=new Date(),m=now.getMonth()+1,d=now.getDate();
+  let hits=chronoItems.filter(e=>e.month===m&&e.day===d);
+  let label="今日は何の日（"+m+"月"+d+"日）";
+  if(!hits.length){
+    const withDay=chronoItems.filter(e=>e.month&&e.day);
+    const doy=x=>x.month*31+x.day, today=m*31+d;
+    withDay.sort((a,b)=>Math.abs(doy(a)-today)-Math.abs(doy(b)-today));
+    hits=withDay.slice(0,3);label="今日は何の日（"+m+"月"+d+"日）― 近い日付の出来事";
+  }
+  const box=document.getElementById("todayBox");box.innerHTML="";box.hidden=false;
+  const h=document.createElement("strong");h.textContent=label;box.appendChild(h);
+  hits.slice(0,5).forEach(e=>{const p=document.createElement("div");p.textContent=chronoDateText(e)+" "+e.title+" ― "+e.summary;box.appendChild(p);});
+}
+loadChrono().catch(()=>{});
+document.getElementById("chronoSearch").addEventListener("input",renderChrono);
+document.getElementById("chronoEra").addEventListener("change",renderChrono);
+let courseItems=null;
+async function loadCourses(){
+  if(courseItems)return;
+  const body=document.getElementById("courseBody");
+  try{
+    const res=await fetch("courses.json?t="+Date.now());const data=await res.json();
+    courseItems=data.courses||data;body.innerHTML="";
+    courseItems.forEach(c=>{
+      const div=document.createElement("div");div.className="course-card";
+      const h=document.createElement("h3");h.textContent=c.name;div.appendChild(h);
+      const meta=document.createElement("p");meta.textContent=c.area+" ／ 所要時間目安："+c.time+" ／ 距離目安："+c.distance;div.appendChild(meta);
+      const sum=document.createElement("p");sum.textContent=c.summary;div.appendChild(sum);
+      const ol=document.createElement("ol");
+      c.stops.forEach(st=>{const li=document.createElement("li");
+        const b=document.createElement("strong");b.textContent=st.name;li.appendChild(b);
+        li.appendChild(document.createTextNode(" ― "+st.note+" "));
+        if(st.lat&&st.lng){const a=document.createElement("a");a.href="https://www.openstreetmap.org/?mlat="+st.lat+"&mlon="+st.lng+"#map=15/"+st.lat+"/"+st.lng;a.target="_blank";a.rel="noopener";a.textContent="マップ";li.appendChild(a);}
+        ol.appendChild(li);});
+      div.appendChild(ol);body.appendChild(div);
+    });
+  }catch(e){body.innerHTML="<p>散策コースの読み込みに失敗しました。</p>";}
+}
+let relData=null;
+async function loadRelations(){
+  if(relData)return;
+  const body=document.getElementById("relBody");
+  try{
+    const res=await fetch("relations.json?t="+Date.now());relData=await res.json();
+    body.innerHTML="";
+    (relData.groups||[]).forEach(g=>{
+      const wrap=document.createElement("div");wrap.className="rel-wrap";
+      const h=document.createElement("h3");h.textContent=g.name;wrap.appendChild(h);
+      const scroll=document.createElement("div");scroll.className="rel-scroll";
+      const NS="http://www.w3.org/2000/svg";
+      const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 1000 620");svg.setAttribute("role","img");svg.setAttribute("aria-label",g.name);
+      const byId={};g.nodes.forEach(n=>byId[n.id]=n);
+      g.edges.forEach(ed=>{const a=byId[ed.from],b=byId[ed.to];if(!a||!b)return;
+        const line=document.createElementNS(NS,"line");
+        line.setAttribute("x1",a.x);line.setAttribute("y1",a.y);line.setAttribute("x2",b.x);line.setAttribute("y2",b.y);
+        line.setAttribute("stroke","#8a7a5a");line.setAttribute("stroke-width","2");svg.appendChild(line);
+        const t=document.createElementNS(NS,"text");
+        t.setAttribute("x",(a.x+b.x)/2);t.setAttribute("y",(a.y+b.y)/2-4);t.setAttribute("text-anchor","middle");
+        t.setAttribute("font-size","15");t.setAttribute("fill","#57503f");t.textContent=ed.label;svg.appendChild(t);});
+      g.nodes.forEach(n=>{
+        const grp=document.createElementNS(NS,"g");grp.style.cursor="pointer";
+        const rect=document.createElementNS(NS,"rect");
+        rect.setAttribute("x",n.x-78);rect.setAttribute("y",n.y-26);rect.setAttribute("width",156);rect.setAttribute("height",52);
+        rect.setAttribute("rx",12);rect.setAttribute("fill","#fffdf7");rect.setAttribute("stroke","#2c5a3a");rect.setAttribute("stroke-width","2");
+        grp.appendChild(rect);
+        const t=document.createElementNS(NS,"text");
+        t.setAttribute("x",n.x);t.setAttribute("y",n.y+6);t.setAttribute("text-anchor","middle");
+        t.setAttribute("font-size","19");t.setAttribute("font-weight","700");t.setAttribute("fill","#1f1d18");t.textContent=n.name;
+        grp.appendChild(t);
+        const title=document.createElementNS(NS,"title");title.textContent=n.name+(n.note?"："+n.note:"");grp.appendChild(title);
+        grp.addEventListener("click",async()=>{
+          const panel=document.getElementById("encyPanel");panel.hidden=false;document.getElementById("encyBtn").setAttribute("aria-expanded","true");
+          await loadEncy();const e=encyItems.find(x=>x.name===n.name);
+          if(e)showEncy(e);else{document.getElementById("encySearch").value=n.name;renderEncy();panel.scrollIntoView({behavior:"smooth"});}
+        });
+        svg.appendChild(grp);});
+      scroll.appendChild(svg);wrap.appendChild(scroll);body.appendChild(wrap);
+    });
+  }catch(e){body.innerHTML="<p>人物相関図の読み込みに失敗しました。</p>";}
+}
+[["chronoBtn","chronoPanel",loadChrono],["courseBtn","coursePanel",loadCourses],["relBtn","relPanel",loadRelations]].forEach(([btnId,panelId,loader])=>{
+  document.getElementById(btnId).addEventListener("click",()=>{
+    const panel=document.getElementById(panelId);panel.hidden=!panel.hidden;
+    document.getElementById(btnId).setAttribute("aria-expanded",String(!panel.hidden));
+    if(!panel.hidden){loader();panel.scrollIntoView({behavior:"smooth",block:"start"});}
+  });
+});
+// 読書進捗
+const TB_PROGRESS_KEY="naraTextbookProgressV1";
+function tbProgressLoad(){try{return JSON.parse(localStorage.getItem(TB_PROGRESS_KEY)||"{}")}catch(e){return{}}}
+function tbProgressRender(){
+  const chapters=["textbook-ch1","textbook-ch2","textbook-ch3","textbook-ch4","textbook-ch5","textbook-ch6"];
+  const prog=tbProgressLoad();const done=chapters.filter(id=>prog[id]).length;
+  const pct=Math.round(done/chapters.length*100);
+  const text=document.getElementById("tbProgressText"),fill=document.getElementById("tbProgressFill");
+  if(text)text.textContent="読書進捗："+done+"／"+chapters.length+"章 読了（"+pct+"％）― 章見出しの「読了」チェックで記録、保存はこの端末内です";
+  if(fill)fill.style.width=pct+"%";
+}
+function tbReadCheck(id){
+  const label=document.createElement("label");label.className="tb-read-check";
+  const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!tbProgressLoad()[id];
+  cb.addEventListener("change",()=>{const prog=tbProgressLoad();prog[id]=cb.checked;localStorage.setItem(TB_PROGRESS_KEY,JSON.stringify(prog));tbProgressRender();});
+  label.appendChild(cb);label.appendChild(document.createTextNode(" 読了"));
+  return label;
+}
+tbProgressRender();
 </script>
 </body>
 </html>

@@ -1,0 +1,672 @@
+{
+ "groups": [
+  {
+   "name": "蘇我氏と聖徳太子",
+   "nodes": [
+    {
+     "id": "soga_iname",
+     "name": "蘇我稲目",
+     "x": 150,
+     "y": 120,
+     "note": "欽明天皇の大臣。仏教受容を進めた蘇我氏の基礎を築いた"
+    },
+    {
+     "id": "soga_umako",
+     "name": "蘇我馬子",
+     "x": 150,
+     "y": 300,
+     "note": "稲目の子。物部守屋を滅ぼし飛鳥寺を建立した"
+    },
+    {
+     "id": "soga_emishi",
+     "name": "蘇我蝦夷",
+     "x": 150,
+     "y": 470,
+     "note": "馬子の子。大臣として権勢を振るった"
+    },
+    {
+     "id": "soga_iruka",
+     "name": "蘇我入鹿",
+     "x": 330,
+     "y": 470,
+     "note": "蝦夷の子。乙巳の変で中大兄皇子らに殺害された"
+    },
+    {
+     "id": "shotoku",
+     "name": "聖徳太子",
+     "x": 500,
+     "y": 220,
+     "note": "厩戸皇子。推古天皇の摂政と伝わる（事績には諸説あり）"
+    },
+    {
+     "id": "suiko",
+     "name": "推古天皇",
+     "x": 500,
+     "y": 80,
+     "note": "日本初の女性天皇。馬子・太子とともに政務を行った"
+    },
+    {
+     "id": "yomei",
+     "name": "用明天皇",
+     "x": 680,
+     "y": 120,
+     "note": "聖徳太子の父。蘇我稲目の娘・堅塩媛の子"
+    },
+    {
+     "id": "mononobe_moriya",
+     "name": "物部守屋",
+     "x": 680,
+     "y": 330,
+     "note": "仏教受容に反対した大連。587年に馬子らに滅ぼされた"
+    },
+    {
+     "id": "bidatsu",
+     "name": "敏達天皇",
+     "x": 850,
+     "y": 120,
+     "note": "推古天皇の夫で用明天皇の兄"
+    },
+    {
+     "id": "yamashiro",
+     "name": "山背大兄王",
+     "x": 680,
+     "y": 500,
+     "note": "聖徳太子の子。入鹿の襲撃を受け自害したと伝わる"
+    },
+    {
+     "id": "nakano_oe",
+     "name": "中大兄皇子",
+     "x": 880,
+     "y": 470,
+     "note": "後の天智天皇。乙巳の変で入鹿を討った"
+    },
+    {
+     "id": "nakatomi_kamatari",
+     "name": "中臣鎌足",
+     "x": 880,
+     "y": 320,
+     "note": "後の藤原鎌足。中大兄皇子と結び蘇我氏本宗家を倒した"
+    }
+   ],
+   "edges": [
+    {
+     "from": "soga_iname",
+     "to": "soga_umako",
+     "label": "父子"
+    },
+    {
+     "from": "soga_umako",
+     "to": "soga_emishi",
+     "label": "父子"
+    },
+    {
+     "from": "soga_emishi",
+     "to": "soga_iruka",
+     "label": "父子"
+    },
+    {
+     "from": "soga_iname",
+     "to": "yomei",
+     "label": "外祖父と孫"
+    },
+    {
+     "from": "yomei",
+     "to": "shotoku",
+     "label": "父子"
+    },
+    {
+     "from": "suiko",
+     "to": "shotoku",
+     "label": "叔母と甥・摂政"
+    },
+    {
+     "from": "bidatsu",
+     "to": "suiko",
+     "label": "夫婦"
+    },
+    {
+     "from": "soga_umako",
+     "to": "mononobe_moriya",
+     "label": "対立・滅亡"
+    },
+    {
+     "from": "shotoku",
+     "to": "mononobe_moriya",
+     "label": "対立"
+    },
+    {
+     "from": "soga_umako",
+     "to": "suiko",
+     "label": "擁立・協力"
+    },
+    {
+     "from": "shotoku",
+     "to": "yamashiro",
+     "label": "父子"
+    },
+    {
+     "from": "soga_iruka",
+     "to": "yamashiro",
+     "label": "襲撃"
+    },
+    {
+     "from": "nakano_oe",
+     "to": "soga_iruka",
+     "label": "暗殺（乙巳の変）"
+    },
+    {
+     "from": "nakatomi_kamatari",
+     "to": "nakano_oe",
+     "label": "盟友"
+    },
+    {
+     "from": "soga_emishi",
+     "to": "nakano_oe",
+     "label": "対立・自害"
+    }
+   ]
+  },
+  {
+   "name": "藤原氏と奈良時代の政界",
+   "nodes": [
+    {
+     "id": "fujiwara_kamatari",
+     "name": "藤原鎌足",
+     "x": 120,
+     "y": 300,
+     "note": "中臣鎌足。大化の改新の立役者で藤原氏の祖"
+    },
+    {
+     "id": "fujiwara_fuhito",
+     "name": "藤原不比等",
+     "x": 300,
+     "y": 300,
+     "note": "鎌足の子。律令整備と藤原氏の外戚化を進めた"
+    },
+    {
+     "id": "fujiwara_muchimaro",
+     "name": "藤原武智麻呂",
+     "x": 480,
+     "y": 110,
+     "note": "不比等の長男。南家の祖"
+    },
+    {
+     "id": "fujiwara_fusasaki",
+     "name": "藤原房前",
+     "x": 480,
+     "y": 240,
+     "note": "不比等の次男。北家の祖"
+    },
+    {
+     "id": "fujiwara_umakai",
+     "name": "藤原宇合",
+     "x": 480,
+     "y": 370,
+     "note": "不比等の三男。式家の祖"
+    },
+    {
+     "id": "fujiwara_maro",
+     "name": "藤原麻呂",
+     "x": 480,
+     "y": 500,
+     "note": "不比等の四男。京家の祖"
+    },
+    {
+     "id": "komyo",
+     "name": "光明皇后",
+     "x": 670,
+     "y": 110,
+     "note": "不比等の娘。聖武天皇の皇后で悲田院・施薬院を設けた"
+    },
+    {
+     "id": "shomu",
+     "name": "聖武天皇",
+     "x": 850,
+     "y": 110,
+     "note": "東大寺大仏を発願した天皇"
+    },
+    {
+     "id": "tachibana_moroe",
+     "name": "橘諸兄",
+     "x": 670,
+     "y": 280,
+     "note": "四兄弟死後の政界を主導した左大臣"
+    },
+    {
+     "id": "fujiwara_nakamaro",
+     "name": "藤原仲麻呂",
+     "x": 670,
+     "y": 430,
+     "note": "武智麻呂の子。恵美押勝。乱を起こし滅びた"
+    },
+    {
+     "id": "fujiwara_momokawa",
+     "name": "藤原百川",
+     "x": 850,
+     "y": 430,
+     "note": "宇合の子。光仁天皇擁立に尽力した"
+    },
+    {
+     "id": "koken",
+     "name": "孝謙天皇",
+     "x": 850,
+     "y": 280,
+     "note": "聖武と光明の娘。後に称徳天皇として重祚"
+    },
+    {
+     "id": "dokyo",
+     "name": "道鏡",
+     "x": 850,
+     "y": 540,
+     "note": "称徳天皇に重用された僧。皇位をうかがったとされる"
+    }
+   ],
+   "edges": [
+    {
+     "from": "fujiwara_kamatari",
+     "to": "fujiwara_fuhito",
+     "label": "父子"
+    },
+    {
+     "from": "fujiwara_fuhito",
+     "to": "fujiwara_muchimaro",
+     "label": "父子"
+    },
+    {
+     "from": "fujiwara_fuhito",
+     "to": "fujiwara_fusasaki",
+     "label": "父子"
+    },
+    {
+     "from": "fujiwara_fuhito",
+     "to": "fujiwara_umakai",
+     "label": "父子"
+    },
+    {
+     "from": "fujiwara_fuhito",
+     "to": "fujiwara_maro",
+     "label": "父子"
+    },
+    {
+     "from": "fujiwara_fuhito",
+     "to": "komyo",
+     "label": "父子"
+    },
+    {
+     "from": "komyo",
+     "to": "shomu",
+     "label": "夫婦"
+    },
+    {
+     "from": "shomu",
+     "to": "koken",
+     "label": "父子"
+    },
+    {
+     "from": "komyo",
+     "to": "koken",
+     "label": "母子"
+    },
+    {
+     "from": "fujiwara_muchimaro",
+     "to": "fujiwara_nakamaro",
+     "label": "父子"
+    },
+    {
+     "from": "fujiwara_umakai",
+     "to": "fujiwara_momokawa",
+     "label": "父子"
+    },
+    {
+     "from": "tachibana_moroe",
+     "to": "fujiwara_nakamaro",
+     "label": "対立"
+    },
+    {
+     "from": "fujiwara_nakamaro",
+     "to": "koken",
+     "label": "対立・反乱"
+    },
+    {
+     "from": "koken",
+     "to": "dokyo",
+     "label": "重用"
+    },
+    {
+     "from": "fujiwara_momokawa",
+     "to": "dokyo",
+     "label": "対立・失脚"
+    }
+   ]
+  },
+  {
+   "name": "天皇家（飛鳥〜奈良）",
+   "nodes": [
+    {
+     "id": "suiko2",
+     "name": "推古天皇",
+     "x": 110,
+     "y": 140,
+     "note": "飛鳥時代初期の女性天皇"
+    },
+    {
+     "id": "jomei",
+     "name": "舒明天皇",
+     "x": 110,
+     "y": 330,
+     "note": "推古の次に即位。舒明朝に飛鳥の宮が営まれた"
+    },
+    {
+     "id": "saimei",
+     "name": "斉明天皇",
+     "x": 290,
+     "y": 330,
+     "note": "舒明の皇后で皇極天皇として即位し重祚した"
+    },
+    {
+     "id": "tenji",
+     "name": "天智天皇",
+     "x": 470,
+     "y": 220,
+     "note": "中大兄皇子。近江大津宮へ遷都した"
+    },
+    {
+     "id": "tenmu",
+     "name": "天武天皇",
+     "x": 470,
+     "y": 430,
+     "note": "壬申の乱に勝ち飛鳥浄御原宮で即位した"
+    },
+    {
+     "id": "jito",
+     "name": "持統天皇",
+     "x": 650,
+     "y": 430,
+     "note": "天武の皇后。藤原京へ遷都した"
+    },
+    {
+     "id": "monmu",
+     "name": "文武天皇",
+     "x": 650,
+     "y": 260,
+     "note": "持統の孫。大宝律令が制定された"
+    },
+    {
+     "id": "genmei",
+     "name": "元明天皇",
+     "x": 830,
+     "y": 180,
+     "note": "文武の母。平城京へ遷都した"
+    },
+    {
+     "id": "gensho",
+     "name": "元正天皇",
+     "x": 830,
+     "y": 330,
+     "note": "元明の娘。養老律令が編纂された"
+    },
+    {
+     "id": "shomu2",
+     "name": "聖武天皇",
+     "x": 650,
+     "y": 90,
+     "note": "元正の甥。東大寺大仏を発願した"
+    },
+    {
+     "id": "shotoku_tenno",
+     "name": "称徳天皇",
+     "x": 830,
+     "y": 480,
+     "note": "孝謙天皇が重祚。道鏡を重用した"
+    },
+    {
+     "id": "konin",
+     "name": "光仁天皇",
+     "x": 470,
+     "y": 560,
+     "note": "天智天皇の孫。桓武天皇の父"
+    },
+    {
+     "id": "kammu",
+     "name": "桓武天皇",
+     "x": 650,
+     "y": 560,
+     "note": "長岡京・平安京へ遷都した"
+    }
+   ],
+   "edges": [
+    {
+     "from": "suiko2",
+     "to": "jomei",
+     "label": "後継"
+    },
+    {
+     "from": "jomei",
+     "to": "saimei",
+     "label": "夫婦"
+    },
+    {
+     "from": "saimei",
+     "to": "tenji",
+     "label": "母子"
+    },
+    {
+     "from": "saimei",
+     "to": "tenmu",
+     "label": "母子"
+    },
+    {
+     "from": "tenji",
+     "to": "tenmu",
+     "label": "兄弟・対立の末に継承"
+    },
+    {
+     "from": "tenmu",
+     "to": "jito",
+     "label": "夫婦"
+    },
+    {
+     "from": "jito",
+     "to": "monmu",
+     "label": "祖母と孫"
+    },
+    {
+     "from": "monmu",
+     "to": "genmei",
+     "label": "母子（元明が母）"
+    },
+    {
+     "from": "genmei",
+     "to": "gensho",
+     "label": "母子"
+    },
+    {
+     "from": "gensho",
+     "to": "shomu2",
+     "label": "叔母と甥・後継"
+    },
+    {
+     "from": "shomu2",
+     "to": "shotoku_tenno",
+     "label": "父子"
+    },
+    {
+     "from": "tenji",
+     "to": "konin",
+     "label": "祖父と孫"
+    },
+    {
+     "from": "konin",
+     "to": "kammu",
+     "label": "父子"
+    },
+    {
+     "from": "shotoku_tenno",
+     "to": "konin",
+     "label": "後継"
+    }
+   ]
+  },
+  {
+   "name": "奈良仏教の僧侶",
+   "nodes": [
+    {
+     "id": "gyoki",
+     "name": "行基",
+     "x": 150,
+     "y": 180,
+     "note": "民間布教と社会事業で知られ大仏造立に協力した"
+    },
+    {
+     "id": "roben",
+     "name": "良弁",
+     "x": 340,
+     "y": 140,
+     "note": "東大寺初代別当。大仏造立を支えた華厳宗の僧"
+    },
+    {
+     "id": "genbo",
+     "name": "玄昉",
+     "x": 340,
+     "y": 330,
+     "note": "唐から帰国し重用されたが筑紫へ左遷された"
+    },
+    {
+     "id": "ganjin",
+     "name": "鑑真",
+     "x": 560,
+     "y": 180,
+     "note": "唐から渡来し戒律を伝え唐招提寺を開いた"
+    },
+    {
+     "id": "fusho",
+     "name": "普照",
+     "x": 560,
+     "y": 360,
+     "note": "鑑真を招請した日本の僧"
+    },
+    {
+     "id": "eiei",
+     "name": "栄叡",
+     "x": 740,
+     "y": 360,
+     "note": "普照とともに鑑真招請に尽力し唐で没した"
+    },
+    {
+     "id": "shitaku",
+     "name": "思託",
+     "x": 740,
+     "y": 180,
+     "note": "鑑真の弟子で伝記『唐大和上東征伝』を著した"
+    },
+    {
+     "id": "dokyo2",
+     "name": "道鏡",
+     "x": 150,
+     "y": 430,
+     "note": "称徳天皇に重用され法王となった僧"
+    },
+    {
+     "id": "kyokai",
+     "name": "景戒",
+     "x": 340,
+     "y": 500,
+     "note": "薬師寺の僧。『日本霊異記』を編んだ"
+    },
+    {
+     "id": "omi_mifune",
+     "name": "淡海三船",
+     "x": 560,
+     "y": 520,
+     "note": "『唐大和上東征伝』の撰者とされる文人・僧（還俗後も活動）"
+    },
+    {
+     "id": "jiko",
+     "name": "慈訓",
+     "x": 740,
+     "y": 520,
+     "note": "興福寺の僧で僧綱に列した奈良後期の学僧"
+    },
+    {
+     "id": "shomu3",
+     "name": "聖武天皇",
+     "x": 880,
+     "y": 140,
+     "note": "大仏を発願し僧侶を動員・庇護した天皇"
+    }
+   ],
+   "edges": [
+    {
+     "from": "gyoki",
+     "to": "shomu3",
+     "label": "大仏造立に協力"
+    },
+    {
+     "from": "roben",
+     "to": "shomu3",
+     "label": "大仏造立を補佐"
+    },
+    {
+     "from": "gyoki",
+     "to": "roben",
+     "label": "協力"
+    },
+    {
+     "from": "genbo",
+     "to": "shomu3",
+     "label": "重用と左遷"
+    },
+    {
+     "from": "fusho",
+     "to": "ganjin",
+     "label": "招請"
+    },
+    {
+     "from": "eiei",
+     "to": "ganjin",
+     "label": "招請"
+    },
+    {
+     "from": "fusho",
+     "to": "eiei",
+     "label": "同行・協力"
+    },
+    {
+     "from": "shitaku",
+     "to": "ganjin",
+     "label": "師弟"
+    },
+    {
+     "from": "omi_mifune",
+     "to": "ganjin",
+     "label": "伝記撰述"
+    },
+    {
+     "from": "shitaku",
+     "to": "omi_mifune",
+     "label": "伝記編纂で関係"
+    },
+    {
+     "from": "dokyo2",
+     "to": "ganjin",
+     "label": "同時代の僧綱（対照的立場）"
+    },
+    {
+     "from": "kyokai",
+     "to": "gyoki",
+     "label": "説話に記録"
+    },
+    {
+     "from": "jiko",
+     "to": "roben",
+     "label": "南都仏教の継承"
+    },
+    {
+     "from": "ganjin",
+     "to": "shomu3",
+     "label": "受戒・庇護"
+    }
+   ]
+  }
+ ]
+}
