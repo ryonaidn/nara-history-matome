@@ -496,7 +496,7 @@ nav.main-menu button.active{background:#fff6e8;color:#8a3608;border-bottom-color
     </div>
   </div>
 </header>
-<nav class="main-menu" aria-label="メインメニュー"><div class="wrap menu-scroll" id="mainMenu"><button id="homeBtn" type="button" class="active">まとめ</button><button id="mapBtn" type="button">マップ</button><button id="textbookBtn" type="button" aria-expanded="false">歴史教科書</button><button id="encyBtn" type="button" aria-expanded="false">百科事典</button><button id="chronoBtn" type="button" aria-expanded="false">年表</button><button id="courseBtn" type="button" aria-expanded="false">散策コース</button><button id="relBtn" type="button" aria-expanded="false">家系図</button><button id="mikataBtn" type="button" aria-expanded="false">見方・曼荼羅</button><button id="theoryBtn" type="button" aria-expanded="false">諸説</button><button id="favBtn" type="button" aria-expanded="false">お気に入り</button><button id="aiBtn" type="button" aria-expanded="false">AIに聞く</button><button id="discussBtn" type="button" aria-expanded="false">議論場所</button><button class="menu-sub" id="apiGuideBtn" type="button" aria-expanded="false">APIキー入手方法</button></div></nav>
+<nav class="main-menu" aria-label="メインメニュー"><div class="wrap menu-scroll" id="mainMenu"><button id="homeBtn" type="button" class="active">まとめ</button><button id="mapBtn" type="button">マップ</button><button id="textbookBtn" type="button" aria-expanded="false">歴史教科書</button><button id="encyBtn" type="button" aria-expanded="false">百科事典</button><button id="chronoBtn" type="button" aria-expanded="false">年表</button><button id="courseBtn" type="button" aria-expanded="false">散策コース</button><button id="relBtn" type="button" aria-expanded="false">家系図</button><button id="mikataBtn" type="button" aria-expanded="false">見方・曼荼羅</button><button id="theoryBtn" type="button" aria-expanded="false">諸説</button><button id="favBtn" type="button" aria-expanded="false">お気に入り</button><button id="memoBtn" type="button" aria-expanded="false">メモ欄</button><button id="aiBtn" type="button" aria-expanded="false">AIに聞く</button><button id="discussBtn" type="button" aria-expanded="false">議論場所</button><button class="menu-sub" id="apiGuideBtn" type="button" aria-expanded="false">APIキー入手方法</button></div></nav>
 <nav class="cats" id="catBar" aria-label="記事カテゴリ"><div class="wrap cats-head"><span class="cats-label">記事カテゴリで絞り込む</span></div><div class="wrap" id="catNav"></div></nav>
 <div class="wrap">
   <div id="todayBox" hidden></div>
@@ -759,6 +759,22 @@ nav.main-menu button.active{background:#fff6e8;color:#8a3608;border-bottom-color
     <div class="ency-chips" id="theoryCats"></div>
     <div id="theoryBody"><p>「諸説」を開くと読み込みます。</p></div>
   </section>
+  <section class="aipanel" id="memoPanel" hidden>
+    <h2>メモ欄</h2>
+    <p class="ai-note">サイト全体で使えるメモ欄です。メモはこの端末のブラウザ内（localStorage）にだけ保存され、サーバーには送られません。端末やブラウザを変えると引き継がれません。</p>
+    <div class="ency-tools"><input type="search" id="memoSearch" placeholder="メモを検索" aria-label="メモ検索"></div>
+    <div style="display:grid;gap:8px;margin:10px 0">
+      <input id="memoTitle" placeholder="タイトル" style="padding:10px;border-radius:8px;border:1px solid #ccc;font-size:16px">
+      <textarea id="memoBody" rows="5" placeholder="メモ本文" style="padding:10px;border-radius:8px;border:1px solid #ccc;font-size:16px"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="memoSave" type="button" style="padding:10px 18px;border-radius:999px;cursor:pointer">メモを保存</button>
+        <button id="memoCopy" type="button" style="padding:10px 18px;border-radius:999px;cursor:pointer">Markdownコピー</button>
+        <button id="memoDl" type="button" style="padding:10px 18px;border-radius:999px;cursor:pointer">Markdownダウンロード</button>
+      </div>
+    </div>
+    <div id="memoList"></div>
+  </section>
+
 </div>
 <main class="wrap layout" id="articleLayout">
   <section id="articleList" aria-live="polite"></section>
@@ -773,7 +789,7 @@ nav.main-menu button.active{background:#fff6e8;color:#8a3608;border-bottom-color
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v5.0</div>
+    <div>奈良歴史まとめ バージョン v5.1</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -2538,7 +2554,7 @@ document.getElementById("theoryBtn").addEventListener("click",()=>{
 (function(){
   var PANELS=[["aiBtn","aiPanel"],["discussBtn","discussionPanel"],["apiGuideBtn","apiGuidePanel"],
     ["textbookBtn","textbookPanel"],["encyBtn","encyPanel"],["favBtn","favPanel"],
-    ["chronoBtn","chronoPanel"],["courseBtn","coursePanel"],["relBtn","relPanel"],["mikataBtn","mikataPanel"],["theoryBtn","theoryPanel"]];
+    ["chronoBtn","chronoPanel"],["courseBtn","coursePanel"],["relBtn","relPanel"],["mikataBtn","mikataPanel"],["theoryBtn","theoryPanel"],["memoBtn","memoPanel"]];
   var view="matome"; // matome | map | panel
   function el(id){return document.getElementById(id);}
   function openPanelBtn(){
@@ -2755,6 +2771,49 @@ function enhance(){
 }
 new MutationObserver(enhance).observe(document.body,{childList:true,subtree:true});
 enhance();
+})();
+</script>
+<script>
+/* v5.1 メモ欄 */
+(function(){
+ var KEY="naraSiteMemosV1",editId=null;
+ function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return[];}}
+ function save(a){localStorage.setItem(KEY,JSON.stringify(a));}
+ function fmt(t){return new Date(t).toLocaleString("ja-JP");}
+ function md(){return load().map(function(m){return "## "+(m.title||"無題")+"\n\n"+m.body+"\n\n作成: "+fmt(m.created)+" / 更新: "+fmt(m.updated)+"\n";}).join("\n");}
+ function render(){
+  var q=(document.getElementById("memoSearch").value||"").trim();
+  var list=document.getElementById("memoList");list.innerHTML="";
+  var arr=load().filter(function(m){return !q||(m.title+m.body).includes(q);});
+  if(!arr.length){list.textContent="メモはまだありません。";return;}
+  arr.forEach(function(m){
+   var d=document.createElement("article");d.style.cssText="border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0";
+   var h=document.createElement("h3");h.textContent=m.title||"無題";d.appendChild(h);
+   var meta=document.createElement("p");meta.textContent="作成: "+fmt(m.created)+" / 更新: "+fmt(m.updated);d.appendChild(meta);
+   var b=document.createElement("p");b.style.whiteSpace="pre-wrap";b.textContent=m.body;d.appendChild(b);
+   var ed=document.createElement("button");ed.textContent="編集";ed.style.cssText="padding:8px 16px;border-radius:999px;cursor:pointer;margin-right:8px";
+   ed.onclick=function(){editId=m.id;document.getElementById("memoTitle").value=m.title;document.getElementById("memoBody").value=m.body;};
+   var del=document.createElement("button");del.textContent="削除";del.style.cssText="padding:8px 16px;border-radius:999px;cursor:pointer";
+   del.onclick=function(){save(load().filter(function(x){return x.id!==m.id;}));render();};
+   d.append(ed,del);list.appendChild(d);
+  });
+ }
+ document.getElementById("memoBtn").addEventListener("click",function(){
+  var panel=document.getElementById("memoPanel");panel.hidden=!panel.hidden;
+  this.setAttribute("aria-expanded",String(!panel.hidden));if(!panel.hidden)render();
+ });
+ document.getElementById("memoSearch").addEventListener("input",render);
+ document.getElementById("memoSave").onclick=function(){
+  var title=document.getElementById("memoTitle").value.trim(),body=document.getElementById("memoBody").value.trim();
+  if(!title&&!body)return;var arr=load(),now=Date.now();
+  if(editId){arr.forEach(function(m){if(m.id===editId){m.title=title;m.body=body;m.updated=now;}});editId=null;}
+  else arr.unshift({id:String(now),title:title,body:body,created:now,updated:now});
+  save(arr);document.getElementById("memoTitle").value="";document.getElementById("memoBody").value="";render();
+ };
+ document.getElementById("memoCopy").onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(md());};
+ document.getElementById("memoDl").onclick=function(){
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([md()],{type:"text/markdown"}));a.download="nara-memos.md";a.click();URL.revokeObjectURL(a.href);
+ };
 })();
 </script>
 </body>
