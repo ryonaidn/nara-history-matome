@@ -320,7 +320,7 @@ footer{padding:22px 0 32px;line-height:1.9}
 .ency-detail img{max-width:100%;border-radius:12px}
 .ency-meta{font-size:14px;background:rgba(0,0,0,.04);border-radius:12px;padding:12px;margin:12px 0}
 
-/* ===== v2.0 文字色コントラスト調整 ===== */
+/* ===== v2.1 文字色コントラスト調整 ===== */
 :root{--ink:#1f1d18;--muted:#57503f;--green:#1f4529;--accent:#8f3f1c}
 body{color:var(--ink)}
 a{color:#1f4529}
@@ -372,6 +372,7 @@ a{color:#1f4529}
 .tb-progress-fill{height:100%;background:#2c5a3a;width:0%}
 .tb-read-check{margin-left:10px;font-size:13px;font-weight:700}
 @media(max-width:640px){.chrono-item{flex-direction:column;gap:2px}.chrono-date{flex:none}}
+.rel-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fffdf7;border:1px solid var(--line);border-radius:12px}.rel-tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.rel-tools select,.rel-tools button{min-height:44px;font-size:15px}
 </style>
 </head>
 <body>
@@ -390,7 +391,7 @@ a{color:#1f4529}
       <button id="favBtn" type="button" aria-expanded="false">お気に入り</button>
       <button id="chronoBtn" type="button" aria-expanded="false">年表</button>
       <button id="courseBtn" type="button" aria-expanded="false">散策コース</button>
-      <button id="relBtn" type="button" aria-expanded="false">人物相関図</button>
+      <button id="relBtn" type="button" aria-expanded="false">家系図</button>
       <span id="updateStatus"></span>
     </div>
   </div>
@@ -633,9 +634,9 @@ a{color:#1f4529}
     <div id="courseBody"><p>「散策コース」を開くと読み込みます。</p></div>
   </section>
   <section class="aipanel" id="relPanel" hidden>
-    <h2>人物相関図</h2>
+    <h2>家系図</h2>
     <p class="ai-note">蘇我氏・藤原氏・天皇家・奈良仏教の人物関係図です。横にスクロールできます。人物名を押すと百科事典の項目へ飛びます（項目がある場合）。</p>
-    <div id="relBody"><p>「人物相関図」を開くと読み込みます。</p></div>
+    <div id="relBody"><p>「家系図」を開くと読み込みます。</p></div>
   </section>
   <section class="mapbox" id="mapSection">
     <h2>どこに何があるかマップ</h2>
@@ -657,7 +658,7 @@ a{color:#1f4529}
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v2.0</div>
+    <div>奈良歴史まとめ バージョン v2.1</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -1984,48 +1985,158 @@ async function loadCourses(){
     });
   }catch(e){body.innerHTML="<p>散策コースの読み込みに失敗しました。</p>";}
 }
-let relData=null;
+// 家系図レンダラー（v2.1）: 伝統的な縦型家系図形式
+// データ形式: relations.json {groups:[{id,title,name,era,crest,note,people:[{id,name,gen,col,relation,years,note,parents:[],spouse}]}]}
+// 既存の loadRelations() を置き換える。百科事典ジャンプ（loadEncy/showEncy/encyItems）は既存関数を利用。
+let relData=null, relZoom=1;
 async function loadRelations(){
-  if(relData)return;
+  if(relData){renderRelations();return;}
   const body=document.getElementById("relBody");
   try{
     const res=await fetch("relations.json?t="+Date.now());relData=await res.json();
-    body.innerHTML="";
-    (relData.groups||[]).forEach(g=>{
-      const wrap=document.createElement("div");wrap.className="rel-wrap";
-      const h=document.createElement("h3");h.textContent=g.name;wrap.appendChild(h);
-      const scroll=document.createElement("div");scroll.className="rel-scroll";
-      const NS="http://www.w3.org/2000/svg";
-      const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 1000 620");svg.setAttribute("role","img");svg.setAttribute("aria-label",g.name);
-      const byId={};g.nodes.forEach(n=>byId[n.id]=n);
-      g.edges.forEach(ed=>{const a=byId[ed.from],b=byId[ed.to];if(!a||!b)return;
-        const line=document.createElementNS(NS,"line");
-        line.setAttribute("x1",a.x);line.setAttribute("y1",a.y);line.setAttribute("x2",b.x);line.setAttribute("y2",b.y);
-        line.setAttribute("stroke","#8a7a5a");line.setAttribute("stroke-width","2");svg.appendChild(line);
-        const t=document.createElementNS(NS,"text");
-        t.setAttribute("x",(a.x+b.x)/2);t.setAttribute("y",(a.y+b.y)/2-4);t.setAttribute("text-anchor","middle");
-        t.setAttribute("font-size","15");t.setAttribute("fill","#57503f");t.textContent=ed.label;svg.appendChild(t);});
-      g.nodes.forEach(n=>{
-        const grp=document.createElementNS(NS,"g");grp.style.cursor="pointer";
-        const rect=document.createElementNS(NS,"rect");
-        rect.setAttribute("x",n.x-78);rect.setAttribute("y",n.y-26);rect.setAttribute("width",156);rect.setAttribute("height",52);
-        rect.setAttribute("rx",12);rect.setAttribute("fill","#fffdf7");rect.setAttribute("stroke","#2c5a3a");rect.setAttribute("stroke-width","2");
-        grp.appendChild(rect);
-        const t=document.createElementNS(NS,"text");
-        t.setAttribute("x",n.x);t.setAttribute("y",n.y+6);t.setAttribute("text-anchor","middle");
-        t.setAttribute("font-size","19");t.setAttribute("font-weight","700");t.setAttribute("fill","#1f1d18");t.textContent=n.name;
-        grp.appendChild(t);
-        const title=document.createElementNS(NS,"title");title.textContent=n.name+(n.note?"："+n.note:"");grp.appendChild(title);
-        grp.addEventListener("click",async()=>{
-          const panel=document.getElementById("encyPanel");panel.hidden=false;document.getElementById("encyBtn").setAttribute("aria-expanded","true");
-          await loadEncy();const e=encyItems.find(x=>x.name===n.name);
-          if(e)showEncy(e);else{document.getElementById("encySearch").value=n.name;renderEncy();panel.scrollIntoView({behavior:"smooth"});}
-        });
-        svg.appendChild(grp);});
-      scroll.appendChild(svg);wrap.appendChild(scroll);body.appendChild(wrap);
-    });
-  }catch(e){body.innerHTML="<p>人物相関図の読み込みに失敗しました。</p>";}
+    renderRelations();
+  }catch(e){body.innerHTML="<p>家系図の読み込みに失敗しました。</p>";}
 }
+function relCrestSVG(NS,crest,x,y){
+  // 家紋風の簡素な図形（菊・笹竜胆・揚羽蝶・汎用丸紋など）
+  const g=document.createElementNS(NS,"g");
+  const circle=document.createElementNS(NS,"circle");
+  circle.setAttribute("cx",x);circle.setAttribute("cy",y);circle.setAttribute("r",26);
+  circle.setAttribute("fill","none");circle.setAttribute("stroke","#b03a2e");circle.setAttribute("stroke-width","2.5");
+  g.appendChild(circle);
+  const petals=(crest==="菊")?16:(crest==="笹竜胆")?5:8;
+  for(let i=0;i<petals;i++){
+    const a=(Math.PI*2/petals)*i-Math.PI/2;
+    const px=x+Math.cos(a)*15, py=y+Math.sin(a)*15;
+    const e=document.createElementNS(NS,"ellipse");
+    e.setAttribute("cx",px);e.setAttribute("cy",py);e.setAttribute("rx",crest==="菊"?4:6);e.setAttribute("ry",crest==="菊"?9:6);
+    e.setAttribute("transform","rotate("+(a*180/Math.PI+90)+" "+px+" "+py+")");
+    e.setAttribute("fill","#b03a2e");g.appendChild(e);
+  }
+  const c=document.createElementNS(NS,"circle");
+  c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",5);c.setAttribute("fill","#b03a2e");g.appendChild(c);
+  const t=document.createElementNS(NS,"title");t.textContent=crest||"丸紋";g.appendChild(t);
+  return g;
+}
+function relVerticalText(NS,text,x,y,size,weight,fill,anchorTop){
+  const t=document.createElementNS(NS,"text");
+  t.setAttribute("font-size",size);if(weight)t.setAttribute("font-weight",weight);
+  t.setAttribute("fill",fill||"#1f1d18");t.setAttribute("text-anchor","middle");
+  const chars=[...String(text||"")];
+  chars.forEach((ch,i)=>{
+    const ts=document.createElementNS(NS,"tspan");
+    ts.setAttribute("x",x);ts.setAttribute("y",y+i*(size+2));ts.textContent=ch;t.appendChild(ts);
+  });
+  return t;
+}
+function renderRelations(){
+  const body=document.getElementById("relBody");body.innerHTML="";
+  const tools=document.createElement("div");tools.className="rel-tools";
+  const sel=document.createElement("select");sel.setAttribute("aria-label","家系図を選ぶ");
+  (relData.groups||[]).forEach((g,i)=>{
+    const o=document.createElement("option");o.value=i;
+    o.textContent=g.title+"（"+g.people.length+"人）";sel.appendChild(o);
+  });
+  tools.appendChild(sel);
+  [["拡大",1.2],["縮小",1/1.2],["等倍",0]].forEach(([label,f])=>{
+    const b=document.createElement("button");b.type="button";b.textContent=label;
+    b.onclick=()=>{relZoom=f===0?1:Math.min(2.5,Math.max(0.4,relZoom*f));draw();};
+    tools.appendChild(b);
+  });
+  body.appendChild(tools);
+  const holder=document.createElement("div");body.appendChild(holder);
+  sel.onchange=()=>draw();
+  function draw(){
+    holder.innerHTML="";
+    const g=(relData.groups||[])[+sel.value];if(!g)return;
+    const note=document.createElement("p");note.className="ai-note";
+    note.textContent=(g.era?g.era+" ／ ":"")+g.people.length+"人"+(g.note?" ― "+g.note:"")+" 横にスクロールできます。人物名を押すと百科事典の項目へ飛びます（項目がある場合）。";
+    holder.appendChild(note);
+    const scroll=document.createElement("div");scroll.className="rel-scroll";
+    const NS="http://www.w3.org/2000/svg";
+    const colW=92,rowH=210,padX=70,padTop=150;
+    const maxCol=Math.max(...g.people.map(p=>p.col||0),0);
+    const maxGen=Math.max(...g.people.map(p=>p.gen||0),0);
+    const W=padX*2+(maxCol+1)*colW+90, H=padTop+(maxGen+1)*rowH+40;
+    const svg=document.createElementNS(NS,"svg");
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    svg.setAttribute("width",Math.round(W*relZoom));svg.setAttribute("height",Math.round(H*relZoom));
+    svg.setAttribute("role","img");svg.setAttribute("aria-label",g.title);
+    const bg=document.createElementNS(NS,"rect");
+    bg.setAttribute("x",0);bg.setAttribute("y",0);bg.setAttribute("width",W);bg.setAttribute("height",H);
+    bg.setAttribute("fill","#fffdf7");svg.appendChild(bg);
+    // 家紋（上部中央）と縦書き題字（右上）
+    svg.appendChild(relCrestSVG(NS,g.crest,W/2,52));
+    const titleBox=document.createElementNS(NS,"rect");
+    const titleChars=[...g.title].length;
+    titleBox.setAttribute("x",W-64);titleBox.setAttribute("y",24);
+    titleBox.setAttribute("width",40);titleBox.setAttribute("height",titleChars*26+24);
+    titleBox.setAttribute("fill","none");titleBox.setAttribute("stroke","#b03a2e");titleBox.setAttribute("stroke-width","1.5");
+    svg.appendChild(titleBox);
+    svg.appendChild(relVerticalText(NS,g.title,W-44,52,22,"700","#1f1d18"));
+    const byId={};g.people.forEach(p=>byId[p.id]=p);
+    const px=p=>padX+(p.col||0)*colW+colW/2;
+    const py=p=>padTop+(p.gen||0)*rowH;
+    const RED="#b03a2e";
+    function line(x1,y1,x2,y2){
+      const l=document.createElementNS(NS,"line");
+      l.setAttribute("x1",x1);l.setAttribute("y1",y1);l.setAttribute("x2",x2);l.setAttribute("y2",y2);
+      l.setAttribute("stroke",RED);l.setAttribute("stroke-width","1.8");svg.appendChild(l);
+    }
+    // 夫婦の横線
+    const drawnSpouse=new Set();
+    g.people.forEach(p=>{
+      if(p.spouse&&byId[p.spouse]&&!drawnSpouse.has(p.id)){
+        const s=byId[p.spouse];drawnSpouse.add(p.id);drawnSpouse.add(s.id);
+        line(px(p),py(p)+34,px(s),py(s)+34);
+      }
+    });
+    // 親子線: 親（夫婦なら中点）から下へ、子の世代で横バス、子へ縦線
+    const families={};
+    g.people.forEach(p=>{
+      const ps=(p.parents||[]).filter(id=>byId[id]);
+      if(!ps.length)return;
+      const key=ps.slice().sort().join("+");
+      (families[key]=families[key]||{parents:ps,children:[]}).children.push(p);
+    });
+    Object.values(families).forEach(f=>{
+      const parentXs=f.parents.map(id=>px(byId[id]));
+      const midX=parentXs.reduce((a,b)=>a+b,0)/parentXs.length;
+      const parentY=Math.max(...f.parents.map(id=>py(byId[id])))+34;
+      const childY=Math.min(...f.children.map(c=>py(c)));
+      const busY=childY-46;
+      line(midX,parentY,midX,busY);
+      const childXs=f.children.map(c=>px(c));
+      const lo=Math.min(midX,...childXs),hi=Math.max(midX,...childXs);
+      if(hi>lo)line(lo,busY,hi,busY);
+      f.children.forEach(c=>line(px(c),busY,px(c),py(c)-8));
+    });
+    // 人物（縦書き名前・続柄・生没年・注記）
+    g.people.forEach(p=>{
+      const grp=document.createElementNS(NS,"g");grp.style.cursor="pointer";
+      grp.appendChild(relVerticalText(NS,p.name,px(p),py(p)+16,19,"700","#1f1d18"));
+      if(p.relation)grp.appendChild(relVerticalText(NS,p.relation,px(p)+24,py(p)+16,11,"","#57503f"));
+      if(p.years)grp.appendChild(relVerticalText(NS,p.years,px(p)-26,py(p)+16,10,"","#57503f"));
+      const title=document.createElementNS(NS,"title");
+      title.textContent=p.name+(p.years?"（"+p.years+"）":"")+(p.note?"："+p.note:"");
+      grp.appendChild(title);
+      grp.addEventListener("click",async()=>{
+        const panel=document.getElementById("encyPanel");panel.hidden=false;
+        document.getElementById("encyBtn").setAttribute("aria-expanded","true");
+        await loadEncy();const e=encyItems.find(x=>x.name===p.name);
+        if(e)showEncy(e);else{document.getElementById("encySearch").value=p.name;renderEncy();panel.scrollIntoView({behavior:"smooth"});}
+      });
+      svg.appendChild(grp);
+      if(p.note){
+        const noteEl=relVerticalText(NS,p.note.length>26?p.note.slice(0,26)+"…":p.note,px(p)-40,py(p)+16,9,"","#8a7a5a");
+        svg.appendChild(noteEl);
+      }
+    });
+    scroll.appendChild(svg);holder.appendChild(scroll);
+  }
+  draw();
+}
+
 [["chronoBtn","chronoPanel",loadChrono],["courseBtn","coursePanel",loadCourses],["relBtn","relPanel",loadRelations]].forEach(([btnId,panelId,loader])=>{
   document.getElementById(btnId).addEventListener("click",()=>{
     const panel=document.getElementById(panelId);panel.hidden=!panel.hidden;
