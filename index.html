@@ -476,7 +476,8 @@ nav.main-menu button.active{background:#fff6e8;color:#8a3608;border-bottom-color
 
 /* v5.3 badges/tags/literature/oldmaps */
 .badge-mayutsuba,.badge-paper,.badge-source{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px;color:#fff}
-.badge-mayutsuba{background:#7b2d8b}.badge-paper{background:#1d5fa8}.badge-source{background:#8a5a12}
+.badge-mayutsuba{background:#7b2d8b}.badge-paper{background:#1d5fa8}.badge-source{background:#8a5a12}.badge-nopaper{background:#777}
+.theory-papers{margin:10px 0;padding:10px 12px;background:rgba(29,95,168,.08);border-radius:8px}.theory-papers ul{margin:6px 0 0;padding-left:20px}.theory-papers li{margin:4px 0}
 .tag-chip{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;min-height:44px}
 .tag-chip.on{background:#7b2d8b;color:#fff;border-color:#7b2d8b}
 .tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
@@ -823,7 +824,7 @@ nav.main-menu button.active{background:#fff6e8;color:#8a3608;border-bottom-color
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v5.3</div>
+    <div>奈良歴史まとめ バージョン v5.4</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -2516,7 +2517,7 @@ document.getElementById("mikataBtn").addEventListener("click",()=>{
 });
 
 let theoryData=null, theoryCat="すべて", theoryKind="すべて", theorySelTags=new Set();
-function badgeSpan(b){const s=document.createElement("span");s.className=b==="眉唾"?"badge-mayutsuba":b==="論文あり"?"badge-paper":"badge-source";s.textContent=b;return s;}
+function badgeSpan(b){const s=document.createElement("span");s.className=b==="眉唾"?"badge-mayutsuba":b==="論文あり"?"badge-paper":b==="論文未確認"?"badge-nopaper":"badge-source";s.textContent=b;return s;}
 function renderTagUI(containerId,selectedId,allTags,sel,rerender,searchId){const q=(document.getElementById(searchId).value||"").trim();const box=document.getElementById(containerId);box.innerHTML="";allTags.filter(t=>!q||t.includes(q)).slice(0,120).forEach(t=>{const b=document.createElement("button");b.type="button";b.className="tag-chip"+(sel.has(t)?" on":"");b.textContent=t;b.setAttribute("aria-pressed",String(sel.has(t)));b.onclick=()=>{sel.has(t)?sel.delete(t):sel.add(t);rerender();};box.appendChild(b);});const selBox=document.getElementById(selectedId);selBox.innerHTML="";if(sel.size){selBox.appendChild(document.createTextNode("選択中のタグ（すべて含むものだけ表示）："+[...sel].join("、")+"　"));const c=document.createElement("button");c.type="button";c.className="kind-btn";c.textContent="タグ選択を解除";c.onclick=()=>{sel.clear();rerender();};selBox.appendChild(c);}}
 async function loadTheories(){
   const body=document.getElementById("theoryBody");
@@ -2538,7 +2539,7 @@ function renderTheories(){
   const cats=["すべて",...new Set(theoryData.map(t=>t.era))];
   const chips=document.getElementById("theoryCats");chips.innerHTML="";
   cats.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="ency-chip"+(theoryCat===c?" on":"");b.textContent=c;b.onclick=()=>{theoryCat=c;renderTheories();};chips.appendChild(b);});
-  const kinds=["すべて","眉唾系だけ","眉唾を除く","論文ありだけ","資料ありだけ"];
+  const kinds=["すべて","眉唾系だけ","眉唾を除く","論文ありだけ","論文未確認だけ","資料ありだけ"];
   const kbox=document.getElementById("theoryKinds");kbox.innerHTML="";
   kinds.forEach(k=>{const b=document.createElement("button");b.type="button";b.className="kind-btn"+(theoryKind===k?" on":"");b.textContent=k;b.onclick=()=>{theoryKind=k;renderTheories();};kbox.appendChild(b);});
   const allTags=[...new Set(theoryData.flatMap(t=>t.tags||[]))].sort();
@@ -2550,6 +2551,7 @@ function renderTheories(){
     if(theoryKind==="眉唾系だけ"&&!badges.includes("眉唾"))return;
     if(theoryKind==="眉唾を除く"&&badges.includes("眉唾"))return;
     if(theoryKind==="論文ありだけ"&&!badges.includes("論文あり"))return;
+    if(theoryKind==="論文未確認だけ"&&!badges.includes("論文未確認"))return;
     if(theoryKind==="資料ありだけ"&&!badges.includes("資料あり"))return;
     if(theorySelTags.size&&![...theorySelTags].every(tag=>(t.tags||[]).includes(tag)))return;
     const hay=JSON.stringify(t);
@@ -2577,6 +2579,16 @@ function renderTheories(){
       c.appendChild(document.createTextNode(t.consensus));div.appendChild(c);}
     if(t.related&&t.related.length){const r=document.createElement("div");r.className="theory-related";
       t.related.forEach(n=>r.appendChild(theoryEncyLink(n)));div.appendChild(r);}
+    if(t.papers&&t.papers.length){const pd=document.createElement("div");pd.className="theory-papers";
+      const pb=document.createElement("span");pb.className="theory-label";pb.textContent="論文（"+t.papers.length+"件）：";pd.appendChild(pb);
+      const ul=document.createElement("ul");
+      t.papers.forEach(p=>{const li=document.createElement("li");
+        const label=(p.author?p.author+" ":"")+"「"+p.title+"」"+(p.journal?"『"+p.journal+"』":"")+(p.year?"（"+p.year+"年）":"");
+        if(p.url){const a=document.createElement("a");a.href=p.url;a.target="_blank";a.rel="noopener";a.textContent=label;li.appendChild(a);}
+        else li.textContent=label;
+        ul.appendChild(li);});
+      pd.appendChild(ul);div.appendChild(pd);}
+    else{const pd=document.createElement("div");pd.className="theory-papers";pd.textContent="論文：未確認（確認できた論文データがまだありません）";div.appendChild(pd);}
     if(t.sources&&t.sources.length){const s=document.createElement("div");s.className="theory-sources";
       s.appendChild(document.createTextNode("出典："));
       t.sources.forEach(src=>{
