@@ -542,6 +542,8 @@ nav.main-menu button.active{background:#f4f8e3;color:#3d5a14;border-bottom-color
 .update-source{flex:0 1 auto;font-size:13px;white-space:normal;overflow-wrap:anywhere}
 .update-empty{padding:14px 2px;color:var(--muted,#6f695a)}
 @media(max-width:640px){.update-column{padding:16px 14px}.update-list{max-height:460px}.update-title{flex-basis:100%}.update-date{order:1}.update-source{order:2}}
+/* v6.9 更新欄リンク修正: 記事表示中は更新欄を隠し、開いた記事へスクロール */
+#articleList{scroll-margin-top:76px}
 </style>
 <meta property="og:title" content="奈良歴史まとめ | 遺跡・史跡・発掘ニュース・マップ">
 <meta property="og:description" content="奈良の歴史的ニュース、遺跡・史跡・古墳・木簡・学術研究の情報を集めるまとめサイト">
@@ -928,7 +930,7 @@ body>.wrap,footer .wrap{zoom:var(--fontScale,1)}
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v6.8</div>
+    <div>奈良歴史まとめ バージョン v6.9</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -979,7 +981,8 @@ function openArticle(id){
   if(!singleArticleId)listScrollY=window.scrollY;
   singleArticleId=id;
   render();
-  window.scrollTo({top:0,behavior:"smooth"});
+  const target=document.getElementById("articleList");
+  if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
   if(map)map.closePopup();
   return false;
 }
@@ -1044,12 +1047,14 @@ function renderUpdateColumn(){
     return (!q||hay.includes(q))&&(!gq||hay.includes(gq));
   });
   countEl.textContent=`全${all.length}件中 ${shown.length}件表示`;
+  const prevScroll=listEl.scrollTop;
   listEl.innerHTML=shown.length?shown.map(a=>`
     <li>
       <span class="update-date">${fmtDate(a.date)}</span>
       <a class="update-title" href="#article-${esc(a.id)}" onclick="return openArticle('${esc(a.id)}')">${esc(a.title)}</a>
       <a class="update-source" href="${esc(a.source_url)}" target="_blank" rel="noopener">出典：${esc(a.source_name)}</a>
     </li>`).join(""):`<li class="update-empty">条件に合う最新ニュースがありません。検索語を変えてみてください。</li>`;
+  listEl.scrollTop=prevScroll;
 }
 function render(){
   renderCats();
@@ -1057,6 +1062,7 @@ function render(){
   renderMap();
   const single=singleArticleId?articles.find(a=>a.id===singleArticleId):null;
   if(singleArticleId&&!single)singleArticleId=null;
+  document.getElementById("updateColumn").hidden=!!single;
   const q=query.trim().toLowerCase();
   const list=articles.filter(a=>(activeCat==="すべて"||a.category===activeCat)&&
     (!q||[a.title,a.summary,a.category,(a.tags||[]).join(" ")].join(" ").toLowerCase().includes(q)))
