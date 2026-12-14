@@ -527,6 +527,21 @@ nav.main-menu button.active{background:#f4f8e3;color:#3d5a14;border-bottom-color
  .badge{background:#6b8e23;color:#fff}
  .fav-star.on{background:#30401f;color:#c3d86b;border-color:#a8c256}
 }
+
+/* v6.8 更新欄（最新ニュース全件） */
+.update-column{grid-column:1/-1;background:var(--surface,#fffdf7);border:1px solid var(--line,#ddd3ba);border-radius:14px;box-shadow:var(--shadow,0 1px 3px rgba(62,52,28,.08));padding:18px 20px;min-width:0}
+.update-column h2{font-family:var(--serif,serif);font-size:21px;margin:0 0 6px;border-left:5px solid var(--accent,#a84e26);padding-left:12px;line-height:1.4}
+.update-column .update-note{font-size:13.5px;color:var(--muted,#6f695a);margin:0 0 10px}
+.update-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.update-tools input[type=search]{flex:1 1 220px;min-width:0;min-height:42px;border:1px solid var(--line,#ddd3ba);border-radius:999px;padding:8px 14px;font-size:15px;background:#fff;color:var(--ink,#2a2721)}
+.update-count{font-size:13.5px;font-weight:700;color:var(--green,#274e33);white-space:nowrap}
+.update-list{list-style:none;margin:0;padding:0;max-height:520px;overflow-y:auto;border-top:1px solid var(--line,#ddd3ba)}
+.update-list li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:9px 2px;border-bottom:1px solid var(--line,#ddd3ba);font-size:14.5px;line-height:1.55}
+.update-date{flex:0 0 auto;font-size:13px;color:var(--muted,#6f695a);white-space:nowrap}
+.update-title{flex:1 1 260px;min-width:0;overflow-wrap:anywhere;font-weight:700}
+.update-source{flex:0 1 auto;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+.update-empty{padding:14px 2px;color:var(--muted,#6f695a)}
+@media(max-width:640px){.update-column{padding:16px 14px}.update-list{max-height:460px}.update-title{flex-basis:100%}.update-date{order:1}.update-source{order:2}}
 </style>
 <meta property="og:title" content="奈良歴史まとめ | 遺跡・史跡・発掘ニュース・マップ">
 <meta property="og:description" content="奈良の歴史的ニュース、遺跡・史跡・古墳・木簡・学術研究の情報を集めるまとめサイト">
@@ -892,6 +907,15 @@ body>.wrap,footer .wrap{zoom:var(--fontScale,1)}
 
 </div>
 <main class="wrap layout" id="articleLayout">
+  <section class="update-column" id="updateColumn" aria-label="更新欄">
+    <h2>更新欄 ― 最新ニュース全部</h2>
+    <p class="update-note">「最新ニュース」カテゴリの記事を日付の新しい順に全部列挙しています。タイトルを押すとサイト内の記事を開き、出典名を押すと出典ページへ進みます。</p>
+    <div class="update-tools">
+      <input type="search" id="updateSearch" placeholder="更新欄の中を検索（例：葛城塚、平城、埴輪）" aria-label="更新欄内検索">
+      <span class="update-count" id="updateCount"></span>
+    </div>
+    <ol class="update-list" id="updateList"></ol>
+  </section>
   <section id="articleList" aria-live="polite"></section>
   <aside>
     <div class="box"><h3>注目記事</h3><ol class="rank" id="rankList"></ol></div>
@@ -904,7 +928,7 @@ body>.wrap,footer .wrap{zoom:var(--fontScale,1)}
 <footer>
   <div class="wrap">
     <div id="lastUpdated"></div>
-    <div>奈良歴史まとめ バージョン v6.6</div>
+    <div>奈良歴史まとめ バージョン v6.8</div>
   </div>
 </footer>
 <div id="tbMarkerBar" hidden></div>
@@ -1005,8 +1029,31 @@ function articleCardHTML(a){
       ${(a.tags&&a.tags.length)?`<div class="tags">${a.tags.map(t=>"#"+esc(t)).join(" ")}</div>`:""}
     </article>`;
 }
+
+let updateQuery = "";
+function renderUpdateColumn(){
+  const listEl=document.getElementById("updateList");
+  const countEl=document.getElementById("updateCount");
+  if(!listEl||!countEl)return;
+  const all=articles.filter(a=>a.category==="最新ニュース")
+    .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const q=(updateQuery||"").trim().toLowerCase();
+  const gq=(query||"").trim().toLowerCase();
+  const shown=all.filter(a=>{
+    const hay=[a.title,a.summary,a.date,a.source_name,(a.tags||[]).join(" ")].join(" ").toLowerCase();
+    return (!q||hay.includes(q))&&(!gq||hay.includes(gq));
+  });
+  countEl.textContent=`全${all.length}件中 ${shown.length}件表示`;
+  listEl.innerHTML=shown.length?shown.map(a=>`
+    <li>
+      <span class="update-date">${fmtDate(a.date)}</span>
+      <a class="update-title" href="#article-${esc(a.id)}" onclick="return openArticle('${esc(a.id)}')">${esc(a.title)}</a>
+      <a class="update-source" href="${esc(a.source_url)}" target="_blank" rel="noopener">出典：${esc(a.source_name)}</a>
+    </li>`).join(""):`<li class="update-empty">条件に合う最新ニュースがありません。検索語を変えてみてください。</li>`;
+}
 function render(){
   renderCats();
+  renderUpdateColumn();
   renderMap();
   const single=singleArticleId?articles.find(a=>a.id===singleArticleId):null;
   if(singleArticleId&&!single)singleArticleId=null;
@@ -1052,6 +1099,7 @@ async function loadData(isUpdate){
 }
 
 document.getElementById("updateBtn").addEventListener("click",()=>loadData(true));
+document.getElementById("updateSearch").addEventListener("input",e=>{updateQuery=e.target.value;renderUpdateColumn();});
 document.getElementById("homeBtn").addEventListener("click",()=>{singleArticleId=null;render();});
 
 /* ===== AIに聞く（BYOK: 自分のAPIキーを持ち込む方式・複数AI同時利用） ===== */
